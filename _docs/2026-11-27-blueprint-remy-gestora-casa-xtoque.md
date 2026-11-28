@@ -62,7 +62,11 @@ A `Remy` opera sobre a arquitetura real do `xtoque` (Cloudflare D1 + PWA + `src/
 ## 4. Rotinas (Ativa vs. Backlog)
 
 ### Ativa desde o início
-- **Balanço Mensal** *(1x/mês — ex.: dia 1º ou dia 25)*: resumo curto e acolhedor com autonomia atual da casa em dias (rumo aos 120→180d), itens mais críticos, visão do orçamento mensal (R$ 500 / 750 / 1.000) e sugestões simples de reforço de reserva.
+- **Balanço Mensal (`Remy — Balanço Mensal`)** — **todo dia 29 às 09:00** (`0 9 29 * *`, 1x/mês, fuso `America/Sao_Paulo`): resumo curto e acolhedor com autonomia atual da casa em dias (rumo aos 120→180d), itens mais críticos, visão do orçamento mensal (R$ 500 / 750 / 1.000) e sugestões simples de reforço de reserva. *(Nota: em fevereiro de anos não-bissextos, como 2027, o dia 29 não dispara no cron padrão.)*
+
+### Credenciais & Validade (VM Azure `obot-piloto`)
+- **Cloudflare API Token (`openbot-remy-xtoque-d1`):** escopo restrito a `Account → D1 → Edit`, **vencimento de 1 ano** (criado em `2026-11-28` → renovar antes de **`2027-11-28`**).
+- **Deploy Key SSH:** `openbot-remy-readonly` (somente leitura em `gabrielbriks/xtoque`, via host alias `github-xtoque`).
 
 ### No backlog (amadurecer depois em sessão dedicada)
 - [ ] **Pré-compras semanal** *(lista priorizada por `critico`/`atencao` dividida entre Assaí, Tatico e Dia a Dia cabendo no orçamento)*.

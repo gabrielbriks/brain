@@ -295,11 +295,21 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 | **`Hill`** | `Medium` *(subir pra `High` em roteiro hero/YouTube)* | Escrita natural em volume semanal com boa velocidade. |
 | **`EDITH`** | `High` | Pesquisa densa, cruzamento de fontes e análise regulatória/jurídica. |
 | **`Zoe`** | `High` | Motion via código + Critique Loop visual exigem precisão máxima. |
+| **`Remy`** | `Medium` | Dia a dia da casa, `scripts/cli.js` (`batch --dry-run`) e leitura de foto de cupom fiscal. |
 
-### 6.10 Status das Ondas & Próximas Evoluções
+### 6.10 Agente #6 — `Remy` (Esquadrão Casa / `xtoque` — 100% Isolada ✅)
+- **Modelo:** `Gemini 4 Hydrogen` *(Paid Tier / créditos GCP)* · **Esforço:** `Medium`
+- **Workspace exclusivo:** `/var/lib/openbot/workspaces/xtoque` *(clone via Deploy Key SSH `read-only` `github-xtoque`, sem acesso ao Brain nem ao `registoo-check`)*
+- **Credenciais D1:** `/var/lib/openbot/workspaces/xtoque/.env` (`chmod 600`, carregado automaticamente por `scripts/sync.js` com `SKIP_BRAIN_SYNC=1`) usando `CLOUDFLARE_API_TOKEN` (`openbot-remy-xtoque-d1`, somente `Account → D1 → Edit`, **vencimento em 1 ano: `2027-11-28`**).
+- **Guia completo:** `xtoque/docs/guides/openbot-remy-setup.md` · **Blueprint:** [[2026-11-27-blueprint-remy-gestora-casa-xtoque]].
+- **Rotina agendada (fuso `America/Sao_Paulo`):**
+  1. **`Remy — Balanço Mensal`** — **Todo dia 29 às 09:00** (`0 9 29 * *`, 1x/mês) *(em fev de ano não-bissexto, rodar manual ou ajustar)*.
+
+### 6.11 Status das Ondas & Próximas Evoluções
 - [x] **Onda 1A (`Gabs`):** ativa com 2 rotinas (Dom 19:00 / Seg 06:01).
 - [x] **Onda 1B (`Fury` + `Hill`):** ativos no `registoo-check` (`marketing/agentes`) + rotinas do `Fury` (Seg 07:11 / Sex 16:30).
 - [x] **Onda 1C (`EDITH` + `Zoe`):** Playwright/Chromium/Remotion instalados na VM + rotina da `EDITH` (Qua 09:30) + `Zoe` sob demanda.
+- [x] **Esquadrão Casa (`Remy` / `xtoque`):** workspace isolado via Deploy Key SSH *read-only*, token D1 (vence `2027-11-28`) e rotina mensal (dia 29 às 09:00).
 - [ ] **Validação operacional (próxima etapa):** rodar missão de estreia da `EDITH` (**Zernio vs. Postiz**) + teste ponta a ponta `Fury → Hill → Zoe` (incluindo stress test de render MP4 na `Standard_B4as_v2`).
 - [ ] **Pós-validação:** plugar integração escolhida (**Zernio** ou **Postiz** MCP) nas instruções do `Fury` e configurar `.env` de TTS da `Zoe` na VM.
 
