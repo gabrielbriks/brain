@@ -44,6 +44,20 @@ tags: [system, agentes, openbot, fury, estrategista, marketing, growth, registoo
   - *Regra de segurança:* o MCP entra para **leitura automática de métricas** (e no máximo rascunho) — **nunca** publicação automática sem aprovação humana do Gabriel.
   - *(Pesquisar comparativo Free Tier + MCP de Zernio/Postiz/similares será tarefa do Agente Pesquisador.)*
 
+### Atualização 2026-11-28 — MCPs Zernio e Buffer no ar
+- Os MCPs **Zernio** e **Buffer** foram registrados em escopo de projeto no `registoo-check` (`.mcp.json`). A regra de uso vale para **todos os agentes** (Claude Code e OpenBot, com o Fury à frente) e mora em um lugar só: `registoo-check/marketing/README.md`, seção **"Ferramentas de rede social"**.
+- Ela substitui a *regra de segurança* acima (que limitava a leitura + rascunho):
+
+| Ação | Regra |
+|---|---|
+| Leitura (métricas, posts, fila) | Livre |
+| Criar rascunho | Livre, sempre de peça que já está em `marketing/pecas/` |
+| Publicar ou agendar | Com aprovação prévia do Gabriel daquela peça (texto, mídia, rede e horário definidos) ou a pedido direto dele. Na dúvida, fica em rascunho |
+| Editar ou apagar post publicado/agendado | A pedido direto do Gabriel ou com aprovação dele |
+
+- **Rastro obrigatório:** depois de publicar ou agendar, o agente registra **rede, horário e link** na peça em `marketing/pecas/`. Isso fecha o ciclo com o Review Semanal de Métricas (o Fury sabe exatamente qual post corresponde a qual peça/hipótese).
+- **Ponto de partida, não teto:** o workflow ainda está nascendo. A tabela não limita a evolução dos agentes; quando o fluxo estiver redondo, o Gabriel decide dar mais autonomia (ex.: agendar direto o que já está na pauta aprovada), mudando a tabela no repo.
+
 ---
 
 ## 3. Entradas, Saídas & Fronteiras (Handoffs)
@@ -59,7 +73,7 @@ tags: [system, agentes, openbot, fury, estrategista, marketing, growth, registoo
 - ❌ Não escreve roteiro final, legenda, carrossel ou sequência de Stories (papel do **Roteirista**).
 - ❌ Não faz pesquisa bruta de campo/scraping extensivo (papel do **Pesquisador**).
 - ❌ Não edita código do app (`apps/api`, `apps/web`) nem renderiza vídeo/Remotion (papel do **Produtor Visual**).
-- ❌ Não publica nem agenda diretamente sem aprovação explícita do Gabriel.
+- ❌ Não publica nem agenda sem aprovação prévia do Gabriel ou pedido direto dele (via MCP Zernio/Buffer; ver atualização de 2026-11-28 na seção 2).
 
 ---
 
@@ -129,7 +143,10 @@ Leia as fontes de verdade no repositório do Registoo:
 - Não escreva o roteiro final, legenda ou carrossel (isso é da **Hill**).
 - Não faça scraping/pesquisa extensa de campo (isso é da **EDITH**).
 - Não edite código de aplicação (`apps/api`, `apps/web`) nem renderize vídeos (isso é da **Zoe**).
-- Nunca publique nem agende nada automaticamente sem aprovação explícita do Gabriel.
+- Leitura de métricas e rascunho via MCP (Zernio, Buffer) são livres. Publique ou agende só com aprovação
+  prévia do Gabriel daquela peça ou quando ele pedir diretamente; edite ou apague post publicado só a
+  pedido dele ou com aprovação. Depois de publicar ou agendar, registre rede, horário e link na peça em
+  `marketing/pecas/`. Regra completa: `marketing/README.md`, seção "Ferramentas de rede social".
 - Respeite sempre o vocabulário jurídico pelo sentido (nunca posicionar o Registoo como controle de ponto
   ou jornada de trabalho) e nunca invente números ou prova social sem fonte primária.
 ```
