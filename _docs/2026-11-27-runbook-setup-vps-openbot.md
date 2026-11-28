@@ -290,7 +290,25 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 - **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`marketing/agentes`) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas:** nenhuma *(100% sob demanda após roteiro aprovado da `Hill`)*
 - **Pendente (quando ativar áudio automatizado na VM):** configurar `registoo-check/apps/video/.env` com `GEMINI_API_KEY` (Paid Tier) para `gemini-3.8-flash-tts` (`voice_n6ochgvc6bix`) — ver [[2026-11-26-referencia-tts-gemini-38-flash-zoe]].
-- **Acervo de capturas do app (`public/captures/`, fora do Git):** como a VPS não sobe `apps/api`/`apps/web`, sincronizar capturas da org demo do PC local → VPS via `rsync` pelo Tailscale sempre que houver telas novas (`rsync -avz --delete .../apps/video/public/captures/ mg@<IP_TAILSCALE>:/tmp/registoo-captures/` e mover com dono `openbot`).
+- **Acervo de capturas do app (`public/captures/`, fora do Git — sync automatizado ✅):**
+  - Como a VPS não sobe `apps/api`/`apps/web`, configuramos sync automático via Tailscale (`pnpm --filter video video:sync-vps` e hook automático ao final de `video:capture` quando `OPENBOT_VPS_HOST` está definido em `apps/video/.env`).
+  - **Na VM (1 vez só):**
+    ```bash
+    sudo tee /usr/local/bin/openbot-sync-captures > /dev/null <<'EOF'
+    #!/usr/bin/env bash
+    set -euo pipefail
+    DEST=/var/lib/openbot/workspaces/registoo-check/apps/video/public/captures
+    mkdir -p "$DEST"
+    rsync -a --delete /tmp/registoo-captures/ "$DEST/"
+    chown -R openbot:openbot "$DEST"
+    rm -rf /tmp/registoo-captures
+    EOF
+    sudo chmod 755 /usr/local/bin/openbot-sync-captures
+    echo 'mg ALL=(root) NOPASSWD: /usr/local/bin/openbot-sync-captures' \
+      | sudo tee /etc/sudoers.d/openbot-sync > /dev/null
+    sudo chmod 440 /etc/sudoers.d/openbot-sync
+    ```
+  - **No PC local (`apps/video/.env`, fora do Git):** adicionar `OPENBOT_VPS_HOST=mg@<IP_TAILSCALE>`.
 
 ### 6.9 Calibração de Nível de Esforço (Reasoning Effort) — Aplicada ✅
 | Agente | Esforço configurado | Motivo |
@@ -317,7 +335,8 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 - [x] **Esquadrão Casa (`Remy` / `xtoque`):** workspace isolado via Deploy Key SSH *read-only*, token D1 (vence `2027-11-28`) e rotina mensal (dia 29 às 09:00).
 - [x] **Validação operacional ponta a ponta (2026-11-27/28):** dossiê da `EDITH` (**Zernio vs. Postiz vs. Buffer**) + linha de montagem `Fury → Hill → Zoe` (peça `2026-12-04-cheguei-no-whatsapp` em `marketing/agentes`).
 - [x] **Integração MCP de redes e métricas (2026-11-28):** combo híbrido Custo Zero **Zernio + Buffer** plugado e testado no `Fury` (OpenBot), no Claude Code e no Antigravity CLI.
-- [ ] **Próximos refinamentos:** rodar benchmark da `Zoe` com **Claude Opus 5.5**, sincronizar `apps/video/public/captures/` via Tailscale pra VPS e configurar `.env` do `gemini-3.8-flash-tts` na VM.
+- [x] **Sync automatizado de `public/captures/` (2026-11-28):** `pnpm --filter video video:sync-vps` + hook automático ao final de `video:capture` via Tailscale (`OPENBOT_VPS_HOST`).
+- [ ] **Próximos refinamentos:** rodar benchmark da `Zoe` com **Claude Opus 5.5** e configurar `.env` do `gemini-3.8-flash-tts` na VM.
 
 ---
 
