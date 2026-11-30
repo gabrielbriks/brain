@@ -1,0 +1,119 @@
+---
+date: 2026-11-30
+tipo: documentation
+status: active
+tags: [system, agentes, openbot, ecossistema, mapa, protocolo]
+---
+
+# Mapa do ecossistema de agentes
+
+**Porta de entrada única** para qualquer pessoa ou agente (Claude Code, Antigravity, os próprios agentes do OpenBot ou
+um agente que ainda não existe) que precise entender, analisar, mudar ou criar um agente. Leia isto antes de mexer em
+qualquer agente: é o que garante que todo mundo trabalhe nas mesmas páginas, sem ponto cego.
+
+Origem do desenho: [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] (Decisão A: primeiro o sistema, depois as
+instruções). Esta estrutura em três camadas foi decidida em 2026-11-30 (plan-050 do `registoo-check`).
+
+---
+
+## 1. As três camadas (cada coisa num lugar só)
+
+| Camada | O que é | Onde mora | Quem muda e quando |
+|---|---|---|---|
+| **1. Alma (identidade)** | Quem o agente é em qualquer projeto: essência/DNA, tom, postura, papel no time, fronteiras com os outros, limites universais, onde atua e o núcleo colado no OpenBot | **Aqui**: `_docs/agentes/<nome>.md` | Raramente; quando o Gabriel lapida a alma ou o papel |
+| **2. Manual de operação** | Como o agente trabalha **num projeto**: o que ler, onde entregar, rotinas, travas e skills daquele projeto | No repositório do projeto: `.agents/agentes/<nome>.md` (ex.: `registoo-check`). A Gabs opera no próprio Brain (o manual dela é o `AGENTS.md` do Brain + a alma) | Junto com o fluxo do projeto, por PR |
+| **3. Registro de mudanças** | Uma entrada datada por mudança que os agentes precisam aplicar | Alma: `_docs/agentes/MUDANCAS.md`. Operação: `.agents/MUDANCAS.md` de cada projeto | Por quem fez a mudança, **no mesmo commit** |
+
+Analogia: a alma é quem a pessoa é; o manual é o jeito de trabalhar de cada cliente. O Fury é o mesmo no Registoo ou
+no Pictae; o manual muda.
+
+**Fora do git (configurado no app do OpenBot):** modelo, nível de esforço, rotinas agendadas, MCPs e credenciais. O
+registro do que está configurado fica no runbook [[2026-11-27-runbook-setup-vps-openbot]] (seção 6); a escolha de modelo
+por papel, na [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]].
+
+**Histórico (o "como chegamos aqui"):** os blueprints datados em `_docs/2026-11-2*-blueprint-*.md`. Não são mais a
+definição viva; cada um aponta para a alma correspondente.
+
+---
+
+## 2. Os esquadrões
+
+### Startup (Brain + projetos da startup; hoje 100% Registoo)
+
+| Agente | Papel | Alma | Repositórios | Manual de operação |
+|---|---|---|---|---|
+| **Gabs** | Secretária do Brain e chefe de gabinete; triagem do que chega | [gabs.md](gabs.md) | `brain` | `AGENTS.md` do Brain |
+| **Fury** | Estrategista de marketing e growth; agenda e publica com aprovação | [fury.md](fury.md) | `registoo-check`, `brain` | `registoo-check/.agents/agentes/fury.md` |
+| **Hill** | Roteirista e criadora de conteúdo | [hill.md](hill.md) | `registoo-check`, `brain` | `registoo-check/.agents/agentes/hill.md` |
+| **EDITH** | Pesquisadora de mercado, concorrentes, regulatório e dores | [edith.md](edith.md) | `registoo-check`, `brain` | `registoo-check/.agents/agentes/edith.md` |
+| **Zoe** | Produtora de vídeo, motion e peças visuais | [zoe.md](zoe.md) | `registoo-check`, `brain` | `registoo-check/.agents/agentes/zoe.md` |
+
+Linha de montagem:
+
+```text
+[Gabriel] ──ideias──▶ [Gabs: captura e triagem] ──sugere encaminhamento (Gabriel confirma)──┐
+                                                                                            ▼
+[EDITH] ──dossiê, dores, trends──▶ [Fury] ──briefing e pauta──▶ [Hill] ──roteiro aprovado──▶ [Zoe]
+                                     ▲  │                                                     │
+                       métricas ─────┘  └──agenda/publica (só aprovado)◀── [Gabriel aprova] ◀─┘
+```
+
+### Casa / família (isolado da startup)
+
+| Agente | Papel | Alma | Repositórios | Manual de operação |
+|---|---|---|---|---|
+| **Remy** | Gestora da casa, despensa e compras (`xtoque`), com o Gabriel e a Luana | [remy.md](remy.md) | `xtoque` (somente leitura no git) | `xtoque/.agents/agentes/remy.md` |
+
+A Remy não conversa com o esquadrão da startup nem trabalha em projeto dele. A alma dela mora aqui porque é aqui que
+o Gabriel mantém o ecossistema inteiro; ela só **lê** a própria alma (ver "Isolamento" em [remy.md](remy.md)).
+
+---
+
+## 3. Protocolo para mudar, refinar ou criar um agente (vale para qualquer origem)
+
+1. **Leia este mapa e a alma do agente.** Se a mudança envolve um projeto, leia também o manual dele no repositório.
+2. **Classifique a mudança:**
+   - muda quem ele é, como pensa, como fala, o papel no time ou um limite universal → **alma** (aqui);
+   - muda como ele trabalha num projeto (arquivos, rotinas, travas, entregas) → **manual** (no repositório);
+   - muda modelo, esforço, rotina agendada ou MCP → **app do OpenBot** + registro no runbook (seção 6).
+3. **Edite só o arquivo certo.** Não copie regra de um arquivo para outro: aponte.
+4. **Registre** a mudança no `MUDANCAS.md` da camada (alma aqui; operação no projeto), no mesmo commit.
+5. **Mudou o núcleo colado no OpenBot** (seção "Núcleo para o OpenBot" da alma)? Avise o Gabriel para colar de novo.
+   É o único caso que exige ação manual dele.
+6. **Agente novo:** escreva a alma aqui (use uma existente como modelo e a
+   [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] para as fronteiras), acrescente-o nas tabelas da seção 2,
+   crie o manual em cada projeto onde ele atua e registre nos dois `MUDANCAS.md`. Se ele muda a fronteira de outro
+   agente, atualize a alma do outro também.
+7. **Commit e push** seguindo o `AGENTS.md` do Brain (e PR no projeto).
+
+Quem muda um agente sem passar por aqui cria um ponto cego. Se você é um agente e encontrou uma melhoria para outro
+agente (ou para você), proponha ao Gabriel seguindo este protocolo; não aplique em alma alheia sem aprovação.
+
+---
+
+## 4. O núcleo no OpenBot
+
+O campo de instrução de cada agente no OpenBot aceita **no máximo 2.000 caracteres**. Por isso, ali fica só o núcleo
+(seção "Núcleo para o OpenBot" de cada alma): quem ele é em poucas linhas e o ritual de início de toda rotina
+(atualizar os repositórios, ler a alma, o manual e as mudanças novas). O resto ele lê do git. Assim nada da definição
+existe só dentro de um servidor (lição do Hermes, [[2026-11-20-agente-secretario-do-brain]]), e a troca de servidor
+não perde nada.
+
+---
+
+## 5. Levar para outros projetos (e, quem sabe, para fora)
+
+- A alma não muda de projeto. Um projeto novo ganha `.agents/agentes/<nome>.md` e `.agents/MUDANCAS.md`, usando os do
+  `registoo-check` como modelo (o modelo genérico vai para o `zen-ai-workflow`).
+- O agente ganha o clone do repositório novo na VPS e uma linha no ritual do núcleo.
+
+---
+
+## 6. Pendências conhecidas (anotadas, para não virarem ponto cego)
+
+- **Isolamento da Remy é por instrução, não por sistema:** todos os agentes rodam como o mesmo usuário `openbot` na VPS,
+  então a separação de workspaces depende das regras. Endurecer (usuário de sistema separado para o esquadrão Casa) fica
+  para quando o esquadrão crescer.
+- **Benchmark da Zoe** (Opus 5.5 vs. Gemini 4 Carbon/Neon, Frente B): [[2026-11-25-benchmark-zoe-opus-vs-gemini]], sem
+  resultado ainda.
+- **Recorte do clone do `registoo-check` na VPS** passa a incluir `docs/learnings` e `docs/plans` (plan-050, F5).

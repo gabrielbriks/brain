@@ -181,7 +181,10 @@ sudo ls -la "$B/_area"
 ## 6. Agentes & Rotinas Configurados no OpenBot
 
 > **Descoberta importante da implantação:** o campo de *Instruções* de cada agente no OpenBot tem **limite rígido de 2.000 caracteres**.
-> **Padrão oficial adotado:** salvar no app um **núcleo enxuto (< 1.900 chars)** apontando para o **blueprint completo versionado no Brain** (`_docs/2026-11-*-blueprint-*.md`).
+> **Padrão oficial adotado:** salvar no app um **núcleo enxuto (< 1.900 chars)** que manda o agente ler a definição versionada no git.
+> **Atualizado em 2026-11-30:** o núcleo de cada agente é a seção "Núcleo para o OpenBot" da alma dele, em
+> `_docs/agentes/<nome>.md`; os blueprints datados viraram histórico. Os blocos de instrução abaixo (ex.: o da Gabs em
+> 6.1) ficam como registro do que estava colado antes. Mapa: `_docs/agentes/README.md`.
 
 ### 6.1 Agente #1 — `Gabs` (Onda 1A — Ativa ✅)
 - **Modelo:** `Gemini 3.8 Flash` *(fallback: `Gemini 4 Hydrogen`)*

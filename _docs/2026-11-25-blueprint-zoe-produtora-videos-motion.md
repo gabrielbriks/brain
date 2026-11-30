@@ -7,6 +7,10 @@ tags: [system, agentes, openbot, zoe, video, motion-graphics, remotion, opus, ti
 
 # Blueprint da Agente #5 — Zoe (Produtora de Vídeos, Motion & Peças Visuais)
 
+> **Histórico (desde 2026-11-30).** A definição viva da Zoe está em [`_docs/agentes/zoe.md`](agentes/zoe.md) (alma)
+> e no manual de cada projeto (`.agents/agentes/zoe.md`). Este blueprint fica como registro de como chegamos até aqui;
+> a instrução v1 abaixo não vale mais. Mapa: [`_docs/agentes/README.md`](agentes/README.md).
+
 > Parte da [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] · [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]].
 > Status: **Desenho fechado em 2026-11-25** — fecha a **Onda 1C** e completa o time de 5 agentes da Onda 1!
 > Base técnica existente: `registoo-check/apps/video/` (Remotion) + `_area/dev/refs/2026-11-13-tempo-de-leitura-e-ritmo-em-video.md`.

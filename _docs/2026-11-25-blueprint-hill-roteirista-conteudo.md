@@ -7,6 +7,10 @@ tags: [system, agentes, openbot, hill, roteirista, conteudo, storytelling, tikto
 
 # Blueprint da Agente #3 — Hill (Roteirista & Criadora de Conteúdo)
 
+> **Histórico (desde 2026-11-30).** A definição viva da Hill está em [`_docs/agentes/hill.md`](agentes/hill.md) (alma)
+> e no manual de cada projeto (`.agents/agentes/hill.md`). Este blueprint fica como registro de como chegamos até aqui;
+> a instrução v1 abaixo não vale mais. Mapa: [`_docs/agentes/README.md`](agentes/README.md).
+
 > Parte da [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] · [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]].
 > Evolução de `registoo-check/.claude/agents/agente-de-conteudo.md`.
 > Status: **Desenho fechado em 2026-11-25** — fecha a **Onda 1B** fazendo dupla direta com o `Fury` (Estrategista).

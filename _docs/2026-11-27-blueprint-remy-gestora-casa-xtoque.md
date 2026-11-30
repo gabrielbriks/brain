@@ -7,6 +7,10 @@ tags: [system, agentes, openbot, remy, xtoque, casa, despensa, compras, familia,
 
 # Blueprint da Agente #6 — Remy (Gestora da Casa, Despensa & Compras — `xtoque`)
 
+> **Histórico (desde 2026-11-30).** A definição viva da Remy está em [`_docs/agentes/remy.md`](agentes/remy.md) (alma)
+> e no manual do projeto (`xtoque/.agents/agentes/remy.md`). Este blueprint fica como registro de como chegamos até
+> aqui; a instrução v1 abaixo não vale mais. Mapa: [`_docs/agentes/README.md`](agentes/README.md).
+
 > Parte do ecossistema OpenBot (esquadrão separado **Casa / Família**, 100% isolado do Brain profissional e do
 > time do Registoo).
 > Relacionadas: [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] · [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]] · [[2026-11-24-blueprint-gabs-secretaria-do-brain]].

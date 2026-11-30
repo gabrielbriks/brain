@@ -53,6 +53,10 @@ Todos os arquivos devem seguir o padrão:
 YYYY-MM-DD-titulo-em-kebab-case.md
 ```
 
+**Exceção — `_docs/agentes/`:** documentos vivos com nome fixo, sem data (`README.md`, `MUDANCAS.md` e
+`<nome-do-agente>.md`), porque são procurados pelo nome do agente e atualizados ao longo do tempo. O histórico de
+cada um fica no git e nos blueprints datados de `_docs/`.
+
 ### 2. Frontmatter para `_projeto/`
 
 ```yaml
@@ -141,6 +145,15 @@ Padrão de mensagem de commit:
 - `feat: descrição` → para novos tipos de nota ou estrutura
 - `fix: descrição` → para correções em arquivos existentes
 - `chore: descrição` → para manutenção do vault
+
+---
+
+## Agentes (OpenBot e qualquer outro)
+
+Antes de entender, mudar, refinar ou criar um agente, leia o mapa do ecossistema em
+[`_docs/agentes/README.md`](./_docs/agentes/README.md): as três camadas (alma aqui, manual de operação em cada
+projeto, registro de mudanças), os esquadrões e o protocolo de mudança. Vale para qualquer origem (Claude Code,
+Antigravity, os próprios agentes).
 
 ---
 

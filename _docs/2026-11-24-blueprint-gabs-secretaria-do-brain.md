@@ -7,6 +7,10 @@ tags: [system, agentes, openbot, gabs, brain, gemini, privacidade, rotinas]
 
 # Blueprint da Agente #1 — Gabs (Secretária do Brain)
 
+> **Histórico (desde 2026-11-30).** A definição viva da Gabs está em [`_docs/agentes/gabs.md`](agentes/gabs.md) (alma).
+> O manual de operação dela é o `AGENTS.md` do Brain. Este blueprint fica como registro de como chegamos até aqui;
+> as instruções abaixo não valem mais. Mapa: [`_docs/agentes/README.md`](agentes/README.md).
+
 > Evolução refinada de [[2026-11-20-agente-secretario-do-brain]] e parte da [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]].
 > Status: **Desenho fechado em 2026-11-24** — pronta para configuração na **Onda 1A** do OpenBot (Windows Desktop + App Mobile).
 

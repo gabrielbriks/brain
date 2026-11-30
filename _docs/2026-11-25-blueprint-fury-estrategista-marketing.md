@@ -7,6 +7,10 @@ tags: [system, agentes, openbot, fury, estrategista, marketing, growth, registoo
 
 # Blueprint do Agente #2 — Fury (Estrategista de Marketing & Growth)
 
+> **Histórico (desde 2026-11-30).** A definição viva do Fury está em [`_docs/agentes/fury.md`](agentes/fury.md) (alma)
+> e no manual de cada projeto (`.agents/agentes/fury.md`). Este blueprint fica como registro de como chegamos até aqui;
+> a instrução v1 abaixo não vale mais. Mapa: [`_docs/agentes/README.md`](agentes/README.md).
+
 > Parte da [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] · [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]].
 > Status: **Desenho fechado em 2026-11-25** — pronto para a **Onda 1B** (junto com o Roteirista).
 > Escopo atual: **100% focado no Registoo** (com estrutura modular para replicar depois em `pictae`, `historuja` e demais projetos da startup).
