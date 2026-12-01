@@ -180,7 +180,10 @@ sudo ls -la "$B/_area"
 
 ## 6. Agentes & Rotinas Configurados no OpenBot
 
-> **Descoberta importante da implantação:** o campo de *Instruções* de cada agente no OpenBot tem **limite rígido de 2.000 caracteres**.
+> ~~**Descoberta importante da implantação:** o campo de *Instruções* de cada agente no OpenBot tem **limite rígido de 2.000 caracteres**.~~
+> **Corrigido em 2026-12-01 (conferido no código do OpenBot):** o limite de 2.000 caracteres é do campo **Descrição**, onde
+> a definição tinha sido colada por engano. O campo **Instruções** aceita 32.000 caracteres. A Descrição fica curta (é o que
+> os outros agentes leem para delegar) e o Núcleo vai para as Instruções. Detalhes: `_docs/agentes/README.md`, seção 4.
 > **Padrão oficial adotado:** salvar no app um **núcleo enxuto (< 1.900 chars)** que manda o agente ler a definição versionada no git.
 > **Atualizado em 2026-11-30:** o núcleo de cada agente é a seção "Núcleo para o OpenBot" da alma dele, em
 > `_docs/agentes/<nome>.md`; os blueprints datados viraram histórico. Os blocos de instrução abaixo (ex.: o da Gabs em

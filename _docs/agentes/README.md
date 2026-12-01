@@ -27,6 +27,10 @@ instruções). Esta estrutura em três camadas foi decidida em 2026-11-30 (plan-
 Analogia: a alma é quem a pessoa é; o manual é o jeito de trabalhar de cada cliente. O Fury é o mesmo no Registoo ou
 no Pictae; o manual muda.
 
+**No app do OpenBot, por agente, só dois textos vindos da alma:** o **Título e a Descrição** (curtos: é o que os
+outros agentes leem para decidir a quem delegar) e o **Núcleo**, colado no campo **Instruções**. Os dois ficam em
+seções próprias de cada alma.
+
 **Fora do git (configurado no app do OpenBot):** modelo, nível de esforço, rotinas agendadas, MCPs e credenciais. O
 registro do que está configurado fica no runbook [[2026-11-27-runbook-setup-vps-openbot]] (seção 6); a escolha de modelo
 por papel, na [[2026-11-23-matriz-de-modelos-equipe-agentes-openbot]].
@@ -78,8 +82,8 @@ o Gabriel mantém o ecossistema inteiro; ela só **lê** a própria alma (ver "I
    - muda modelo, esforço, rotina agendada ou MCP → **app do OpenBot** + registro no runbook (seção 6).
 3. **Edite só o arquivo certo.** Não copie regra de um arquivo para outro: aponte.
 4. **Registre** a mudança no `MUDANCAS.md` da camada (alma aqui; operação no projeto), no mesmo commit.
-5. **Mudou o núcleo colado no OpenBot** (seção "Núcleo para o OpenBot" da alma)? Avise o Gabriel para colar de novo.
-   É o único caso que exige ação manual dele.
+5. **Mudou a Descrição ou o Núcleo** (seções "Descrição no OpenBot" e "Núcleo para o OpenBot" da alma)? Avise o
+   Gabriel para colar de novo no app. É o único caso que exige ação manual dele.
 6. **Agente novo:** escreva a alma aqui (use uma existente como modelo e a
    [[2026-11-23-arquitetura-inicial-equipe-agentes-openbot]] para as fronteiras), acrescente-o nas tabelas da seção 2,
    crie o manual em cada projeto onde ele atua e registre nos dois `MUDANCAS.md`. Se ele muda a fronteira de outro
@@ -91,13 +95,28 @@ agente (ou para você), proponha ao Gabriel seguindo este protocolo; não apliqu
 
 ---
 
-## 4. O núcleo no OpenBot
+## 4. Os campos do agente no OpenBot
 
-O campo de instrução de cada agente no OpenBot aceita **no máximo 2.000 caracteres**. Por isso, ali fica só o núcleo
-(seção "Núcleo para o OpenBot" de cada alma): quem ele é em poucas linhas e o ritual de início de toda rotina
-(atualizar os repositórios, ler a alma, o manual e as mudanças novas). O resto ele lê do git. Assim nada da definição
-existe só dentro de um servidor (lição do Hermes, [[2026-11-20-agente-secretario-do-brain]]), e a troca de servidor
-não perde nada.
+Conferido no código do OpenBot (`nightly-labs/openbot`, 2026-12-01):
+
+| Campo | Limite | O que é | O que vai nele |
+|---|---|---|---|
+| **Título + Descrição** | 2.000 caracteres | O "remit" do agente: entra no prompt dele e é o que os outros agentes comparam para decidir a quem delegar | A seção "Descrição no OpenBot" da alma (uma ou duas frases do que ele faz) |
+| **Instruções** | 32.000 caracteres | Um arquivo `AGENTS.md` (ou `CLAUDE.md`) na raiz do workspace próprio do agente, carregado em todo turno; define persona, idioma, formato e delegação | O Núcleo da alma: quem ele é e o ritual de início (atualizar os repositórios, ler alma, manual e mudanças novas) |
+
+O resto o agente lê do git. Assim nada da definição existe só dentro de um servidor (lição do Hermes,
+[[2026-11-20-agente-secretario-do-brain]]), e a troca de servidor não perde nada.
+
+**Cuidados que vêm do próprio OpenBot:**
+- Até 2026-12-01 a definição de cada agente estava colada na **Descrição** (o limite de 2.000 caracteres anotado no
+  runbook era o dela). A Descrição volta a ser curta e a definição vai para as Instruções.
+- O OpenBot orienta o agente a gravar toda regra duradoura ("sempre", "nunca") nas próprias Instruções. Para a regra
+  não ficar escondida fora do git, cada Núcleo manda o agente propor a mudança na alma ou no manual.
+- **Possibilidade a testar (plan-050, F5):** o OpenBot segue link simbólico ao ler o arquivo de Instruções. O
+  `AGENTS.md` do workspace de cada agente poderia apontar para o Núcleo no clone do Brain e se atualizar a cada
+  `git pull`, sem colar nada. Antes, é preciso garantir que o agente não edite esse arquivo (a edição cairia no Brain).
+- O OpenBot tem controle de acesso por pasta (pastas anexadas, excluídas e modo de acesso imposto), um caminho
+  possível para endurecer o isolamento da Remy no futuro.
 
 ---
 

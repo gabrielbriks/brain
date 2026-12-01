@@ -15,6 +15,15 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-01: Descrição curta, Núcleo nas Instruções, regra duradoura vai para o git
+
+- **Afeta:** Gabs, Fury, Hill, EDITH, Zoe, Remy.
+- **O que muda:** a definição de cada agente estava colada no campo Descrição do OpenBot. A Descrição passa a ser
+  curta (seção "Descrição no OpenBot" de cada alma), porque é o que os outros agentes leem para delegar; o Núcleo vai
+  para o campo Instruções (até 32.000 caracteres). Regra duradoura nova do Gabriel não fica só nas Instruções nem na
+  memória: o agente segue e propõe a mudança na alma ou no manual.
+- **Onde:** `_docs/agentes/README.md` (seção 4) e cada alma.
+
 ## 2026-11-30: as almas passam a viver em `_docs/agentes/`
 
 - **Afeta:** Gabs, Fury, Hill, EDITH, Zoe, Remy.
