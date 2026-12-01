@@ -67,6 +67,53 @@ sudo ufw --force enable
 chmod 700 "$HOME"
 ```
 
+### 2.4 Política do Tailscale SSH: `check` x `accept` (aprendido em 2026-12-01)
+
+São **dois prazos diferentes**, e é fácil confundir:
+
+| | **Key expiry** (painel *Machines*) | **Check do Tailscale SSH** (painel *Access controls*, bloco `"ssh"`) |
+|---|---|---|
+| O que expira | A chave **da máquina** na tailnet | A **confirmação de identidade** de quem abre o SSH |
+| Se expira | A VM sai da tailnet; nada conecta | A rede funciona, mas o SSH para e mostra `Tailscale SSH requires an additional check` com um link `login.tailscale.com/a/...` |
+| Prazo | 180 dias (desativado na 2.2) | **12 h**, fixo no plano gratuito |
+
+- A política padrão da tailnet põe **todo** SSH em `check` (`users: ["autogroup:nonroot", "root"]`). Com SSH não
+  interativo (sync, hooks, rotinas), o comando fica parado esperando o link até estourar o tempo.
+- **`checkPeriod` personalizado (ex.: `168h`) só existe nos planos Premium/Enterprise.** No gratuito o painel recusa
+  ao salvar.
+- **Check é avaliado antes de accept, seja qual for a ordem no arquivo.** Para um usuário pular o check, ele precisa
+  **sair de toda regra de check**; só acrescentar uma regra `accept` não muda nada (`autogroup:nonroot` inclui o `mg`).
+- **Decisão (2026-12-01):** `accept` só para o usuário admin da VM (`mg`), `root` continua em `check`. Motivo: o
+  sync de capturas/mídia do Registoo e as rotinas precisam de SSH sem intervenção. Custo aceito: quem estiver no PC
+  do Gabriel entra como `mg`, que tem `sudo` sem senha (padrão do Azure); a VM segue sem porta aberta para a
+  internet. Rever se o PC deixar de ser a única origem de confiança ou se o plano virar pago (aí cabe o check 168h).
+
+No *Access controls* → **JSON editor** (não use o *Add rule* do editor visual: ele cria uma **grant** de rede, não
+mexe no SSH):
+
+```json
+"ssh": [
+    // mg: sem check (sync e rotinas automáticas para a VPS do OpenBot)
+    {
+        "action": "accept",
+        "src":    ["autogroup:member"],
+        "dst":    ["autogroup:self"],
+        "users":  ["mg"]
+    },
+    // root: continua com check
+    {
+        "action": "check",
+        "src":    ["autogroup:member"],
+        "dst":    ["autogroup:self"],
+        "users":  ["root"]
+    },
+],
+```
+
+> Na VPS nova, troque `mg` pelo usuário admin dela. Alternativa estudada e não adotada: desligar o Tailscale SSH
+> (`tailscale set --ssh=false`) e usar o OpenSSH da VM pela tailnet com chave; tira o check também, mas mexe na VM e
+> tem risco de ficar trancado fora durante a troca.
+
 ---
 
 ## 3. Preparação do Ubuntu 24.04 LTS (Base + Node + Swap + Fuso)
@@ -315,6 +362,16 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
     sudo chmod 440 /etc/sudoers.d/openbot-sync
     ```
   - **No PC local (`apps/video/.env`, fora do Git):** adicionar `OPENBOT_VPS_HOST=mg@<IP_TAILSCALE>`.
+- **Mídia final das peças (`marketing/pecas/<peça>/midia/`, fora do Git — sync nos dois sentidos ✅ 2026-12-01, plan-050 F3):**
+  - `pnpm --filter video video:sync-midia [--dry-run]` no PC local: local → `~/registoo-midia/` do `mg` (pasta de
+    passagem) → `/usr/local/bin/openbot-sync-midia` (sudo) troca com o workspace nos dois sentidos → local. **Sem
+    `--delete`** e com `--update`: nada produzido de um lado some pelo outro; versão no nome do arquivo. Tutoriais,
+    `apps/video/out/` e links simbólicos ficam fora.
+  - **Diferente do `openbot-sync-captures`, o script é versionado** no `registoo-check`:
+    `apps/video/vps/openbot-sync-midia.sh`. Instalação e atualização (`scp` + `sudo install` + regra em
+    `/etc/sudoers.d/openbot-sync-midia`) em `apps/video/vps/README.md`. Ele também põe `marketing/pecas/*/midia/`
+    no `.git/info/exclude` do workspace.
+  - Precisa do SSH sem check para o `mg` (seção 2.4); senão trava esperando o link do Tailscale.
 
 ### 6.9 Calibração de Nível de Esforço (Reasoning Effort) — Aplicada ✅
 | Agente | Esforço configurado | Motivo |
@@ -352,5 +409,10 @@ Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
 1. Subir a nova máquina com **Ubuntu 24.04 LTS x64** e executar as **Seções 2 a 5** deste runbook (leva ~15 min).
 2. **Atenção aos logins do OpenBot:** credenciais de provedores (Google AI Pro, etc.) **não migram** entre hosts — reconectar pela interface do app no novo servidor.
 3. Replicar os agentes e rotinas da **Seção 6** *(todos os blueprints, histórico e skills já vêm automaticamente via `git clone` do Brain e do `registoo-check`)*.
-4. Validar 1 captura da `Gabs` + 1 render da `Zoe` no servidor novo antes de desligar o antigo.
-5. No Azure, **deletar o Resource Group `rg-obot-piloto` inteiro** (remove VM, disco, IP público e NSG de uma só vez sem deixar nada órfão cobrando) e remover a máquina antiga do painel do Tailscale.
+4. **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
+   reinstalar os scripts de sync da seção 6.8 (`openbot-sync-captures` do runbook e `openbot-sync-midia` do
+   `apps/video/vps/README.md`), com as regras do `sudoers.d`. **Antes de trocar**, rodar `video:sync-midia` contra a
+   VPS antiga para trazer ao local a mídia que só existe lá (renders da Zoe). Depois, apontar `OPENBOT_VPS_HOST` (no
+   `apps/video/.env` local) para a nova e rodar `video:sync-midia` e `video:sync-vps` para levar mídia e capturas.
+5. Validar 1 captura da `Gabs` + 1 render da `Zoe` no servidor novo antes de desligar o antigo.
+6. No Azure, **deletar o Resource Group `rg-obot-piloto` inteiro** (remove VM, disco, IP público e NSG de uma só vez sem deixar nada órfão cobrando) e remover a máquina antiga do painel do Tailscale.
