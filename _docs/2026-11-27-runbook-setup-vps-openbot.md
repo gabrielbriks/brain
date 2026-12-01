@@ -280,7 +280,10 @@ Blueprint completo: `_docs/2026-11-24-blueprint-gabs-secretaria-do-brain.md`
    - Prompt: `git pull --rebase`, ler `open`/`in-progress` de `_projeto/registoo/` e `_area/empreendedor/` + `_inbox/`, entregar 5–8 linhas com Top 3 do Registoo + pendências + 1 alerta de trava. Somente briefing, sem editar arquivos.
 
 ### 6.3 Clone blindado do `registoo-check` (Onda 1B — Ativo ✅)
-Clonado em `/var/lib/openbot/workspaces/registoo-check` na branch dedicada **`marketing/agentes`** (criada a partir de `origin/docs/openbot-growth-skills` para já herdar as 3 skills proprietárias e `marketing/dores-e-subdores.md`, sem nunca tocar em `main`/`develop`):
+Clonado em `/var/lib/openbot/workspaces/registoo-check`, **na branch `develop`** (desde 2026-12-01, plan-050 F5). Cada
+peça ou tarefa dos agentes vai numa **branch curta** a partir do `develop` atualizado, que volta por PR (regra no
+`marketing/README.md` do projeto). Até 2026-11-30 o clone ficava na branch dedicada `marketing/agentes`, que derivou 71
+commits do `develop` sem ninguém perceber; ela foi aposentada (F1 levou os commits dela ao `develop`).
 ```bash
 R=/var/lib/openbot/workspaces/registoo-check
 sudo -H -u openbot git clone --filter=blob:none --no-checkout \
@@ -288,18 +291,18 @@ sudo -H -u openbot git clone --filter=blob:none --no-checkout \
 sudo -H -u openbot git -C "$R" sparse-checkout init --cone
 sudo -H -u openbot git -C "$R" sparse-checkout set \
   marketing .agents .claude apps/video \
-  docs/issues docs/legal docs/marketing
-sudo -H -u openbot git -C "$R" checkout \
-  -b marketing/agentes origin/docs/openbot-growth-skills
+  docs/issues docs/legal docs/marketing docs/learnings docs/plans
+sudo -H -u openbot git -C "$R" checkout -b develop --track origin/develop
 sudo -H -u openbot git -C "$R" config user.name "OpenBot Team"
-sudo -H -u openbot git -C "$R" push -u origin marketing/agentes
 # Validação: em $R/apps só deve existir "video" (zero api/web/landing)
 sudo ls -la "$R" "$R/apps"
 ```
+- Mídia final das peças (`marketing/pecas/*/midia/`) e `apps/video/out/` ficam fora do git; a mídia chega e volta pelo
+  `video:sync-midia` (6.8).
 
 ### 6.4 Agente #2 — `Fury` (Onda 1B — Ativo ✅ · MCPs Zernio + Buffer Ativos ✅)
 - **Modelo:** `Claude Opus 5.5` *(via Antigravity)* ou `Gemini 4 Carbon` · **Esforço atual:** `High` *(adequado — baixa frequência, alta decisão)*
-- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`marketing/agentes`) + `/var/lib/openbot/workspaces/brain`
+- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas agendadas (fuso `America/Sao_Paulo`):**
   1. **`Fury — Review Semanal`** — **Segunda às 07:11** (`11 7 * * 1`) *(logo após o Briefing da `Gabs` às 06:01)*
   2. **`Fury — Check-in Mesa de Ideias`** — **Sexta às 16:30** (`30 16 * * 5`)
@@ -311,7 +314,7 @@ sudo ls -la "$R" "$R/apps"
 
 ### 6.5 Agente #3 — `Hill` (Onda 1B — Ativa ✅)
 - **Modelo:** `Claude Sonnet 5.5` *(via Antigravity)* ou `Gemini 4 Neon` · **Esforço atual:** `High` *(ponto de revisão: testar baixar para `Medium` se ficar lenta ou gastar muita cota no dia a dia)*
-- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`marketing/agentes`) + `/var/lib/openbot/workspaces/brain`
+- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas:** nenhuma *(100% sob demanda)*
 
 ### 6.6 Preparação do motor visual da `Zoe` (Onda 1C — Ativo ✅)
@@ -334,13 +337,13 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 
 ### 6.7 Agente #4 — `EDITH` (Onda 1C — Ativa ✅)
 - **Modelo:** `Gemini 4 Argon` *(fallback: `Gemini 4 Neon`)* · **Esforço:** `High`
-- **Repos:** `/var/lib/openbot/workspaces/brain` (`main`) + `/var/lib/openbot/workspaces/registoo-check` (`marketing/agentes`)
+- **Repos:** `/var/lib/openbot/workspaces/brain` (`main`) + `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa)
 - **Rotina agendada (fuso `America/Sao_Paulo`):**
   1. **`EDITH — Varredura Semanal (4 Lentes)`** — **Quarta-feira às 09:30** (`30 9 * * 3`) *(horário escolhido para pegar também publicações frescas do início do dia)*
 
 ### 6.8 Agente #5 — `Zoe` (Onda 1C — Ativa ✅)
 - **Modelo:** `Gemini 4 Neon` *(Frente A / Remotion)* ou `Claude Opus 5.5` / `Gemini 4 Carbon` *(benchmark Frente B)* · **Esforço:** `High`
-- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`marketing/agentes`) + `/var/lib/openbot/workspaces/brain`
+- **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas:** nenhuma *(100% sob demanda após roteiro aprovado da `Hill`)*
 - **Pendente (quando ativar áudio automatizado na VM):** configurar `registoo-check/apps/video/.env` com `GEMINI_API_KEY` (Paid Tier) para `gemini-3.8-flash-tts` (`voice_n6ochgvc6bix`) — ver [[2026-11-26-referencia-tts-gemini-38-flash-zoe]].
 - **Acervo de capturas do app (`public/captures/`, fora do Git — sync automatizado ✅):**
