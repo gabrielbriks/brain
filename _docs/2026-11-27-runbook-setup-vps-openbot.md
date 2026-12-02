@@ -368,7 +368,8 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 - **Modelo:** `Gemini 4 Neon` *(Frente A / Remotion)* ou `Claude Opus 5.5` / `Gemini 4 Carbon` *(benchmark Frente B)* · **Esforço:** `High`
 - **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas:** nenhuma *(100% sob demanda após roteiro aprovado da `Hill`)*
-- **Pendente (quando ativar áudio automatizado na VM):** configurar `registoo-check/apps/video/.env` com `GEMINI_API_KEY` (Paid Tier) para `gemini-3.8-flash-tts` (`voice_n6ochgvc6bix`) — ver [[2026-11-26-referencia-tts-gemini-38-flash-zoe]].
+- **Chave do Gemini TTS:** `GEMINI_API_KEY` fica no **cofre do OpenBot** (não em `.env` do workspace); a Zoe lê direto de lá ao gerar áudio. Conferido em 2026-12-02: a chave responde e o `gemini-3.8-flash-tts` está liberado; falta um áudio de teste com a voz `voice_n6ochgvc6bix` — ver [[2026-11-26-referencia-tts-gemini-38-flash-zoe]].
+- **Catálogo das capturas:** `registoo-check/apps/video/CAPTURAS.md` (no git, plan-050 F6) diz que tela é cada arquivo de `public/captures/`, as áreas medidas e o componente certo.
 - **Acervo de capturas do app (`public/captures/`, fora do Git — sync automatizado ✅):**
   - Como a VPS não sobe `apps/api`/`apps/web`, configuramos sync automático via Tailscale (`pnpm --filter video video:sync-vps` e hook automático ao final de `video:capture` quando `OPENBOT_VPS_HOST` está definido em `apps/video/.env`).
   - **Na VM (1 vez só):**
