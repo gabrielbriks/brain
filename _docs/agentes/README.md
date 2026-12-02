@@ -101,8 +101,22 @@ Conferido no código do OpenBot (`nightly-labs/openbot`, 2026-12-01):
 
 | Campo | Limite | O que é | O que vai nele |
 |---|---|---|---|
-| **Título + Descrição** | 2.000 caracteres | O "remit" do agente: entra no prompt dele e é o que os outros agentes comparam para decidir a quem delegar | A seção "Descrição no OpenBot" da alma (uma ou duas frases do que ele faz) |
-| **Instruções** | 32.000 caracteres | Um arquivo `AGENTS.md` (ou `CLAUDE.md`) na raiz do workspace próprio do agente, carregado em todo turno; define persona, idioma, formato e delegação | O Núcleo da alma: quem ele é e o ritual de início (atualizar os repositórios, ler alma, manual e mudanças novas) |
+| **Título + Descrição** | título 120, descrição 2.000 caracteres | O "remit" (escopo fixo) do agente: entra no prompt dele e é o que os outros comparam para decidir a quem delegar | A seção "Descrição no OpenBot" da alma |
+| **Instruções** | 32.000 caracteres | O arquivo `/var/lib/openbot/OpenBot/Agents/agent-<uuid>/AGENTS.md`, na pasta própria do agente (não é o `AGENTS.md` dos repositórios), carregado em todo turno; define persona, idioma, formato e delegação. Confirmado em 2026-12-01: o Fury é o `agent-3676f684-…` | O Núcleo da alma: quem ele é e o ritual de início (atualizar os repositórios, ler alma, manual e mudanças novas) |
+
+**Como o OpenBot usa os campos** (código-fonte, 2026-12-01; pesquisa completa em
+[[2026-12-01-openbot-campos-de-agente-e-branches-multiagente]]):
+- A delegação casa o trabalho com **título e descrição, não com o nome** (o nome já vai à parte). A lista de agentes
+  (`list_agents`) mostra só os **300 primeiros caracteres** da descrição; o texto inteiro, só com `read_agent`.
+- Por isso a Descrição é escrita em **terceira pessoa, sem o nome**, com o essencial e o **"não faz"** (quem faz o
+  trabalho vizinho) nos 300 primeiros caracteres. Tom de instrução ("Você é...") é das Instruções.
+- **Um agente não vê o chat nem a memória do outro:** a mensagem de delegação ou de passagem tem que se bastar
+  sozinha (objetivo, contexto, o que conta como entregue). A memória de cada agente é pequena (500 caracteres por
+  item) e privada.
+- Em threads paralelas do mesmo agente, o OpenBot orienta não rodar `switch`, `commit` ou `rebase` sem o usuário
+  pedir (dividem a pasta). Se um agente hesitar no ritual do Núcleo por isso, deixar explícito no Núcleo que o ritual
+  é pedido do Gabriel.
+- O OpenBot põe rodapé de co-autor nos commits por padrão (mostra qual agente commitou); não remover.
 
 O resto o agente lê do git. Assim nada da definição existe só dentro de um servidor (lição do Hermes,
 [[2026-11-20-agente-secretario-do-brain]]), e a troca de servidor não perde nada.
@@ -112,9 +126,10 @@ O resto o agente lê do git. Assim nada da definição existe só dentro de um s
   runbook era o dela). A Descrição volta a ser curta e a definição vai para as Instruções.
 - O OpenBot orienta o agente a gravar toda regra duradoura ("sempre", "nunca") nas próprias Instruções. Para a regra
   não ficar escondida fora do git, cada Núcleo manda o agente propor a mudança na alma ou no manual.
-- **Possibilidade a testar (plan-050, F5):** o OpenBot segue link simbólico ao ler o arquivo de Instruções. O
-  `AGENTS.md` do workspace de cada agente poderia apontar para o Núcleo no clone do Brain e se atualizar a cada
-  `git pull`, sem colar nada. Antes, é preciso garantir que o agente não edite esse arquivo (a edição cairia no Brain).
+- **Link simbólico das Instruções para o Brain: avaliado e arquivado (2026-12-01).** Seria possível apontar o
+  `AGENTS.md` da pasta do agente para o Brain, mas o Núcleo é uma seção da alma (não um arquivo) e o botão Editar, ou
+  o próprio agente gravando uma regra, escreveria direto no clone do Brain, sem PR. O Núcleo quase não muda; colar à
+  mão (passo 5 do protocolo) é mais seguro.
 - O OpenBot tem controle de acesso por pasta (pastas anexadas, excluídas e modo de acesso imposto), um caminho
   possível para endurecer o isolamento da Remy no futuro.
 
@@ -135,4 +150,5 @@ O resto o agente lê do git. Assim nada da definição existe só dentro de um s
   para quando o esquadrão crescer.
 - **Benchmark da Zoe** (Opus 5.5 vs. Gemini 4 Carbon/Neon, Frente B): [[2026-11-25-benchmark-zoe-opus-vs-gemini]], sem
   resultado ainda.
-- **Recorte do clone do `registoo-check` na VPS** passa a incluir `docs/learnings` e `docs/plans` (plan-050, F5).
+- ~~Recorte do clone do `registoo-check` na VPS com `docs/learnings` e `docs/plans`~~ (feito em 2026-12-01, plan-050
+  F5; o clone está no `develop`).

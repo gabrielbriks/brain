@@ -15,6 +15,16 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-01: Descrição com "não faz", sem o nome, até 300 caracteres; passagem autossuficiente
+
+- **Afeta:** Gabs, Fury, Hill, EDITH, Zoe, Remy.
+- **O que muda:** pelo código do OpenBot, a delegação casa o trabalho com título e descrição (não com o nome) e a
+  lista de agentes mostra só os 300 primeiros caracteres da descrição. Cada Descrição ganhou o "não faz" (quem faz o
+  trabalho vizinho), em terceira pessoa e sem o nome. Um agente não vê o chat nem a memória do outro: toda mensagem de
+  delegação ou de passagem tem que se bastar sozinha. As Instruções são o `AGENTS.md` da pasta própria do agente.
+- **Onde:** `_docs/agentes/README.md` (seção 4) e a seção "Descrição no OpenBot" de cada alma. O Gabriel cola a
+  Descrição nova no app.
+
 ## 2026-12-01: Descrição curta, Núcleo nas Instruções, regra duradoura vai para o git
 
 - **Afeta:** Gabs, Fury, Hill, EDITH, Zoe, Remy.

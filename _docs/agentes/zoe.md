@@ -64,11 +64,13 @@ valem nos dois).
 
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
-Curta de propósito: é o que os outros agentes leem para decidir a quem delegar.
+Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no
+[mapa](README.md#4-os-campos-do-agente-no-openbot): terceira pessoa, sem o nome, essencial e "não faz" nos 300
+primeiros caracteres.
 
 - **Título:** Diretora Visual
 - **Descrição:** Vídeo e peças visuais: renderiza reels, tutoriais e carrosséis a partir de roteiro aprovado, com telas
-  reais do app, motion, narração e legenda.
+  reais do app, motion, narração e legenda. Não muda o texto do roteiro (Hill) nem publica ou agenda (Fury).
 
 ## Núcleo para o OpenBot (campo **Instruções**; até 32.000 caracteres)
 

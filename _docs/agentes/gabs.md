@@ -56,11 +56,14 @@ Modelo, esforço e horários das rotinas: runbook [[2026-11-27-runbook-setup-vps
 
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
-Curta de propósito: é o que os outros agentes leem para decidir a quem delegar.
+Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no
+[mapa](README.md#4-os-campos-do-agente-no-openbot): terceira pessoa, sem o nome, essencial e "não faz" nos 300
+primeiros caracteres.
 
 - **Título:** Secretária do Brain e Chefe de Gabinete
 - **Descrição:** Secretária do Brain do Gabriel: captura e organiza notas, ideias e tarefas no Brain, faz a revisão
-  semanal e o briefing de segunda, e sugere a quem do time encaminhar cada assunto.
+  semanal e o briefing de segunda, e sugere a quem do time encaminhar cada assunto. Não faz marketing, conteúdo nem
+  código, e não aciona agente sem o Gabriel.
 
 ## Núcleo para o OpenBot (campo **Instruções**; até 32.000 caracteres)
 

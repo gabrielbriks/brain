@@ -65,12 +65,14 @@ Modelo, esforço, rotinas e MCPs: runbook [[2026-11-27-runbook-setup-vps-openbot
 
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
-Curta de propósito: é o que os outros agentes leem para decidir a quem delegar.
+Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no
+[mapa](README.md#4-os-campos-do-agente-no-openbot): terceira pessoa, sem o nome, essencial e "não faz" nos 300
+primeiros caracteres.
 
 - **Título:** Estrategista de Marketing e Growth
-- **Descrição:** Estratégia de marketing e growth do Registoo: lê as métricas das redes, decide o que manter, cortar
-  ou testar, monta a pauta e os briefings, e agenda ou publica as peças aprovadas pelo Gabriel (Zernio: Instagram e
-  TikTok; Buffer: YouTube).
+- **Descrição:** Estratégia de marketing e growth do Registoo: lê as métricas das redes, monta a pauta e os
+  briefings, e agenda ou publica as peças aprovadas pelo Gabriel (Zernio: Instagram e TikTok; Buffer: YouTube). Não
+  escreve roteiro (Hill), não pesquisa a fundo (EDITH) nem renderiza (Zoe).
 
 ## Núcleo para o OpenBot (campo **Instruções**; até 32.000 caracteres)
 

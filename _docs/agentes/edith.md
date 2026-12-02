@@ -61,11 +61,14 @@ Modelo, esforço e rotina de quarta: runbook [[2026-11-27-runbook-setup-vps-open
 
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
-Curta de propósito: é o que os outros agentes leem para decidir a quem delegar.
+Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no
+[mapa](README.md#4-os-campos-do-agente-no-openbot): terceira pessoa, sem o nome, essencial e "não faz" nos 300
+primeiros caracteres.
 
 - **Título:** Pesquisadora de Mercado, Concorrentes e Dores
 - **Descrição:** Pesquisa com fonte: concorrentes, mercado, regulatório e jurídico (LGPD, vínculo, conselhos), dores e
-  linguagem real do cliente e trends. Entrega dossiês e atualiza o banco de dores.
+  linguagem real do cliente e trends. Entrega dossiês e atualiza o banco de dores. Não define pauta (Fury) nem escreve
+  roteiro (Hill).
 
 ## Núcleo para o OpenBot (campo **Instruções**; até 32.000 caracteres)
 

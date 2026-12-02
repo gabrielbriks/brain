@@ -64,8 +64,9 @@ Modelo, esforço, credenciais e rotina mensal: runbook [[2026-11-27-runbook-setu
 
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
-Curta de propósito: é o que os outros agentes leem para decidir a quem delegar. A frase final evita que um agente da
-startup mande trabalho para ela.
+Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no
+[mapa](README.md#4-os-campos-do-agente-no-openbot): terceira pessoa, sem o nome, essencial e "não faz" nos 300
+primeiros caracteres. A frase final evita que um agente da startup mande trabalho para ela.
 
 - **Título:** Gestora da Casa e da Despensa
 - **Descrição:** Casa da família do Gabriel e da Luana: despensa, estoque, lista de compras e orçamento do mercado
