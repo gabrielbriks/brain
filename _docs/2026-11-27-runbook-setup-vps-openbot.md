@@ -236,6 +236,29 @@ sudo ls -la "$B/_area"
 > `_docs/agentes/<nome>.md`; os blueprints datados viraram histórico. Os blocos de instrução abaixo (ex.: o da Gabs em
 > 6.1) ficam como registro do que estava colado antes. Mapa: `_docs/agentes/README.md`.
 
+### 6.0 Onde fica cada agente na VPS (conferido em 2026-12-01)
+
+O campo **Instruções** de cada agente é o arquivo `AGENTS.md` na pasta própria dele (não é o `AGENTS.md` dos
+repositórios). O conteúdo é o Núcleo da alma, colado pelo app em 2026-12-01.
+
+| Agente | Pasta (`/var/lib/openbot/OpenBot/Agents/...`) |
+|---|---|
+| Fury | `agent-3676f684-9cb8-4d51-a6dd-8449ed49d226` |
+| Hill | `agent-995731f7-75f7-484a-93e0-06581eedcc63` |
+| EDITH | `agent-c9db5f5f-6f83-481b-9811-c49a3c29f1ed` |
+| Zoe | `agent-a505eaf2-dd33-4b25-9d30-6492152876ad` |
+| Gabs | `agent-9daba70e-1503-4d71-88e4-9f17c0ec9434` |
+| Remy | `agent-ce9646a3-a65c-45e0-9454-72db8b3fdece` |
+| (sem agente) | `agent-5fea281b-e596-4cc2-9ef0-2f20ec90d410`: a mais antiga (26/11, logo após a instalação), sem Instruções; provavelmente de um agente de teste apagado no app |
+
+Conferir as Instruções de todos de uma vez (pelo PC local, com o `OPENBOT_VPS_HOST`):
+
+```bash
+ssh "$OPENBOT_VPS_HOST" 'for d in $(sudo ls /var/lib/openbot/OpenBot/Agents); do
+  F=/var/lib/openbot/OpenBot/Agents/$d/AGENTS.md
+  sudo test -f $F && echo "$d $(sudo head -c 40 $F | head -1)" || echo "$d SEM AGENTS.md"; done'
+```
+
 ### 6.1 Agente #1 — `Gabs` (Onda 1A — Ativa ✅)
 - **Modelo:** `Gemini 3.8 Flash` *(fallback: `Gemini 4 Hydrogen`)*
 - **Workspace / Repo:** `/var/lib/openbot/workspaces/brain`
@@ -411,7 +434,7 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
 1. Subir a nova máquina com **Ubuntu 24.04 LTS x64** e executar as **Seções 2 a 5** deste runbook (leva ~15 min).
 2. **Atenção aos logins do OpenBot:** credenciais de provedores (Google AI Pro, etc.) **não migram** entre hosts — reconectar pela interface do app no novo servidor.
-3. Replicar os agentes e rotinas da **Seção 6** *(todos os blueprints, histórico e skills já vêm automaticamente via `git clone` do Brain e do `registoo-check`)*.
+3. Replicar os agentes e rotinas da **Seção 6** *(almas, manuais e skills já vêm pelo `git clone` do Brain e do `registoo-check`)*. **Por agente, no app:** Título e Descrição (seção "Descrição no OpenBot" da alma) e **Instruções** (seção "Núcleo para o OpenBot"). As pastas `agent-<uuid>` mudam no servidor novo: atualizar a tabela da 6.0 e conferir com o comando dela.
 4. **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
    reinstalar os scripts de sync da seção 6.8 (`openbot-sync-captures` do runbook e `openbot-sync-midia` do
    `apps/video/vps/README.md`), com as regras do `sudoers.d`. **Antes de trocar**, rodar `video:sync-midia` contra a
