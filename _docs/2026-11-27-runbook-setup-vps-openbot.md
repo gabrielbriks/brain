@@ -110,6 +110,32 @@ mexe no SSH):
 ],
 ```
 
+**Armadilha (aprendida em 2026-12-02):** a política nasce com uma regra de check padrão (`"users":
+["autogroup:nonroot", "root"]`, comentário "Allow all users to SSH into their own devices in check mode"). Se ela
+ficar no arquivo junto das duas regras novas, o accept do `mg` **nunca vale**: `autogroup:nonroot` inclui o `mg` e o
+check vence. Sintoma: um dia depois de salvar, o SSH ainda mostrava "Tailscale SSH requires an additional check". O
+bloco `"ssh"` tem que ter **só** as duas regras acima.
+
+**Diagnóstico certeiro (não suponha, leia o que a VM recebeu):**
+
+```bash
+# Na VM: as regras de SSH que o nó recebeu do painel
+sudo tailscale debug netmap | python3 -c "
+import json,sys
+for r in (json.load(sys.stdin).get('SSHPolicy') or {}).get('rules',[]):
+    a=r.get('action',{})
+    print('check' if a.get('holdAndDelegate') else 'accept', sorted(k for k in r.get('sshUsers',{}) if k!='0'))
+"
+# Certo: "check ['root']" e "accept ['mg', ...]". Um 'check' com '*' = autogroup:nonroot ainda no arquivo.
+# Uma linha 'accept' extra com poucas origens é a autenticação recente (vale 12 h e some sozinha).
+tailscale status --json | python3 -c "import json,sys; print(json.load(sys.stdin)['Self'].get('Tags'))"
+# None = sem tag (autogroup:self casa). Com tag, o dst das regras tem de ser a tag.
+```
+
+Validado em 2026-12-02: depois de tirar o `autogroup:nonroot` do check, o `mg` entra sem pedir link. A pesquisa que
+embasou (doc oficial: check antes de accept; `autogroup:self` não casa com dispositivo tagueado; `checkPeriod` pago) foi
+feita por um agente Sonnet; a prova veio do `debug netmap`.
+
 > Na VPS nova, troque `mg` pelo usuário admin dela. Alternativa estudada e não adotada: desligar o Tailscale SSH
 > (`tailscale set --ssh=false`) e usar o OpenSSH da VM pela tailnet com chave; tira o check também, mas mexe na VM e
 > tem risco de ficar trancado fora durante a troca.
