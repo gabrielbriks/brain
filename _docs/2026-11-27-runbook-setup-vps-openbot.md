@@ -233,6 +233,40 @@ sudo chmod 600 /var/lib/openbot/.git-credentials
 unset GH_TOKEN
 ```
 
+### 5.2.1 GitHub CLI (`gh`) para os agentes abrirem PR (instalado em 2026-12-02)
+
+Sem o `gh`, os agentes faziam a branch curta e o push, mas paravam antes da PR (a EDITH, na primeira rotina com o
+ritual novo). Instalação pelo repositório apt oficial (`cli/cli`, `docs/install_linux.md`):
+
+```bash
+(type -p wget >/dev/null || (sudo apt-get update && sudo apt-get install -y wget)) \
+  && sudo mkdir -p -m 755 /etc/apt/keyrings \
+  && out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  && cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+  && sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+     | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+  && sudo apt-get update && sudo apt-get install -y gh
+```
+
+Autenticação do usuário `openbot` com o mesmo PAT da 5.1, lido do `.git-credentials` sem aparecer na tela (o
+Gabriel roda; agente não mexe em credencial):
+
+```bash
+sudo -H -u openbot sh -c "sed -n 's#^https://[^:]*:\([^@]*\)@github.com#\1#p' ~/.git-credentials | head -1 \
+  | gh auth login --with-token --hostname github.com --git-protocol https"
+sudo -H -u openbot gh auth status   # esperado: Logged in to github.com account gabrielbriks
+```
+
+- A credencial fica em `/var/lib/openbot/.config/gh/hosts.yml` e vale para todos os agentes (mesmo usuário).
+- **As PRs abertas pelos agentes aparecem como do Gabriel** (o token é dele). O GitHub não deixa aprovar a própria
+  PR em review; o merge continua possível. Pela regra do projeto, **o merge é o portão do Gabriel**: agente abre a
+  PR, quem mergeia é o Gabriel (ou o Claude Code a pedido dele).
+- `gh pr create` com erro 403: falta "Pull requests: Read and write" no PAT (era opcional na 5.1). Ajustar no GitHub
+  (Fine-grained tokens → o token da VPS); o valor do token não muda, nada a refazer na VPS.
+- Fine-grained PAT com `--with-token` funciona, mas a doc do `gh` prefere `GH_TOKEN` para esse tipo de token; o aviso
+  é sobre repositórios fora do escopo do token, o que não nos afeta.
+
 ### 5.3 Clone blindado do Brain (isolando `_area/pessoal`, `_area/financeiro` e `_area/trabalho`)
 ```bash
 B=/var/lib/openbot/workspaces/brain
@@ -462,7 +496,8 @@ Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
 1. Subir a nova máquina com **Ubuntu 24.04 LTS x64** e executar as **Seções 2 a 5** deste runbook (leva ~15 min).
 2. **Atenção aos logins do OpenBot:** credenciais de provedores (Google AI Pro, etc.) **não migram** entre hosts — reconectar pela interface do app no novo servidor.
 3. Replicar os agentes e rotinas da **Seção 6** *(almas, manuais e skills já vêm pelo `git clone` do Brain e do `registoo-check`)*. **Por agente, no app:** Título e Descrição (seção "Descrição no OpenBot" da alma) e **Instruções** (seção "Núcleo para o OpenBot"). As pastas `agent-<uuid>` mudam no servidor novo: atualizar a tabela da 6.0 e conferir com o comando dela.
-4. **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
+4. **GitHub CLI:** instalar e autenticar o `gh` do usuário `openbot` (seção 5.2.1).
+   **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
    reinstalar os scripts de sync da seção 6.8 (`openbot-sync-captures` do runbook e `openbot-sync-midia` do
    `apps/video/vps/README.md`), com as regras do `sudoers.d`. **Antes de trocar**, rodar `video:sync-midia` contra a
    VPS antiga para trazer ao local a mídia que só existe lá (renders da Zoe). Depois, apontar `OPENBOT_VPS_HOST` (no
