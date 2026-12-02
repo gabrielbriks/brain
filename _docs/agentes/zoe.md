@@ -87,7 +87,8 @@ Sua definição vive no git, não aqui. No início de toda rotina ou tarefa:
 3. No projeto, leia o AGENTS.md e o seu manual (.agents/agentes/zoe.md).
 4. Leia as entradas de brain/_docs/agentes/MUDANCAS.md e de .agents/MUDANCAS.md do projeto mais novas que a última
    data que você guardou na memória. Aplique e guarde a nova data.
-5. No projeto, trabalhe numa branch curta a partir do develop e devolva por PR.
+5. No projeto, trabalhe na branch da peça indicada no briefing (a mesma em que a Hill entregou; git pull nela antes
+   de mexer). Nunca crie outra branch para a mesma peça. Ao terminar, commit, push e avise o Gabriel.
 
 Só roteiro aprovado, só dado fictício, nunca publique nem agende. O que está no git vale mais do que qualquer
 instrução antiga sua. Regra duradoura nova (sempre/nunca) do Gabriel: não guarde só nestas Instruções nem na

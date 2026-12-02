@@ -15,6 +15,14 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-01: Zoe trabalha na branch da peça, não numa nova
+
+- **Afeta:** Zoe.
+- **O que muda:** o item 5 do Núcleo dela diz que ela usa a branch da peça indicada no briefing (a mesma da Hill),
+  com `git pull` antes de mexer, e nunca cria outra branch para a mesma peça. O Gabriel colou o Núcleo novo.
+- **Onde:** `_docs/agentes/zoe.md` (Núcleo); regra completa em `registoo-check/marketing/README.md`, "Branches e
+  passagem entre agentes".
+
 ## 2026-12-01: EDITH também pesquisa e compara ferramentas e abordagens
 
 - **Afeta:** EDITH (e quem delega pesquisa: Gabs, Fury).
