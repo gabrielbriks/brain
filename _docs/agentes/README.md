@@ -150,5 +150,11 @@ O resto o agente lê do git. Assim nada da definição existe só dentro de um s
   para quando o esquadrão crescer.
 - **Benchmark da Zoe** (Opus 5.5 vs. Gemini 4 Carbon/Neon, Frente B): [[2026-11-25-benchmark-zoe-opus-vs-gemini]], sem
   resultado ainda.
+- **Autoria dos commits dos agentes (explorar depois):** todos rodam como o usuário `openbot`, e o `.gitconfig` global
+  dele assina como "Gabs (OpenBot)". No Brain, o commit da EDITH de 2026-12-02 (`a9f04d7`) saiu como da Gabs; no clone
+  do `registoo-check` a assinatura é "OpenBot Team". Não quebra nada, mas o histórico não diz quem fez o quê. Pistas
+  para avaliar: o rodapé de co-autor que o OpenBot já põe nos commits; `git -c user.name=... commit` (ou
+  `GIT_AUTHOR_NAME`) no ritual de cada Núcleo; variável de ambiente por agente, se o OpenBot permitir. E as PRs saem
+  todas como do Gabriel (o token é dele; runbook, seção 5.2.1).
 - ~~Recorte do clone do `registoo-check` na VPS com `docs/learnings` e `docs/plans`~~ (feito em 2026-12-01, plan-050
   F5; o clone está no `develop`).
