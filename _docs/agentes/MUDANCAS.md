@@ -15,6 +15,14 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-01: EDITH também pesquisa e compara ferramentas e abordagens
+
+- **Afeta:** EDITH (e quem delega pesquisa: Gabs, Fury).
+- **O que muda:** o papel da EDITH inclui ferramentas, abordagens e novidades que possam agregar ao produto, com
+  comparativo e recomendação (a decisão é do Gabriel). Título e Descrição no OpenBot atualizados para a delegação
+  chegar até ela.
+- **Onde:** `_docs/agentes/edith.md` ("Quem é", "Papel no time" e "Descrição no OpenBot").
+
 ## 2026-12-01: Descrição com "não faz", sem o nome, até 300 caracteres; passagem autossuficiente
 
 - **Afeta:** Gabs, Fury, Hill, EDITH, Zoe, Remy.
