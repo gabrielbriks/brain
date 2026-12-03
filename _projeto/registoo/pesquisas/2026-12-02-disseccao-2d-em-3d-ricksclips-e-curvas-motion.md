@@ -253,16 +253,49 @@ Para comparar os dois modelos de forma **100% honesta e científica**, todas as 
 
 ---
 
-## 7. Caminho para a Fase 4 (Skill + Biblioteca da Zoe, se o resultado vingar)
+## 6.5 Resultados Executados & Veredito Oficial do Experimento 2×2 (2026-12-03)
 
-Se uma das abordagens (ou o híbrido das duas) vencer a avaliação cega, já sabemos a arquitetura exata para transformar o aprendizado em ativo permanente do Registoo:
-1. **Skill dedicada:** `.agents/skills/registoo-growth/cinema-2d-in-3d/` com as regras medidas deste dossiê, checklist de QA visual (6 still frames + `short_qa.py`) e receita de iluminação por ato (Caos Noturno / Clínica / Virada Emerald / Alívio).
-2. **Biblioteca modular em `apps/video/src/cinema/`:**
-   - `curvas.ts` (os 12 `cubic-bezier` + os 5 helpers multi-chave do Editor de Curvas)
-   - `camera.ts` (push-in contínuo, glides 18–40 f, impact shake 15 Hz, dutch tilt, whip-pan com blur)
-   - `cast2d.ts` ou `rig3d.ts` (gerador de personagens do Registoo: Gestor, Terapeuta, Família/Criança, com biblioteca de 14 expressões + piscada automática de 4 frames)
-   - `sets/` (cenários 3D reutilizáveis com móveis CC0: Sala do Gestor, Casa da Família, Clínica Multidisciplinar)
-   - `render-webgl.mjs` (pipeline headless SwiftShader → pipe direto `ffmpeg`, ~2–4 min/vídeo sem inflar `/tmp`).
+As duas rodadas independentes foram executadas pela **Zoe** em isolamento científico estrito a partir do `develop`, congelando `roteiro.md` (Hook A, 68 palavras) e `mix-final.wav` (`24,40 s`, `-16,1 LUFS`):
+
+| Entrega | Modelo | Branch / Commit | Specs & Tamanho | Tempo Real na VPS (CPU SwiftShader) |
+|---|---|---|---|---|
+| **`C1-2D3D`** | **Claude Opus 5.5** | `marketing/exp-2d3d-sexta-21h-opus` (`00f22e6`) | `1080×1920`, `30 fps`, `732 f`, `13,8 MB` | `46 min 54 s` *(em paralelo com C2)* |
+| **`C2-3DRig`** | **Claude Opus 5.5** | `marketing/exp-2d3d-sexta-21h-opus` (`00f22e6`) | `1080×1920`, `30 fps`, `732 f`, `13,1 MB` | `41 min 54 s` *(em paralelo com C1)* |
+| **`G1-2D3D`** | **Gemini 4 Neon** | `marketing/exp-2d3d-sexta-21h-gemini` (`ed30447`) | `1080×1920`, `30 fps`, `732 f`, `11,3 MB` | **`21 min 10 s`** *(3 workers + DOF/Bloom 540×960)* |
+| **`G2-3DRig`** | **Gemini 4 Neon** | `marketing/exp-2d3d-sexta-21h-gemini` (`ed30447`) | `1080×1920`, `30 fps`, `732 f`, `11,1 MB` | **`20 min 44 s`** *(3 workers + DOF/Bloom 540×960)* |
+
+### Veredito da Avaliação em Movimento (Gabriel, 2026-12-03)
+
+1. **Vencedor em direção de arte, cinema e imersão: `Claude Opus 5.5` (titular confirmado da Zoe para vídeo cinematográfico).**
+   - **`C2-3DRig` (Opus)** foi o grande destaque de imersão: assumir câmera em **1ª pessoa / OTS real** nos momentos de tela/WhatsApp faz o espectador sentir a rotina do gestor e sincroniza os sons de toque com a ação.
+   - **Realismo de mundo muito superior no Opus:** iluminação noturna e de fim de tarde com **luzes de outros prédios visíveis pela janela** e detalhes realistas de trabalho (ex.: planilha com extensão `.xlsx` visível).
+   - **Por que o `Gemini 4 Neon` perdeu em imersão:** forçou "personagem + expressão + UI legível lado a lado" em todos os atos, quebrando a verossimilhança física (ex.: em `G2`, o notebook ficou virado para a câmera enquanto as mãos do personagem balançavam na mesa, desalinhando som e ação).
+2. **Ponto de atenção (não regra rígida!) sobre câmera e UI:**
+   - **Não existe regra rígida** de "nunca mostrar personagem + UI juntos" ou "só usar 1ª pessoa". O critério é **coerência física e motivação narrativa da cena**:
+     - Em cenas narrativas de 3ª pessoa (contando uma história, mostrando interações entre pessoas no ambiente), mostrar personagens + cenário + elementos visuais faz todo sentido — e misturar 3ª pessoa com 1ª pessoa pode enriquecer ainda mais.
+     - Porém, **toda UI/tela em cena precisa respeitar a física real de quem a usa** (quem trabalha olha para a tela; nunca virar um notebook contra o usuário apenas para exibir um card para a câmera).
+3. **Cherry-pick da rodada `Gemini 4 Neon` (o que incorporamos na engenharia):**
+   - **Render 2× mais rápido na VPS:** paralelização em **3 workers** + **DOF/Bloom separável em meia resolução (`540×960` H+V)** (~21 min/vídeo em CPU sem GPU, contra ~45 min single-worker).
+   - **Posicionamento espacial de abertura (`TV + relógio`):** o layout espacial da TV com o relógio ficou mais natural nas cenas do Gemini.
+4. **Decisão estratégica — manter AMBAS as vertentes (`C1` e `C2`) como duas vias irmãs:**
+   - Não descartar `2D Billboard` nem `3D Rig`: são duas pegadas distintas que atingem públicos, dores e formatos narrativos diferentes. Ambas entram no catálogo de testes contínuos do `Fury` para medir retenção, clareza, leads e vendas ao longo das semanas — convivendo com **outras 2 vias de animação de outros canais** que serão exploradas futuramente.
+
+---
+
+## 7. Arquitetura da Fase 4 — 1 Motor Compartilhado + 2 Skills da Via 1 (`@RicksClips3000`)
+
+Para comportar com organização tanto as duas linhas desta pesquisa quanto as **futuras Vias 2 e 3** (outros canais de animação), a padronização segue dois blocos:
+
+1. **Núcleo compartilhado em `apps/video/src/cinema/`:**
+   - `curvas.ts` (os 12 `cubic-bezier` + 5 helpers multi-chave do Editor de Curvas + `impactShake15Hz` + `evalBlink` 4 f)
+   - `postfx.ts` (`INK` antes do `DOF`, **DOF/Bloom separável em meia resolução `540×960` H+V**, grade sem preto `#000000`, vinheta, FXAA)
+   - `render-webgl.ts` (pipeline headless SwiftShader com **3 workers paralelos** → pipe `ffmpeg` sem re-encode; ~20 min em CPU ou <2 min em GPU)
+   - `sets/` + `telas.ts` (ambientes com profundidade externa/janelas/prédios no padrão Opus, posicionamento natural de TV/relógio e telas diegéticas realistas como `.xlsx`, WhatsApp, QR Code e Painel `42/42 sessões`).
+2. **Duas Skills dedicadas em `.agents/skills/registoo-growth/` (Via 1 — Família `@RicksClips3000`, nomes específicos para não colidir com futuros canais):**
+   - **Skill 1 (`ricks-3d-rig-cinema` — base `C2-3DRig` Opus):** rig 3D estilizado + IK + câmera livre imersiva (1ª pessoa / OTS / dolly-zoom / órbitas), ideal para dores viscerais e imersão direta.
+   - **Skill 2 (`ricks-2d-billboard-3d` — base `C1-2D3D` Opus):** personagens 2D em Canvas2D (`3,5 HH`, cabeça feijão, contorno ameixa variável) em cenário 3D com `InkPass` antes do DOF, ideal para narrativas em 3ª pessoa, diálogos e explicadores misturando planos abertos e inserções.
+3. **Plano de teste em produção (Etapa 3 — próximas sextas):**
+   - Aproveitar a base visual já validada de `C1` e `C2` (corrigindo o crossfade aos 4 s no `C2` e o posicionamento TV/relógio), com a **`Hill`** refinando **duas narrações/óticas distintas** sobre a mesma dor (`sexta à noite fechando a clínica`) mantendo a mesma voz (`voice_n6ochgvc6bix`) para testar retenção real em sextas diferentes.
 
 ---
 
