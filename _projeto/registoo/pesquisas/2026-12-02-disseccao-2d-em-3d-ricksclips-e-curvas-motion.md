@@ -297,6 +297,18 @@ Para comportar com organização tanto as duas linhas desta pesquisa quanto as *
 3. **Plano de teste em produção (Etapa 3 — próximas sextas):**
    - Aproveitar a base visual já validada de `C1` e `C2` (corrigindo o crossfade aos 4 s no `C2` e o posicionamento TV/relógio), com a **`Hill`** refinando **duas narrações/óticas distintas** sobre a mesma dor (`sexta à noite fechando a clínica`) mantendo a mesma voz (`voice_n6ochgvc6bix`) para testar retenção real em sextas diferentes.
 
+### Pontos de Atenção Técnicos da Etapa 2 (Commit `cd31d10` — para não cair no esquecimento)
+
+- **Entrega consolidada:** branch `marketing/skills-cinema-via-1` (24 arquivos em `apps/video/src/cinema/`, `.agents/skills/registoo-growth/{ricks-3d-rig-cinema,ricks-2d-billboard-3d}/SKILL.md`, symlinks relativos em `.claude/skills/` para uso do Claude Code local na máquina do Gabriel, `.agents/agentes/zoe.md`, `.agents/MUDANCAS.md` e `marketing/README.md`).
+- **Profiling real na VPS (`1080×1920`, 4 vCPUs, CPU SwiftShader):**
+  - 1 worker já satura os 4 vCPUs no SwiftShader, então 3 workers empatam com 1 worker: **`2,65 s/quadro`** (`2D billboard`) e **`2,8–2,93 s/quadro`** (`Rig 3D`), projetando **`32–36 min`** por vídeo completo de 732 quadros.
+  - O pós-processamento (`DOF`, `Bloom`, `Grade`, `FXAA`) consome **~65% do tempo por quadro**.
+  - **3 otimizações mapeadas para quando quisermos acelerar** (ainda não aplicadas para preservar fidelidade visual): (1) desfoque longo + bloom em 1/4 da resolução; (2) fundir a mistura do DOF com a correção de cor; (3) reduzir número de luzes com sombra.
+- **2 ajustes de arte a vigiar no Critique Loop da Etapa 3:**
+  - No `Rig 3D`, o **topo da cabeça branca** ainda pode estourar sob luz combinada de TV + notebook — calibrar exposição/luz em cada plano.
+  - Corrigir o **crossfade aos ~4 s do `C2`** (texto da TV cruzando sobre o gestor) ao recriar a cena sobre o núcleo `src/cinema/`.
+  - `three@0.187.0` removeu o tipo antigo de sombra suave (`PCFSoftShadowMap`), já substituído no núcleo `src/cinema/`.
+
 ---
 
 ## 8. Meta-aprendizado da busca
