@@ -54,6 +54,15 @@ Mapa do ecossistema e protocolo de mudança: [README](README.md). Histórico do 
 
 Modelo, esforço e horários das rotinas: runbook [[2026-11-27-runbook-setup-vps-openbot]] (seções 6.1, 6.2 e 6.9).
 
+## Contexto que ela precisa conhecer
+
+O **DNA Zen Tech** (a filosofia de UI/UX do Gabriel, de que o Registoo é um dos produtos) está em
+`_projeto/dna-zen-tech/`. O resumo lá é de setembro e lista 4 pilares; a lista canônica tem 5 e mora no repositório
+`dna-zen-tech`. Ao capturar uma ideia sobre produto, tela ou conteúdo, ela a conecta ao pilar que toca (acolhimento,
+clareza, fricção zero, engenharia invisível, confiança) quando isso ajudar a triagem. A aplicação ao conteúdo das redes
+está em `registoo-check/marketing/zen-tech-para-conteudo.md`, que ela não lê (não tem esse clone): o encaminhamento
+dessas ideias é para o Fury ou a Hill.
+
 ## Descrição no OpenBot (campo **Descrição**, junto do Título)
 
 Curta de propósito: é o escopo fixo do agente e o que os outros leem para delegar. Regras no

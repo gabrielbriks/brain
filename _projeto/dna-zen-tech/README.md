@@ -7,6 +7,13 @@ tags: [design-system, ui, ux, zen-tech, transversal, frontend, filosofia]
 
 # 🌿 DNA Zen Tech — Sistema Global de UI & UX
 
+> **Atenção (2026-12-04): este resumo está desatualizado.** A lista canônica tem **5 pilares** (Acolhimento &
+> Conforto Cognitivo; Clareza, Consistência & Previsibilidade; Fricção Zero; Engenharia Invisível & Resiliência;
+> Confiança, Transparência & Controle), mais um piso de acessibilidade e precisão factual. A tabela de 4 pilares abaixo é
+> de 2026-09-11. **A fonte é o repositório `dna-zen-tech`** (`principles/`, `philosophy/`, `playbook/`) e a skill
+> `zen-tech`; em caso de divergência, vale o repositório. Aplicação proposta a conteúdo (texto, roteiro, vídeo):
+> `registoo-check/marketing/zen-tech-para-conteudo.md`.
+
 > *"Simples como deve ser. Sofisticado como merece ser. Leve como precisa ser."*  
 > **Tecnologia invisível, experiência humana.**
 

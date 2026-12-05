@@ -15,6 +15,14 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-04: os agentes passam a conhecer o Zen Tech e o produto
+
+- **Afeta:** Gabs (esta alma) e, no Registoo, Fury, Hill, Zoe e EDITH (manuais em `registoo-check/.agents/agentes/`).
+- **O que muda:** a Gabs ganhou a seção "Contexto que ela precisa conhecer" (Zen Tech, com o aviso de que o resumo do
+  Brain lista 4 pilares e a lista canônica tem 5). Os agentes do Registoo ganharam `marketing/contexto-do-produto.md` e
+  `marketing/zen-tech-para-conteudo.md`. O `README` de `_projeto/dna-zen-tech/` recebeu o aviso de desatualizado.
+- **Onde:** esta alma; `_projeto/dna-zen-tech/README.md`; `registoo-check/.agents/MUDANCAS.md`.
+
 ## 2026-12-01: Zoe trabalha na branch da peça, não numa nova
 
 - **Afeta:** Zoe.
