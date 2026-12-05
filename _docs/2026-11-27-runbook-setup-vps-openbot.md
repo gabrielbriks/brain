@@ -204,6 +204,7 @@ sudo -l -U openbot
 - **Repository access:** `Only select repositories` *(NUNCA `All repositories`!)*
   - `gabrielbriks/brain`
   - `gabrielbriks/registoo-check`
+  - `gabrielbriks/dna-zen-tech` *(leitura pelos agentes de conteúdo; ver 6.3.1)*
 - **Permissions → Repository permissions:**
   - `Contents`: **Read and write**
   - `Pull requests`: **Read and write** *(opcional, para PRs no `registoo-check`)*
@@ -374,14 +375,63 @@ sudo -H -u openbot git clone --filter=blob:none --no-checkout \
 sudo -H -u openbot git -C "$R" sparse-checkout init --cone
 sudo -H -u openbot git -C "$R" sparse-checkout set \
   marketing .agents .claude apps/video \
-  docs/issues docs/legal docs/marketing docs/learnings docs/plans
+  docs/issues docs/legal docs/marketing docs/learnings docs/plans \
+  docs/flows docs/adr apps/landing/src/config
 sudo -H -u openbot git -C "$R" checkout -b develop --track origin/develop
 sudo -H -u openbot git -C "$R" config user.name "OpenBot Team"
-# Validação: em $R/apps só deve existir "video" (zero api/web/landing)
+# Validação: em $R/apps só devem existir "video" e "landing" (e dentro de landing, só src/config); zero api/web.
+# Fora de propósito: docs/billing, docs/business, docs/specs, docs/design-docs e docs/guides.
 sudo ls -la "$R" "$R/apps"
 ```
 - Mídia final das peças (`marketing/pecas/*/midia/`) e `apps/video/out/` ficam fora do git; a mídia chega e volta pelo
   `video:sync-midia` (6.8).
+
+**Recorte ampliado em 2026-12-04** (para os agentes conhecerem o produto; ver `registoo-check/marketing/contexto-do-produto.md`).
+Num clone que já existe, basta (como `openbot`, nunca como root):
+
+```bash
+R=/var/lib/openbot/workspaces/registoo-check
+sudo -H -u openbot git -C "$R" sparse-checkout add docs/flows docs/adr apps/landing/src/config
+sudo -H -u openbot git -C "$R" sparse-checkout list
+```
+
+- `docs/flows` e `docs/adr` usam vocabulário interno (`check-in`, `timesheet`); o mapa do projeto manda ler para entender e
+  escrever com o vocabulário público. `apps/landing/src/config` traz o `plans.ts` (preço e limite, nunca de memória).
+- Ficam de fora de propósito `docs/design-docs`, `docs/specs` e `docs/guides` (arquitetura, API, SQL de produção e
+  integrações; 5 de 8, 5 de 9 e 5 de 11 arquivos usam o vocabulário proibido), além de `billing` e `business`.
+- **Regra para qualquer comando git na VPS:** sempre `sudo -H -u openbot git ...`. Git como root pode deixar arquivo do
+  `.git` com dono errado (e o `safe.directory` chega a pedir isso). Conferir: `sudo find $R/.git -not -user openbot`
+  deve voltar vazio.
+
+### 6.3.1 Clone do `dna-zen-tech` (Zen Tech para os agentes de conteúdo — a executar)
+
+O repositório `dna-zen-tech` (66 arquivos, ~470 KB) é a fonte da filosofia Zen Tech: `principles/` (5 pilares),
+`philosophy/`, `playbook/`, `anti-patterns/`, `tensions/` e a skill `skills/zen-tech`. Fury, Hill, Zoe e EDITH aprofundam
+nele quando a página `registoo-check/marketing/zen-tech-para-conteudo.md` não bastar. Gabs e Remy não precisam (a Remy
+fica isolada de propósito).
+
+- **Acesso:** o mesmo PAT fine-grained já usado pelo `openbot` (5.1) enxerga o repositório; conferido em 2026-12-04 com
+  `git ls-remote` (retornou a `main`). Não precisa de deploy key.
+- **Pasta:** `/var/lib/openbot/workspaces/dna-zen-tech`. A skill `zen-tech` assume `~/www/dna-zen-tech`; os agentes **não
+  usam a skill**, leem os arquivos direto por esse caminho.
+- **Só leitura, por trava:** o PAT tem escrita, então o `push` é desligado no clone e o `pull` só aceita avanço simples.
+  Quem edita o `dna-zen-tech` é o Gabriel, em outra sessão (a governança do repositório tem regras próprias).
+
+```bash
+D=/var/lib/openbot/workspaces/dna-zen-tech
+sudo -H -u openbot git clone https://github.com/gabrielbriks/dna-zen-tech.git "$D"
+# trava de leitura: qualquer push falha
+sudo -H -u openbot git -C "$D" remote set-url --push origin DESABILITADO-SOMENTE-LEITURA
+# validação
+sudo -H -u openbot git -C "$D" log --oneline -1
+sudo -H -u openbot git -C "$D" remote -v
+sudo ls "$D" "$D/principles"
+sudo find "$D" -not -user openbot | head -3   # deve voltar vazio
+```
+
+- **Atualização:** `sudo -H -u openbot git -C "$D" pull --ff-only`. Os manuais dos agentes (`registoo-check/.agents/agentes/`)
+  mandam rodar isso no início da rotina, então o núcleo colado no app **não muda**.
+- Se o `pull --ff-only` falhar, alguém alterou a pasta à mão: avisar o Gabriel, não resolver.
 
 ### 6.4 Agente #2 — `Fury` (Onda 1B — Ativo ✅ · MCPs Zernio + Buffer Ativos ✅)
 - **Modelo:** `Claude Opus 5.5` *(via Antigravity)* ou `Gemini 4 Carbon` · **Esforço atual:** `High` *(adequado — baixa frequência, alta decisão)*
