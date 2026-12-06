@@ -103,6 +103,28 @@ software. A força de cada achado está marcada.
 - **Zen Tech, "leitor final de artefatos gerados":** quem emite (gestor) não é quem lê (RH, auditor). O piso de clareza e
   de honestidade de estado vale para quem lê (`~/www/dna-zen-tech/playbook/leitor-final-de-artefatos-gerados.md`).
 
+## 3b. O fechamento real de uma cliente (exemplo anônimo, 2026-12-06)
+
+Uma cliente que usa o Registoo monta o fechamento à mão, a partir do Painel Assistencial, e manda pelo WhatsApp para
+quem faz os repasses de acompanhantes terapêuticas. Os nomes de profissionais e pacientes não foram guardados aqui de
+propósito. O padrão `[FONTE VERIFICADA]` (uso real, uma cliente):
+
+- **Estrutura:**
+  - uma frase de abertura ("para conferência e realização dos pagamentos, com base nos registros do Registoo");
+  - o título "FECHAMENTO MENSAL | NOVEMBRO/2026";
+  - um bloco por profissional, com uma linha por paciente: "X/Y sessões registradas";
+  - uma **observação** por profissional, com ✅ ou ⚠️;
+  - uma frase de fecho ("as divergências estão sendo verificadas individualmente").
+- **A observação é a decisão de pagamento:** "esqueceu de registrar duas, pagamento integral", "realizou só seis,
+  pagamento proporcional" ou "aguardando confirmação sobre reposições". Essa camada humana não existia no sistema.
+- **"Esqueceu de registrar"** apareceu em 2 de 5 profissionais. É o caso mais comum de divergência.
+- **Erro manual:** um "8/6" quando eram 6 de 8. O texto gerado pelo sistema elimina esse tipo de erro.
+- **Vocabulário dela:** "sessões registradas", "previsão mensal", "reposição". Nunca horas.
+- **Consequência no desenho (plan-053):**
+  - a conferência (Conferido / Aguardando confirmação + observação) passa a ser guardada no banco;
+  - o resumo para WhatsApp e e-mail sai dela, com o paciente em nome curto ("Pedro A.");
+  - a reposição virou a issue 145 do repositório.
+
 ## 4. Decisões que saíram desta pesquisa (Gabriel, 2026-12-06)
 
 - **v1 sem valor em R$.** O relatório 1 traz quantidades (sessões e tempo), e o financeiro aplica o valor fora do
