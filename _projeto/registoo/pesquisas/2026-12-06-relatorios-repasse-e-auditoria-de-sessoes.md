@@ -60,17 +60,29 @@ software. A força de cada achado está marcada.
   [Ficha de controle de frequência (Unimed)](https://www.unimed.coop.br/site/documents/4261684/7861643/Ficha+de+controle+de+frequ%C3%AAncia+(1).pdf/82bd41ce-ca9f-4808-e2ee-5f1a29553ed3?t=1676490974766&download=true)
 - A Unimed Curitiba cita uma regra da ANS que torna obrigatória a assinatura do beneficiário ou do responsável.
   `[FONTE VERIFICADA]` [Manual do prestador Unimed Curitiba (2019)](https://www.unimedcuritiba.com.br/sites/default/files/public/2023-04/manual-do-prestador-07a-edicao-outubro-2019.pdf)
-- **Contrato de terapias da Unimed Belém** (minuta de credenciamento):
-  - pagamento mensal pelos serviços **efetivamente prestados**;
-  - os registros dos atendimentos acompanham a cobrança;
-  - os relatórios trazem frequência em dias, **carga horária**, resultados alcançados e assinatura do profissional
-    responsável **com o registro no conselho**;
-  - a frase "a competência de pagamento mensal inicia-se no dia 01 até o dia 20 de cada mês".
-
-  `[SEM FONTE — REVISAR ANTES DE CITAR]` Estes pontos vieram só do resumo do buscador. O PDF recusa leitura automática
-  (HTTP 403, em 2026-12-06), e a cláusula não foi lida no original. **A frase do "01 a 20" é ambígua:** pode ser o
-  período dos atendimentos que entram na conta, ou só a janela de dias para entregar a cobrança (o mais comum em
-  operadora, a "data de corte" do envio do lote). Não usar como base de decisão de produto sem ler a cláusula.
+- **Contrato de terapias da Unimed Belém** (minuta de credenciamento, 35 páginas). O PDF responde 403 à leitura
+  automática; o Gabriel baixou o arquivo e ele foi lido no original em 2026-12-06. `[FONTE VERIFICADA]`
+  - **7.1:** paga mensalmente pelos serviços **efetivamente prestados**.
+  - **7.1.2:** **tempo mínimo de 40 minutos por sessão individual, sob pena de glosa** (salvo laudo com mínimo
+    maior). A duração da sessão vira prova de faturamento.
+  - **8.1:** as contas fechadas são apresentadas mensalmente, **discriminando o profissional que realizou**, em
+    documentos assinados e carimbados. O prazo é de 30 dias (intercâmbio) ou 60 dias (cliente Unimed Belém) da execução;
+    perdido o prazo, a operadora não paga.
+  - **8.1.2 e 8.8:** auditoria das contas na sede do prestador, com livre acesso aos registros.
+  - **8.2.1 e 8.2.2:** a cada **6 meses**, um relatório técnico evolutivo com identificação do cliente, demanda,
+    intervenção, protocolo, **frequência de atendimentos (em dias e carga horária) e o total de sessões realizadas
+    nos últimos seis meses**, resultados, representação visual de progresso e assinatura do profissional.
+  - **8.3:** os **registros dos atendimentos realizados** acompanham as contas enviadas.
+  - **8.4 e 8.6:** "a competência de pagamento mensal inicia-se no dia 01 até o dia 20 de cada mês". O 8.6 esclarece
+    que o dia 20 é a **data final de envio da produção**, e o pagamento sai em até 60 dias depois dela. **Leitura:** o
+    01 a 20 é a **janela para entregar a cobrança** (em XML, 8.4.1), não um período de atendimentos. A competência dos
+    atendimentos continua sendo o mês.
+  - **8.7:** os documentos que comprovam os atendimentos ficam guardados por **no mínimo 5 anos**, e os prontuários
+    por **20 anos** (Lei 13.787/2018), à disposição da auditoria.
+  - **8.18:** teto mensal de faturamento; o que passar dele é pago na competência seguinte.
+  - **Anexo III:** o relatório devolutivo traz o autor com a **inscrição no conselho de classe** e a frequência em dias
+    e carga horária.
+  - É um contrato de uma Unimed regional, não um padrão nacional. Serve de exemplo concreto do que uma operadora pede.
   [Minuta do contrato (Unimed Belém)](https://arquivos.unimedbelem.com.br/mkt/EDITAIS/Terapias/07_Minuta_do_Contrato.pdf)
 - **Token e elegibilidade:** as operadoras pedem o token do beneficiário (ou o motivo da falta) na autorização, e a
   elegibilidade é validada on-line, às vezes por biometria. `[FONTE VERIFICADA]` [TOTVS](https://tdn.totvs.com/x/ze0aLg),
@@ -157,8 +169,13 @@ propósito. O padrão `[FONTE VERIFICADA]` (uso real, uma cliente):
 
 ## Oportunidades de Produto
 
-- **Período livre**, além do mês cheio: só com pedido real de cliente. A única pista ("competência 01 a 20" da Unimed
-  Belém) não foi confirmada no original e pode ser só o prazo de envio da cobrança.
+- **Período livre**, além do mês cheio: só com pedido real de cliente. A pista da Unimed Belém ("01 a 20") era o
+  prazo de envio da cobrança, não um período de atendimentos.
+- **Duração mínima contratual da sessão** (ex.: 40 minutos, sob pena de glosa): sinalizar nos relatórios a sessão
+  registrada abaixo do mínimo configurado pela clínica.
+- **Total de sessões dos últimos 6 meses** por paciente, que entra no relatório evolutivo semestral da operadora.
+- **Guarda de 5 anos da prova de atendimento:** conferir se o limite de histórico por plano deixa a clínica sem
+  acesso a registros que ela precisa apresentar numa auditoria.
 - **Valor da sessão por profissional e por convênio** (v2 do relatório 1), o que aproxima o Registoo do repasse completo.
 - **Assinatura digital do responsável na sessão** (no aparelho do profissional ao Finalizar Atendimento). Fecharia a
   glosa 3169 sem papel. É candidata forte e precisa de pesquisa de validade jurídica.
