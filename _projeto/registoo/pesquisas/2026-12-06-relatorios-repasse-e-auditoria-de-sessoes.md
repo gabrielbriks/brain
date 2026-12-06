@@ -65,9 +65,13 @@ software. A força de cada achado está marcada.
   - os registros dos atendimentos acompanham a cobrança;
   - os relatórios trazem frequência em dias, **carga horária**, resultados alcançados e assinatura do profissional
     responsável **com o registro no conselho**;
-  - **a competência vai do dia 01 ao dia 20**, não do mês cheio.
+  - a frase "a competência de pagamento mensal inicia-se no dia 01 até o dia 20 de cada mês".
 
-  `[FONTE VERIFICADA]` [Minuta do contrato (Unimed Belém)](https://arquivos.unimedbelem.com.br/mkt/EDITAIS/Terapias/07_Minuta_do_Contrato.pdf)
+  `[SEM FONTE — REVISAR ANTES DE CITAR]` Estes pontos vieram só do resumo do buscador. O PDF recusa leitura automática
+  (HTTP 403, em 2026-12-06), e a cláusula não foi lida no original. **A frase do "01 a 20" é ambígua:** pode ser o
+  período dos atendimentos que entram na conta, ou só a janela de dias para entregar a cobrança (o mais comum em
+  operadora, a "data de corte" do envio do lote). Não usar como base de decisão de produto sem ler a cláusula.
+  [Minuta do contrato (Unimed Belém)](https://arquivos.unimedbelem.com.br/mkt/EDITAIS/Terapias/07_Minuta_do_Contrato.pdf)
 - **Token e elegibilidade:** as operadoras pedem o token do beneficiário (ou o motivo da falta) na autorização, e a
   elegibilidade é validada on-line, às vezes por biometria. `[FONTE VERIFICADA]` [TOTVS](https://tdn.totvs.com/x/ze0aLg),
   [Manual do credenciado do Senado](https://www12.senado.leg.br/institucional/sis/area-do-credenciado/principal/manual-do-credenciado)
@@ -153,7 +157,8 @@ propósito. O padrão `[FONTE VERIFICADA]` (uso real, uma cliente):
 
 ## Oportunidades de Produto
 
-- **Período de competência livre** (ex.: 01 a 20), além do mês cheio, porque existe contrato de operadora assim.
+- **Período livre**, além do mês cheio: só com pedido real de cliente. A única pista ("competência 01 a 20" da Unimed
+  Belém) não foi confirmada no original e pode ser só o prazo de envio da cobrança.
 - **Valor da sessão por profissional e por convênio** (v2 do relatório 1), o que aproxima o Registoo do repasse completo.
 - **Assinatura digital do responsável na sessão** (no aparelho do profissional ao Finalizar Atendimento). Fecharia a
   glosa 3169 sem papel. É candidata forte e precisa de pesquisa de validade jurídica.
