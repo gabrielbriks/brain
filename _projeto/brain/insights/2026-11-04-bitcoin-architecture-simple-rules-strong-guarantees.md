@@ -2,7 +2,7 @@
 date: 2026-11-04
 projeto: brain
 type: insight
-status: open
+status: done
 priority: medium
 tags: [bitcoin, architecture, ai, automation]
 ---

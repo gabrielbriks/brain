@@ -1,8 +1,8 @@
 ---
 date: 2026-10-02
 area: dev
-type: insight
-status: open
+type: log
+status: done
 priority: medium
 tags: []
 ---

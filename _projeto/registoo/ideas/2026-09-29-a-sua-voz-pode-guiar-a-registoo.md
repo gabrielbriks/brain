@@ -2,7 +2,7 @@
 date: 2026-09-29
 projeto: registoo
 type: idea
-status: open
+status: archived
 priority: medium
 tags: [feedback, voz, interview, registoo]
 ---
