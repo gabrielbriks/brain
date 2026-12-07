@@ -555,7 +555,8 @@ Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
 2. **Atenção aos logins do OpenBot:** credenciais de provedores (Google AI Pro, etc.) **não migram** entre hosts — reconectar pela interface do app no novo servidor.
    **Chaves do cofre do OpenBot (por agente):** também não migram. Salvar de novo, com o mesmo nome, quando o agente
    pedir (formulário seguro no chat) e testar:
-   - `GEMINI_API_KEY`: Zoe (TTS, seção 6.8). O cofre do Fury também tem uma.
+   - `GEMINI_API_KEY`: no cofre da Zoe e no do Fury. Gera as vozes e narrações dos vídeos (Gemini TTS, seção 6.8).
+     Teste: um áudio curto com a voz `voice_n6ochgvc6bix`.
    - `GA4_SERVICE_ACCOUNT_JSON`: Fury. Gerar uma **chave nova** para a mesma conta de serviço (Google Cloud → Contas de
      serviço → Chaves → Adicionar chave → JSON), salvar no cofre do Fury e **apagar a chave antiga** no Google Cloud. A
      propriedade `566277273` e o acesso de Leitor não mudam. Teste: o Fury roda o `ga4-relatorio.mjs` de uma semana
