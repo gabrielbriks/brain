@@ -444,6 +444,14 @@ sudo find "$D" -not -user openbot | head -3   # deve voltar vazio
   - **Zernio (`Instagram` + `TikTok`):** conectado como MCP personalizado (**Streamable HTTP**, URL `https://mcp.zernio.com/mcp`, cabeçalho `Authorization: Bearer <API_KEY>`).
   - **Ambiente local (mesmos MCPs):** também configurados no **Claude Code** (`registoo-check/.mcp.json` via HTTP/OAuth) e no **Antigravity CLI** (`~/.gemini/config/mcp_config.json`).
   - **Trava obrigatória:** o `Fury` NUNCA agenda/publica sem `approve` explícito do Gabriel no chat (máximo `draft`).
+- **GA4 do site, só leitura (ativo desde 2026-12-07):** visitas ao `/links` e cadastros do teste no review de segunda,
+  pelo script `registoo-check/marketing/metricas/ga4-relatorio.mjs` (Node 22, sem dependências).
+  - **Propriedade:** `566277273`.
+  - **Chave:** JSON de uma **conta de serviço** do Google Cloud (Google Analytics Data API ativa), salvo no **cofre do
+    OpenBot, só do Fury**, como `GA4_SERVICE_ACCOUNT_JSON`. Nunca em git nem em `.env`.
+  - **Acesso:** o e-mail da conta de serviço é **Leitor** na propriedade (GA4 → Administrador → Gerenciamento de acesso
+    da propriedade).
+  - Configuração completa: `registoo-check/marketing/metricas/README.md`, "Funil pelo GA4".
 
 ### 6.5 Agente #3 — `Hill` (Onda 1B — Ativa ✅)
 - **Modelo:** `Claude Sonnet 5.5` *(via Antigravity)* ou `Gemini 4 Neon` · **Esforço atual:** `High` *(ponto de revisão: testar baixar para `Medium` se ficar lenta ou gastar muita cota no dia a dia)*
@@ -545,6 +553,14 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
 1. Subir a nova máquina com **Ubuntu 24.04 LTS x64** e executar as **Seções 2 a 5** deste runbook (leva ~15 min).
 2. **Atenção aos logins do OpenBot:** credenciais de provedores (Google AI Pro, etc.) **não migram** entre hosts — reconectar pela interface do app no novo servidor.
+   **Chaves do cofre do OpenBot (por agente):** também não migram. Salvar de novo, com o mesmo nome, quando o agente
+   pedir (formulário seguro no chat) e testar:
+   - `GEMINI_API_KEY`: Zoe (TTS, seção 6.8). O cofre do Fury também tem uma.
+   - `GA4_SERVICE_ACCOUNT_JSON`: Fury. Gerar uma **chave nova** para a mesma conta de serviço (Google Cloud → Contas de
+     serviço → Chaves → Adicionar chave → JSON), salvar no cofre do Fury e **apagar a chave antiga** no Google Cloud. A
+     propriedade `566277273` e o acesso de Leitor não mudam. Teste: o Fury roda o `ga4-relatorio.mjs` de uma semana
+     (seção 6.4).
+   - Zernio: a API key vai no cabeçalho do MCP personalizado (seção 6.4). O Buffer reconecta pela Loja.
 3. Replicar os agentes e rotinas da **Seção 6** *(almas, manuais e skills já vêm pelo `git clone` do Brain e do `registoo-check`)*. **Por agente, no app:** Título e Descrição (seção "Descrição no OpenBot" da alma) e **Instruções** (seção "Núcleo para o OpenBot"). As pastas `agent-<uuid>` mudam no servidor novo: atualizar a tabela da 6.0 e conferir com o comando dela.
 4. **GitHub CLI:** instalar e autenticar o `gh` do usuário `openbot` (seção 5.2.1).
    **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
