@@ -1,6 +1,8 @@
 ---
 date: 2026-10-23
-type: inbox
+area: empreendedor
+type: ref
+status: done
 tags: [citação, filosofia, aprendizado, mudança, eric-hoffer]
 ---
 
