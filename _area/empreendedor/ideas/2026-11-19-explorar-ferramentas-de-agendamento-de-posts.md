@@ -2,7 +2,7 @@
 date: 2026-11-19
 area: empreendedor
 type: idea
-status: open
+status: done
 tags: [redes-sociais, agendamento, open-source, marketing, registoo, openbot, explorar]
 ---
 
