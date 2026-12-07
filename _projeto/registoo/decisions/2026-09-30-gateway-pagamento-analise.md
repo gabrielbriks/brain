@@ -2,7 +2,7 @@
 date: 2026-09-30
 projeto: registoo
 type: decision
-status: open
+status: archived
 tags: [stripe, pagarme, gateway, pagamento, billing, decisao]
 ---
 

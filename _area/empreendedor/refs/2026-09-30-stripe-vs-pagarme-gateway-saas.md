@@ -2,7 +2,7 @@
 date: 2026-09-30
 area: empreendedor
 type: ref
-status: open
+status: done
 tags: [stripe, pagarme, gateway, pagamento, saas, billing, registoo, pictae, estrategia, infraestrutura]
 ---
 

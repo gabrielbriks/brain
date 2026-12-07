@@ -2,7 +2,7 @@
 date: 2026-10-08
 area: empreendedor
 type: idea
-status: open
+status: done
 priority: medium
 tags: [contratos, assinatura-eletronica, comparativo, solucoes-digitais]
 ---

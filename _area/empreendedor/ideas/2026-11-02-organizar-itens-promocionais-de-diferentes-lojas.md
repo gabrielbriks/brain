@@ -1,8 +1,8 @@
 ---
 date: 2026-11-02
 area: empreendedor
-type: ideia
-status: open
+type: idea
+status: done
 priority: medium
 tags: [promocao, campanhas-venda, marketing]
 ---

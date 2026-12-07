@@ -2,7 +2,7 @@
 date: 2026-09-08
 area: empreendedor
 type: ref
-status: open
+status: done
 tags: [dogfooding, produto, cultura, conceitos, saas]
 ---
 

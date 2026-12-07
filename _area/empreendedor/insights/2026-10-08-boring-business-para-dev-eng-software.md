@@ -2,7 +2,7 @@
 date: 2026-10-08
 area: empreendedor
 type: insight
-status: open
+status: done
 priority: medium
 tags: [boring-business, side-income, developer, micro-saas, negocio-comum]
 ---
