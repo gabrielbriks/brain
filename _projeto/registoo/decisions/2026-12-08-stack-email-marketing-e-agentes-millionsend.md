@@ -29,3 +29,8 @@ Adotar uma arquitetura custo zero (`$0/mês`) em duas camadas — com uma tercei
 
 - **Maturidade:** o MillionSend é recente (repositório criado em ago/2026) e *Inboxes* está em Beta. **Mitigação:** manter os convites críticos do produto no Resend, usar subdomínio separado para marketing/agentes e preservar portabilidade via API compatível com Resend.
 - **Métricas agregadas via MCP:** o MCP oficial expõe cota (`get_usage`), e-mails e broadcasts, mas não um relatório agregado pronto de open/click rate. **Mitigação:** acompanhar o painel nativo ou ingerir os eventos de webhook (`opened`, `clicked`, `bounced`) quando o volume exigir análise semanal automatizada pelo `Fury`.
+
+## Governança no Time de Agentes (Evolução em 2 Fases)
+
+- **Fase 1 (adaptação e definição dos fluxos base — agora):** A responsabilidade fica concentrada no **`Fury`** (estratégia, definição dos primeiros fluxos de isca/recuperação e operação via MCP do MillionSend), enquanto o time valida formato, copy e métricas na prática.
+- **Fase 2 (quando o fluxo equalizar):** Avaliar a criação de um **agente dedicado a E-mail / Lifecycle & CRM** (seguindo o protocolo de `_docs/agentes/README.md`), atuando em parceria com o `Fury` para gerir cadências, segmentação, respostas nas *Agent Inboxes* e otimização contínua de conversão.
