@@ -44,7 +44,7 @@ tags: [registoo, marketing, video, audio, trilha-sonora, lyria, direcao-sonora, 
 
 ### Síntese do aprendizado das 3 rodadas (para o teste com vídeo)
 1. **Não esterilizar o humor nas animações de dilema:** quando a cena retrata perrengue real (ex.: GPS travando, senha esquecida, sexta à noite), a trilha precisa de **calor humano e leve cumplicidade bem-humorada** — nem circo/caricato, nem jazz comportado de cafeteria.
-2. **Avaliar sempre no corte real:** testar 2 abordagens direto na montagem do próximo vídeo: (a) **calorosa com leve humor de perrengue** (para animações de dilema) e (b) **variação limpa na linha da `03-respiro-tech-leve.mp3`** (para clareza/produto).
+2. **Avaliar sempre no corte real (teste em 3 vias):** comparar direto na montagem do próximo vídeo: (a) **calorosa com leve humor de perrengue** (para animações de dilema), (b) **variação limpa na linha da `03-respiro-tech-leve.mp3`** (para clareza/produto) e (c) **trilha gerada 100% sob medida no `lyria-3.5` a partir do roteiro e dos cortes daquele vídeo específico** (em vez de adaptar apenas bases pré-montadas).
 
 ---
 
@@ -98,6 +98,6 @@ Decupagens detalhadas segundo a segundo disponíveis na VPS em:
 ## 6. Próximos passos (quando entrar a produção dos próximos vídeos)
 
 1. **Não gerar mais MP3 isolado.**
-2. **Na produção dos próximos vídeos** (ex.: **Sex 18/12 — "Dentro da casa do paciente e o app diz que você não está lá"** e o próximo vídeo da fila), assim que a Zoe tiver o corte visual + narração da Lívia prontos, testar **2 opções de trilha já montadas na cena** (uma na linha **calorosa + leve humor de perrengue** com timing junto aos cortes/SFX, e outra na variação limpa da **`03-respiro-tech-leve.mp3`**) — somando também eventuais referências novas que o Gabriel garimpar na semana (com apoio da EDITH, se quiser).
+2. **Na produção dos próximos vídeos** (ex.: **Sex 18/12 — "Dentro da casa do paciente e o app diz que você não está lá"** e o próximo vídeo da fila), assim que a Zoe tiver o corte visual + narração da Lívia prontos, testar **3 vias de trilha já montadas na cena**: (a) linha **calorosa + leve humor de perrengue** com timing junto aos cortes/SFX, (b) variação limpa da **`03-respiro-tech-leve.mp3`** e (c) **trilha gerada 100% sob medida no `lyria-3.5` para aquele roteiro/corte específico** — somando também eventuais referências novas que o Gabriel garimpar na semana (com apoio da EDITH, se quiser).
 3. Conferir termos comerciais do Lyria no Paid Tier antes da 1ª publicação com trilha gerada.
 4. Só após aprovação audiovisual do Gabriel no vídeo real, formalizar o **Guia de Direção Sonora** por PR no `registoo-check` (atualizando manuais de Fury, Hill, Zoe e `.agents/MUDANCAS.md`).
