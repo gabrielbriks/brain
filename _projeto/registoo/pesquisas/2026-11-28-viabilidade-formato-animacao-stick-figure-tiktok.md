@@ -198,3 +198,18 @@ Abaixo estão 5 opções de episódios piloto (20 a 30 segundos, formato 9:16), 
    - Criar um indicador visual rápido (ex.: filtro ou card *"Semana Fechada: X atendimentos realizados · Y evoluções pendentes"*) que dê ao gestor a sensação tangível de "sexta-feira encerrada às 18h sem pendência oculta".
 2. **Atalho de Evolução Rápida pós-QR Code para o Terapeuta:**
    - Garantir que o fluxo logo após a leitura do QR Code de encerramento leve direto ao campo de evolução com o mínimo de toques (e avaliar futuro suporte a ditado por voz nativo do teclado mobile), sustentando a promessa real de *"evoluir em 2 minutos com a sessão fresca"*.
+
+---
+
+## 7. Registro de Reserva dos Pilotos Gerados (Decisão do Gabriel — 2026-12-08)
+
+- **Decisão:** os dois vídeos do Piloto A (`v1-remotion` e `v2-livre-opus`, renderizados em `2026-11-29` pela Zoe em Claude Opus 5.5) **não serão publicados agora**, mas ficam **salvos e documentados em reserva** para uso nos próximos meses visando uma fatia específica de público. *(A pauta de 04/12 saiu com a versão da Via 1 em rig 3D `etapa3-a-rig3d-v2.mp4`.)*
+- **Onde os arquivos de vídeo estão salvos (fora do git, sincronizáveis via `midia/`):**
+  - `registoo-check/marketing/pecas/2026-12-06-sexta-21h-stick-figure/midia/2026-12-06-sexta-21h-stick-figure-v1-remotion.mp4` *(24,40 s · 10,8 MB · Remotion + `stick-figure-shorts` + `animation-styles`)*
+  - `registoo-check/marketing/pecas/2026-12-06-sexta-21h-stick-figure/midia/2026-12-06-sexta-21h-stick-figure-v2-livre-opus.mp4` *(24,40 s · 19,9 MB · "Luz de sexta", Canvas 2D puro sem Remotion)*
+  - Cópias originais preservadas também em `registoo-check/apps/video/out/` e código-fonte versionado em `registoo-check/apps/video/src/pecas/2026-12-06-sexta-21h-stick-figure/` + documentação técnica em `registoo-check/marketing/pecas/2026-12-06-sexta-21h-stick-figure/producao-licencas.md`.
+- **Checklist rápido antes de resgatar da reserva e publicar no futuro (regras posteriores a 29/11):**
+  1. Conferir se a locução de 29/11 usa a pronúncia oficial **`"registô"`** (regra de `2026-12-03`) e o CTA leve preso à cena (regra de `2026-11-28`, sem a fórmula antiga *"salve ou envie..."*).
+  2. Escrever **legenda estratégica por rede** na hora da publicação (regra de `2026-12-07`: não repetir a fala do vídeo).
+  3. Conferir se a representação do **Painel Assistencial** na cena final (`42/42 sessões`) segue coerente com a versão vigente do produto (`plan-053`).
+- **Próxima frente anunciada pelo Gabriel (`2026-12-08`):** explorar em chat dedicado uma nova via de geração de vídeos — **"stick evoluída"** com **mais de um personagem**.
