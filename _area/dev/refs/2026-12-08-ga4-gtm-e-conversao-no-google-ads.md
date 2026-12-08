@@ -3,13 +3,17 @@ date: 2026-12-08
 area: dev
 type: ref
 status: done
-tags: [google-analytics, ga4, gtm, google-ads, measurement-protocol, conversao, lgpd, registoo, pictae]
+tags: [google-analytics, ga4, gtm, google-ads, measurement-protocol, conversao, lgpd, aplicado-registoo, pictae]
 ---
 
 # GA4 no site, evento de conversão pelo servidor e importação no Google Ads
 
 > Origem: plan-049 e ADR-021 do Registoo Check (2026-11-29 a 2026-12-08).
 > Vale para qualquer SaaS com site de divulgação e app separado (Registoo, Pictae, Historuja…).
+>
+> **Aplicado e resolvido no Registoo** (tag `aplicado-registoo`): em produção desde a v3.23.0, com a conversão
+> importada no Google Ads em 2026-12-08. Nos outros projetos ainda não foi aplicado: ao aplicar, acrescentar a
+> tag `aplicado-<projeto>`.
 
 ## 1. Desenho que funcionou
 
