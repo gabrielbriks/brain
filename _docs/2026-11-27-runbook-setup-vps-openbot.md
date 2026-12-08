@@ -433,7 +433,7 @@ sudo find "$D" -not -user openbot | head -3   # deve voltar vazio
   mandam rodar isso no início da rotina, então o núcleo colado no app **não muda**.
 - Se o `pull --ff-only` falhar, alguém alterou a pasta à mão: avisar o Gabriel, não resolver.
 
-### 6.4 Agente #2 — `Fury` (Onda 1B — Ativo ✅ · MCPs Zernio + Buffer Ativos ✅)
+### 6.4 Agente #2 — `Fury` (Onda 1B — Ativo ✅ · MCPs Zernio + Buffer + MillionSend Ativos ✅)
 - **Modelo:** `Claude Opus 5.5` *(via Antigravity)* ou `Gemini 4 Carbon` · **Esforço atual:** `High` *(adequado — baixa frequência, alta decisão)*
 - **Repos:** `/var/lib/openbot/workspaces/registoo-check` (`develop` + branch curta por tarefa) + `/var/lib/openbot/workspaces/brain`
 - **Rotinas agendadas (fuso `America/Sao_Paulo`):**
@@ -442,6 +442,7 @@ sudo find "$D" -not -user openbot | head -3   # deve voltar vazio
 - **Integrações MCP v2 (validadas em 2026-11-28 — ver [[2026-11-27-comparativo-zernio-postiz-buffer]]):**
   - **Buffer (`YouTube Shorts` + opcional Facebook):** conectado via app nativo na Loja do OpenBot (`https://mcp.buffer.com/mcp`).
   - **Zernio (`Instagram` + `TikTok`):** conectado como MCP personalizado (**Streamable HTTP**, URL `https://mcp.zernio.com/mcp`, cabeçalho `Authorization: Bearer <API_KEY>`).
+  - **MillionSend (`contato.registoo.com.br` — e-mail marketing + 2 Agent Inboxes, ativo desde 2026-12-08):** conectado como MCP local `stdio` (`python3 /var/lib/openbot/OpenBot/Shared/millionsend-mcp/server.py`) lendo `MILLIONSEND_API_KEY` do cofre do OpenBot (contorno ao bloqueio geográfico do OAuth na região `Central India`). Detalhes completos (DNS, inboxes, tópicos, segmentos e migração): [[2026-12-08-runbook-setup-millionsend-mcp-openbot]].
   - **Ambiente local (mesmos MCPs):** também configurados no **Claude Code** (`registoo-check/.mcp.json` via HTTP/OAuth) e no **Antigravity CLI** (`~/.gemini/config/mcp_config.json`).
   - **Trava obrigatória:** o `Fury` NUNCA agenda/publica sem `approve` explícito do Gabriel no chat (máximo `draft`).
 - **GA4 do site, só leitura (ativo desde 2026-12-07):** visitas ao `/links` e cadastros do teste no review de segunda,
@@ -543,6 +544,7 @@ sudo -H -u openbot pnpm --dir "$R" --filter video \
 - [x] **Esquadrão Casa (`Remy` / `xtoque`):** workspace isolado via Deploy Key SSH *read-only*, token D1 (vence `2027-11-28`) e rotina mensal (dia 29 às 09:00).
 - [x] **Validação operacional ponta a ponta (2026-11-27/28):** dossiê da `EDITH` (**Zernio vs. Postiz vs. Buffer**) + linha de montagem `Fury → Hill → Zoe` (peça `2026-12-04-cheguei-no-whatsapp` em `marketing/agentes`).
 - [x] **Integração MCP de redes e métricas (2026-11-28):** combo híbrido Custo Zero **Zernio + Buffer** plugado e testado no `Fury` (OpenBot), no Claude Code e no Antigravity CLI.
+- [x] **Infra base de e-mail marketing e Agent Inboxes (2026-12-08):** **MillionSend Free** configurado (`contato.registoo.com.br` 100% verificado, 2 caixas, 3 tópicos, 3 segmentos) + servidor MCP local (`millionsend`) conectado no OpenBot — ver [[2026-12-08-runbook-setup-millionsend-mcp-openbot]].
 - [x] **Sync automatizado de `public/captures/` (2026-11-28):** `pnpm --filter video video:sync-vps` + hook automático ao final de `video:capture` via Tailscale (`OPENBOT_VPS_HOST`).
 - [ ] **Próximos refinamentos:** rodar benchmark da `Zoe` com **Claude Opus 5.5** e configurar `.env` do `gemini-3.8-flash-tts` na VM.
 
@@ -562,6 +564,7 @@ Quando formos sair do Azure para a Hostinger KVM 4 (ou Hetzner / Mini PC):
      propriedade `566277273` e o acesso de Leitor não mudam. Teste: o Fury roda o `ga4-relatorio.mjs` de uma semana
      (seção 6.4).
    - Zernio: a API key vai no cabeçalho do MCP personalizado (seção 6.4). O Buffer reconecta pela Loja.
+   - **MillionSend:** na nova VPS no Brasil (São Paulo), testar primeiro o MCP remoto oficial via OAuth 2.1 (`https://api.millionsend.com/mcp`) — sem IP da Índia o bloqueio regional tende a sumir. Se precisar manter o fallback local (`stdio`), copiar `/var/lib/openbot/OpenBot/Shared/millionsend-mcp/server.py` antes de desligar a VM do Azure, salvar `MILLIONSEND_API_KEY` no cofre novo e ajustar o caminho do cofre (`MILLIONSEND_API_KEY_FILE` / `DEFAULT_KEY_FILE`, pois os UUIDs mudam). Guia completo: [[2026-12-08-runbook-setup-millionsend-mcp-openbot]].
 3. Replicar os agentes e rotinas da **Seção 6** *(almas, manuais e skills já vêm pelo `git clone` do Brain e do `registoo-check`)*. **Por agente, no app:** Título e Descrição (seção "Descrição no OpenBot" da alma) e **Instruções** (seção "Núcleo para o OpenBot"). As pastas `agent-<uuid>` mudam no servidor novo: atualizar a tabela da 6.0 e conferir com o comando dela.
 4. **GitHub CLI:** instalar e autenticar o `gh` do usuário `openbot` (seção 5.2.1).
    **Tailscale SSH:** aplicar a política da seção 2.4 (accept para o usuário admin novo, check para `root`) e
