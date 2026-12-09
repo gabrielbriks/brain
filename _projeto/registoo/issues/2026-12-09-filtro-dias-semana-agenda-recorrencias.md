@@ -30,3 +30,7 @@ Adicionar um novo filtro por **dias da semana** na aba **Recorrências** de `/da
 ## Origem
 
 Solicitado pelo Gabriel em 2026-12-09 para implementação pelo Claude Code local.
+
+## Issue no GitHub
+
+- [gabrielbriks/registoo-check#510](https://github.com/gabrielbriks/registoo-check/issues/510) (labels: `evolution`, `enhancement`, `user-story`)
