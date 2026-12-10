@@ -27,6 +27,44 @@ hipótese. Dólar de cálculo R$ 7,00, com gordura.
 5. **Mapas:** hoje custam zero; viram custo só se evoluirmos para geocodificar a cada check-in (de ~R$ 250 a ~R$ 1.200 por
    mês com 100 clínicas).
 
+## Para onde vai o dinheiro (custo por mês, valores atuais)
+
+Stack definitivo (Railway Pro, Vercel Pro, Sentry pago), já em regime de ME. Dólar a R$ 7,00.
+
+| Custo | 10 clínicas | 50 clínicas | 100 clínicas | De onde vem |
+|---|---|---|---|---|
+| Railway (banco, API, backups do Zenckup) | 210 | 245 | 350 | US$ 30 a 50 (plano Pro + uso) |
+| Vercel (site e app) | 140 | 140 | 140 | Pro, US$ 20 (o grátis não vale para uso comercial) |
+| Resend (e-mails do sistema) | 0 | 0 | 140 | Grátis até ~3 mil e-mails; depois US$ 20 |
+| Sentry (monitoramento de erros) | 0 | 182 | 182 | US$ 26, só a partir de ~50 clínicas |
+| Domínio, R2 e outros | 50 | 60 | 80 | Estimativa |
+| Dados/banco por uso | 10 | 50 | 100 | Centavos por clínica |
+| Google Maps | 0 | 0 | 250 | Grátis até 10 mil usos por serviço |
+| **Subtotal de infra e serviços** | **410** | **677** | **1.142** | |
+| Stripe (~5% da mensalidade) | 68 | 342 | 684 | 3,99% + R$ 0,39 + Billing 0,7% |
+| Contador | 300 | 400 | 600 | Estimativa, depois de sair do MEI |
+| Imposto (10% da receita) | 138 | 688 | 1.375 | Gordura sobre o Simples |
+| **Custo de caixa total** | **916** | **2.107** | **3.901** | |
+| Suporte e onboarding (nosso tempo) | 400 | 1.750 | 3.000 | R$ 30 a 40 por clínica |
+| **Custo total com o nosso tempo** | **1.316** | **3.857** | **6.901** | |
+| Custo por clínica (caixa) | R$ 92 | R$ 42 | R$ 39 | |
+
+Hoje, no Hobby do Railway e com a Vercel grátis, o custo fixo de caixa é de cerca de R$ 50 por mês.
+
+### Gastos únicos (uma vez só)
+
+R$ 4 a 9 mil, estimados: migração de MEI para ME e planejamento da reforma tributária (R$ 1,5 a 3 mil), revisão de
+Termos e LGPD (R$ 2 a 5 mil) e registro da marca no INPI (R$ 400 a 1.000).
+
+### Riscos de custo para ficar de olho
+
+- **Dólar:** Railway, Vercel, Resend, Sentry e Maps somam ~US$ 100 a 140 por mês. Cada R$ 1 a mais no dólar custa R$ 100
+  a 140 por mês.
+- **Mapas:** se a geocodificação passar a rodar a cada check-in, o Maps vai de ~R$ 250 para ~R$ 1.200 por mês com 100
+  clínicas.
+- **Programas:** mais dados e gráficos podem somar de US$ 10 a 20 por mês no Railway a partir de 50 clínicas.
+- **Fora da conta:** IA e OpenBot, e-mail marketing, ferramenta de suporte e chargeback. Reservar 10 a 15% de gordura.
+
 ## Versão A: valores atuais (Basic R$ 89, Plus R$ 159, Pro R$ 249)
 
 Mix assumido: 50% Basic, 35% Plus, 15% Pro. Receita média por clínica: R$ 137,50.
