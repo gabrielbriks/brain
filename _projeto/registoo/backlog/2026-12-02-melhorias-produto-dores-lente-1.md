@@ -27,7 +27,7 @@ Oportunidades de produto destiladas pela **EDITH** a partir das queixas literais
 
 ---
 
-## 2. Rascunho automático local da evolução clínica + resiliência a 4G instável *(Prioridade Alta · Retenção)*
+## 2. Rascunho automático local da evolução clínica + resiliência a 4G instável *(Prioridade Alta · Retenção · Em produção em 2026-12-10)*
 
 - **Dor real verificada (`[FONTE VERIFICADA]`):** queixa mais repetida em campo (nov/2026 e histórico 2021–2026 em apps de home care e ABA): o app fecha, recarrega ou trava no 4G lento dentro da casa do paciente e **apaga todo o texto da evolução já digitado**, obrigando o terapeuta a refazer tudo à noite no computador.
 - **Proposta:**
