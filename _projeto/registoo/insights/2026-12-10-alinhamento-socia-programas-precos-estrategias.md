@@ -57,19 +57,14 @@ A conversa passou por quatro grandes blocos:
 ## 3. Checklist de Pontos Importantes (Candidatos a Tarefa)
 
 ### Produto & UX (`Registoo`)
-- [ ] **Definir regra oficial do plano Basic e Trial para Evoluções:** atualizar `apps/landing/src/config/plans.ts` e regras do app caso confirmem a liberação de evoluções no Basic (ex.: teto de 100/mês ou ilimitado) e no Trial de 30 dias.
-- [ ] **Especificar e validar o fluxo do Módulo de Programas ABA:** documentar a árvore `Área → Subárea → Lista de Programas (+) → Edição/Duplicação → Vínculo no Paciente` + telas separadas no mobile (2 telas) + conexão com gráficos de coleta.
+- [x] **Atualizar regra do plano Basic e Trial para Evoluções:** ajuste em andamento no `apps/landing/src/config/plans.ts` e no app (confirmado pelo Gabriel em 10/12).
+- [ ] **Especificar e validar o fluxo do Módulo de Programas ABA (aprovado para tarefa):** documentar a árvore `Área → Subárea → Lista de Programas (+) → Edição/Duplicação → Vínculo no Paciente`, telas separadas no mobile (2 telas) e conexão com gráficos de coleta (avaliar se cabe pesquisa complementar).
 - [ ] **Enviar o layout/design system oficial do Registoo** para o fluxo de prototipação/IA respeitar cores e padrões do app.
-- [ ] **Revisar o novo Relatório / Folha de Assinaturas:** validar campos de carimbo/conselho (CRP/CREFITO etc.), assinatura do responsável e texto explicativo de perímetro/QR Code para casos de reembolso particular e auditoria.
-- [ ] **Ajustar copy da landing page após decisão do Basic:** se Evolução entrar no Basic/Trial e o foco incluir profissionais solo (autônomas), refletir isso na promessa e nos cards de planos.
+- [ ] **Pesquisar a fundo exigências de reembolso de planos de saúde e auditoria (`EDITH`):** investigar como os planos tratam reembolso de terapias (folha de assinaturas, carimbo/conselho, comprovação de perímetro/QR Code) para definir como o Registoo pode atender melhor esse fluxo.
 
-### Marketing, Funil & Validação
-- [ ] **Decidir a sequência de curto prazo com Fury/Hill:** confirmar se a régua de e-mails da Fase 1 (MillionSend) já nasce citando Evolução liberada no Trial/Basic ou mantém foco exclusivo em QR Code + Painel Assistencial.
+### Marketing, Copy & Estratégia
+- [ ] **Estratégia de alta conversão para a copy da Landing Page (`Fury` + `EDITH`):** com o produto mais encorpado, estável e com a entrada do módulo de Programas ABA (além do ajuste inicial já em curso no Claude Code local), definir com `Fury` (e apoio/pesquisa da `EDITH`) a melhor sequência e estratégia de alta conversão para a página.
+- [ ] **Reapurar e revisar as 3 vias de 100k em 6 meses (`Fury` + `EDITH`):** fazer uma nova apuração para revisar/alterar as vias atuais, buscando partir de um caminho **simples e rápido, mas escalável**.
+- [ ] **Decidir a sequência de curto prazo com Fury/Hill:** alinhar a régua de e-mails da Fase 1 (MillionSend) com o novo escopo do Trial/Basic.
 - [ ] **Planejar teste inicial de tráfego pago:** definir verba mínima de teste para enviar público frio à página de vendas e medir conversão real (`visitas → sign_up → ativação`).
 - [ ] **Estruturar funil de captação para autônomas (solo):** testar abordagem direcionada a profissionais que atendem sozinhas 10+ pacientes (ex.: fonoaudiólogas, TOs, psicólogas) que hoje controlam tudo no Google Agenda/WhatsApp.
-- [ ] **Avaliar qual das 3 vias de 100k testar primeiro após estabilizar o funil base:** (1) Implantação B2B R$ 5k, (2) Imersão/Formação ATs ou (3) Coaching Parental + Historuja.
-
-### Operação Clínica & Sócia (Negócio Paralelo)
-- [ ] **Aplicar a nova tabela de pacotes particulares** para os próximos orçamentos de atendimento domiciliar (sem baixar o preço dos casos novos).
-- [ ] **Padronizar o script de anamnese gratuita + envio de pacotes/contrato** (separando quem faz o acolhimento técnico de quem envia os valores).
-- [ ] **Testar oferta de triagem + 30 min gratuitos** para captar novos clientes de supervisão/consultoria clínica (com critério para não lotar a agenda com tickets baixos).
