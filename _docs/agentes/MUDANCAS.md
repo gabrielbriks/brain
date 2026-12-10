@@ -15,6 +15,16 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-10: Fury passa a incluir MillionSend (e-mail) na Descrição e nas entregas
+
+- **Afeta:** Fury (esta alma e manual no Registoo) e demais agentes ao delegar demandas de e-mail/lifecycle.
+- **O que muda:** a Descrição do Fury no OpenBot passa a incluir `; MillionSend: e-mail` dentro dos 300 primeiros
+  caracteres, e as seções "Papel no time e fronteiras" e "Limites universais" passam a cobrir explicitamente briefings
+  e envios de e-mail aprovados (nunca disparar e-mail/broadcast sem aprovação prévia do Gabriel; no máximo rascunho).
+  O Gabriel precisa colar a Descrição atualizada no app do OpenBot.
+- **Onde:** `_docs/agentes/fury.md`, `_docs/2026-11-27-runbook-setup-vps-openbot.md` (seção 6.4) e
+  `registoo-check/.agents/agentes/fury.md`.
+
 ## 2026-12-04: os agentes passam a conhecer o Zen Tech e o produto
 
 - **Afeta:** Gabs (esta alma) e, no Registoo, Fury, Hill, Zoe e EDITH (manuais em `registoo-check/.agents/agentes/`).

@@ -442,9 +442,9 @@ sudo find "$D" -not -user openbot | head -3   # deve voltar vazio
 - **Integrações MCP v2 (validadas em 2026-11-28 — ver [[2026-11-27-comparativo-zernio-postiz-buffer]]):**
   - **Buffer (`YouTube Shorts` + opcional Facebook):** conectado via app nativo na Loja do OpenBot (`https://mcp.buffer.com/mcp`).
   - **Zernio (`Instagram` + `TikTok`):** conectado como MCP personalizado (**Streamable HTTP**, URL `https://mcp.zernio.com/mcp`, cabeçalho `Authorization: Bearer <API_KEY>`).
-  - **MillionSend (`contato.registoo.com.br` — e-mail marketing + 2 Agent Inboxes, ativo desde 2026-12-08):** conectado como MCP local `stdio` (`python3 /var/lib/openbot/OpenBot/Shared/millionsend-mcp/server.py`) lendo `MILLIONSEND_API_KEY` do cofre do OpenBot (contorno ao bloqueio geográfico do OAuth na região `Central India`). Detalhes completos (DNS, inboxes, tópicos, segmentos e migração): [[2026-12-08-runbook-setup-millionsend-mcp-openbot]].
+  - **MillionSend (`contato.registoo.com.br` — e-mail marketing + 2 Agent Inboxes, ativo desde 2026-12-08; incorporado à Descrição da alma do Fury e à operação da Fase 1 em 2026-12-10):** conectado como MCP local `stdio` (`python3 /var/lib/openbot/OpenBot/Shared/millionsend-mcp/server.py`) lendo `MILLIONSEND_API_KEY` do cofre do OpenBot (contorno ao bloqueio geográfico do OAuth na região `Central India`). Detalhes completos (DNS, inboxes, tópicos, segmentos e migração): [[2026-12-08-runbook-setup-millionsend-mcp-openbot]].
   - **Ambiente local (mesmos MCPs):** também configurados no **Claude Code** (`registoo-check/.mcp.json` via HTTP/OAuth) e no **Antigravity CLI** (`~/.gemini/config/mcp_config.json`).
-  - **Trava obrigatória:** o `Fury` NUNCA agenda/publica sem `approve` explícito do Gabriel no chat (máximo `draft`).
+  - **Trava obrigatória:** o `Fury` NUNCA agenda/publica nem dispara e-mail/broadcast no MillionSend sem `approve` explícito do Gabriel no chat (máximo `draft`/`create_draft`).
 - **GA4 do site, só leitura (ativo desde 2026-12-07):** visitas ao `/links` e cadastros do teste no review de segunda,
   pelo script `registoo-check/marketing/metricas/ga4-relatorio.mjs` (Node 22, sem dependências).
   - **Propriedade:** `566277273`.
