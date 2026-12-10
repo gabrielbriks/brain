@@ -125,3 +125,70 @@ O custo sobe um pouco porque a Stripe cobra percentual.
 - Fatura real do Railway, taxa atual da Stripe no painel e valor real do contador.
 - Conferir se o CNAE de SaaS cabe no MEI e em qual anexo do Simples entraremos.
 - Resultado da pesquisa de preço de Programas (Fury e EDITH).
+
+---
+
+## Versão para WhatsApp (enviada à sócia)
+
+Versão final, mais enxuta que as seções acima. **O que muda em relação a elas:**
+
+- **Cenário atual:** 5 clínicas no Basic (R$ 89), ainda nos recursos gratuitos e no MEI. O Founder de R$ 14,90 ficou de fora.
+- **Médio/longo prazo:** todas as clínicas no **Plus**, em vez do mix 50/35/15 das versões A e B. As três variações são só o
+  preço do Plus (R$ 159, 179 e 199). O Pro e os Programas ficam fora da conta.
+- **Custos fixos:** passam a incluir o contador, somando ~R$ 700 por mês (servidor R$ 210, site e app R$ 140, domínio e
+  outros R$ 50, contador R$ 300). Nas seções acima, a "base fixa de ~R$ 400" era só a infra.
+- Os números por escala são **diferentes** dos das versões A e B, porque a receita média por clínica passa de R$ 137,50
+  (mix) para R$ 159 (Plus). Não misturar as duas leituras.
+
+```text
+*Registoo: quanto sobra no nosso bolso*
+(projeção, não fatura)
+
+*Resumo:* hoje, com 5 clínicas no Basic e ainda nos recursos gratuitos, sobram uns *R$ 260 por mês*. Com 50 clínicas no Plus a R$ 159, cada uma deixa uns *R$ 114 por mês* no bolso. Com o Plus a R$ 179, uns *R$ 131*.
+
+*Cenário atual: 5 clínicas no Basic (R$ 89), ainda nos recursos gratuitos*
+• Faturamento R$ 445 − custo R$ 185 = sobra R$ 260
+• O custo é: servidor e domínio R$ 70, cartão R$ 23, dados R$ 5 e imposto do MEI R$ 87
+• Custo por clínica: R$ 37
+
+*Cenário médio/longo prazo: todas as clínicas no plano Plus*
+(planos pagos, já com os serviços definitivos)
+
+*Com 10 clínicas*
+• Plus a R$ 159: faturamento R$ 1.590 − custo R$ 947 = sobra R$ 643
+• Plus a R$ 179 (sugestão): faturamento R$ 1.790 − custo R$ 977 = sobra R$ 813
+• Plus a R$ 199 (mercado): faturamento R$ 1.990 − custo R$ 1.006 = sobra R$ 984
+
+*Com 50 clínicas*
+• Plus a R$ 159: faturamento R$ 7.950 − custo R$ 2.264 = sobra R$ 5.686
+• Plus a R$ 179 (sugestão): faturamento R$ 8.950 − custo R$ 2.411 = sobra R$ 6.539
+• Plus a R$ 199 (mercado): faturamento R$ 9.950 − custo R$ 2.558 = sobra R$ 7.392
+
+*Com 100 clínicas*
+• Plus a R$ 159: faturamento R$ 15.900 − custo R$ 4.217 = sobra R$ 11.683
+• Plus a R$ 179 (sugestão): faturamento R$ 17.900 − custo R$ 4.511 = sobra R$ 13.389
+• Plus a R$ 199 (mercado): faturamento R$ 19.900 − custo R$ 4.804 = sobra R$ 15.096
+
+*Custo por clínica (Plus a R$ 159):* R$ 95 com 10 clínicas, R$ 45 com 50, R$ 42 com 100. É o custo total dividido pelo número de clínicas.
+
+*O que são os custos fixos (~R$ 700 por mês)*
+É o que pagamos todo mês, mesmo com poucas clínicas:
+• Servidor e banco de dados: R$ 210
+• Site e app: R$ 140
+• Domínio, armazenamento e outros: R$ 50
+• Contador: R$ 300
+
+*Para ter em mente*
+• Aqui todas as clínicas estão no Plus. Se algumas ficarem no Basic, sobra menos; se forem para o Pro, sobra mais.
+• O custo sobe de R$ 185 para R$ 947 porque saímos dos serviços gratuitos para assinaturas pagas (servidor, banco, site e app) e do MEI (entram contador e imposto do Simples).
+• Com poucas clínicas sobra pouco: os custos fixos pesam mais que tudo.
+• Sobra = depois de todos os custos, mas sem contar o nosso tempo de suporte.
+• Aumentar preço ajuda pouco. Ganhar escala ajuda muito mais.
+
+*Preciso de você:* o Plus a R$ 179 parece justo para as clínicas?
+```
+
+**Ressalvas (não vão na mensagem):** contador (R$ 300 a 600), imposto de 10%, dólar a R$ 7,00 e a tarifa da Stripe
+(3,99% + R$ 0,39 + Billing 0,7%, de fontes de terceiros) são estimativas. O Plus a R$ 199 ("mercado") é hipótese ilustrativa:
+o benchmark de concorrentes do doc interno de preços não foi verificado. A Vercel Hobby descumpre os termos em produto
+comercial e esse custo ainda não aparece no cenário atual.
