@@ -40,7 +40,7 @@ Stack definitivo (Railway Pro, Vercel Pro, Sentry pago), já em regime de ME. D�
 | Domínio, R2 e outros | 50 | 60 | 80 | Estimativa |
 | Dados/banco por uso | 10 | 50 | 100 | Centavos por clínica |
 | Google Maps | 0 | 0 | 250 | Grátis até 10 mil usos por serviço |
-| **Subtotal de infra e serviços** | **410** | **677** | **1.142** | |
+| **Subtotal de infra e serviços** | **410** | **677** | **1.242** | |
 | Stripe (~5% da mensalidade) | 68 | 342 | 684 | 3,99% + R$ 0,39 + Billing 0,7% |
 | Contador | 300 | 400 | 600 | Estimativa, depois de sair do MEI |
 | Imposto (10% da receita) | 138 | 688 | 1.375 | Gordura sobre o Simples |
