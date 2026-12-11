@@ -13,7 +13,7 @@ Primeira passada, extraída do laboratório *Interface Replication Screen* (e do
 clínico). **Nada aqui está validado.** A coluna "Confiança" diz de onde veio cada termo. Quem valida é a sócia, que tem o
 domínio clínico. Contexto e decisões: [[2026-12-11-stitch-como-laboratorio-de-ux-e-programas]].
 
-Fonte lida: 4 das 20 telas do laboratório (Banco de Programas web, Detalhes PWA, Opção C gaveta, Perfil do paciente,
+Fonte lida: 4 das 20 telas do laboratório (e, depois, as etapas 1, 2 e 3 web, ver 4b) (Banco de Programas web, Detalhes PWA, Opção C gaveta, Perfil do paciente,
 aba Programas PWA). As outras 16 ainda não foram lidas.
 
 Legenda de confiança: **Tela** = aparece escrito no laboratório. **Comum** = definição corrente na área, a confirmar
@@ -64,6 +64,25 @@ como a clínica usa. **Desconhecido** = não sei o significado, preciso pergunta
 | Tentativa | Cada oportunidade de resposta dentro de uma sessão. Não aparece no laboratório; é a unidade que alimenta o percentual | Hipótese. Confirmar |
 | Percentual | Acertos sobre tentativas, acompanhado da meta (ex.: "75% · meta 80%") | Tela |
 | Atribuir ao paciente | Ação de colocar um programa do banco no plano do paciente, escolhendo o critério de domínio | Tela |
+
+## 4b. Descobertas das etapas 1 a 3 da web (lidas em 2026-12-11)
+
+- **Operante verbal** é um atributo do programa e um eixo de busca: o texto da busca diz "pelo nome do programa ou operante
+  verbal" e o exemplo é "tato, mando, CAA". Valores vistos: tato, mando, mando funcional, tato de eventos privados,
+  intraverbal. Cada programa na lista mostra `operante · descrição curta` (ex.: "Tato · Nomear objetos, ações, pessoas e
+  locais", "Mando funcional · Pedir auxílio diante de barreiras").
+- A **área** tem ícone próprio e a **subárea** também; o laboratório mostra 14 áreas (o comentário do código diz 15) e 6
+  subáreas em Linguagem e comunicação: expressiva, receptiva, habilidades verbais, pragmática da linguagem, CAA e
+  habilidades pré-linguísticas. Quantas áreas e subáreas é o conjunto oficial? Perguntar à sócia.
+- A lista de programas oferecia **adicionar ao paciente direto da linha** (botão "+"). Decisão de UX já tomada: sem "+"
+  por linha; toca na linha, abre o protocolo e atribui de lá.
+- As telas web do laboratório usavam uma sidebar inventada (Início, Pacientes, Planejamento, Banco de Programas, Registros,
+  Relatórios, Equipe, Configurações). A **navegação real** da web (`components/layout/sidebar.tsx`) é: Início,
+  Agendamentos, Pacientes, Painel Assistencial (só ADMIN/MANAGER/dono), Histórico de Sessões, Evoluções Assistenciais e
+  Configurações (só ADMIN/MANAGER/dono). Programas ainda não tem lugar nela.
+- O produto **já usa "sessão"** no menu ("Histórico de Sessões"), então "Registrar sessão" em Programas não destoa.
+- Depois que o Gabriel aplicou o design system novo pelo site, o HTML das telas do `[C-hist]` já vem com os tokens
+  Emerald, mas a estrutura segue a antiga (pastas, "+" por linha). Classes de cor de pasta ficaram sem definição.
 
 ## 5. Quem faz o quê (dito pelo Gabriel)
 
