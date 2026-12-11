@@ -38,6 +38,24 @@ Nomes sugeridos para os projetos: `[A] Auditoria UX`, `[B] Onboarding`, `[C] Pro
 
 Ordem proposta: C, depois B, com A rodando em paralelo.
 
+### Projetos criados no Stitch (2026-12-11)
+
+Acesso pelo MCP `stitch` (escopo de usuário) ou em stitch.withgoogle.com. Os três usam o design system **Emerald
+Premium**, gerado do `DESIGN.md` com os tokens reais do `apps/web` (`index.css`, `tailwind.config.js`). Limite conhecido:
+o Stitch trocou a fonte dos títulos por Inter (o app usa Instrument Sans) e fixou o raio em 8px no tema.
+
+| Frente | Projeto no Stitch | ID do projeto | Design system |
+|---|---|---|---|
+| A | `[A] Auditoria UX — telas atuais do Registoo` | `6685628871443673999` | `assets/6000993551d5495583835efe9f4fbdb4` |
+| B | `[B] Onboarding — até o primeiro valor` | `8367931122370423724` | `assets/b2dedaf5f60e4dc89a322bf075f49ae1` |
+| C | `[C] Programas — fluxo ponta a ponta` | `11208622491707740422` | `assets/287b0d0170c74da788a1bb7861ad18d5` |
+| (referência) | `Interface Replication Screen`, o laboratório original, 20 telas | `18248463629679932468` | `Clínica PEI — Design System`, descartado |
+
+A e B nascem vazios, só com o design system. O laboratório original fica como referência e não recebe telas novas.
+
+Como uma sessão ou agente retoma: ler esta nota, abrir o projeto da frente pelo ID, listar as telas e seguir a
+lista de pendências abaixo. Gerar tela nova com `generate_screen_from_text` passando o `designSystem` da frente.
+
 ## Frente C: Programas (domínio já estabelecido)
 
 - **Quem usa:** o profissional que está atendendo registra as coletas durante a sessão. Ele executa o programa.
@@ -100,6 +118,6 @@ Stitch.
 - [ ] Glossário de domínio de Programas
 - [ ] Testar o envio de prints para o Stitch (frente A)
 - [ ] Ordenar as telas da auditoria
-- [ ] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch
+- [x] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch (2026-12-11, IDs na tabela acima)
 - [ ] Comparar a gaveta da Opção C com a do segundo experimento
 - [ ] Definir o "primeiro valor" do onboarding e como medir (ver a issue)
