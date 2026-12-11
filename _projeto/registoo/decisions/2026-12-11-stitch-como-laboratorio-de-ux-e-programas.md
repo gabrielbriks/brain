@@ -1,0 +1,105 @@
+---
+date: 2026-12-11
+projeto: registoo
+type: decision
+status: in-progress
+priority: high
+tags: [stitch, ux, programas, onboarding, auditoria-ux, laboratorio]
+---
+
+# Stitch como laboratório de UX: auditoria, onboarding e Programas
+
+## Decisão
+
+O Stitch (Google) entra no Registoo como **laboratório visual de UX**. Serve para explorar telas e fluxos sem codar, e o
+código só começa depois de um Plan. O que sai do Stitch é rascunho: a decisão vale quando vira Plan, ADR ou issue.
+
+Ele é a superfície em que **o Gabriel, a sócia (domínio clínico) e o Claude enxergam a mesma coisa**. Os três precisam
+estar sempre equalizados.
+
+## Quem faz o quê
+
+| Quem | Papel |
+|---|---|
+| Gabriel | Conduz a visão de produto e a jornada |
+| Sócia | Domínio clínico: valida se o fluxo faz sentido no dia a dia. Olha o canvas e pode pedir telas e ajustes direto no Stitch durante as calls de alinhamento; também recebe resumos do Gabriel |
+| Claude | UI, UX e código: traduz a ideia para dentro do Registoo respeitando o Zen Tech |
+| Stitch | Superfície compartilhada em que os três enxergam a mesma coisa |
+
+## Três frentes, um projeto do Stitch por frente
+
+Nomes sugeridos para os projetos: `[A] Auditoria UX`, `[B] Onboarding`, `[C] Programas`.
+
+| Frente | Objetivo | Prioridade |
+|---|---|---|
+| **C. Programas** | Fluxo ponta a ponta do novo módulo, validado com a sócia, que vira Plan nas próximas semanas | 1ª (tem prazo) |
+| **B. Onboarding** | Usuário novo entende e usa a plataforma sem treinamento. Diferencial para o tráfego pago | 2ª (depende do fluxo de Programas) |
+| **A. Auditoria de UX** | Prints das telas reais (web e mobile): achar quebra de UI, desalinhamento e atrito, explorar variações | Contínua, em paralelo |
+
+Ordem proposta: C, depois B, com A rodando em paralelo.
+
+## Frente C: Programas (domínio já estabelecido)
+
+- **Quem usa:** o profissional que está atendendo registra as coletas durante a sessão. Ele executa o programa.
+- **Família:** não vê nada. Não há login nem acesso para a família. O foco é só clínico (pode mudar no futuro).
+- **Quem cria o programa:** gestor/admin, ou seja, a clínica. Haverá **programas pré-definidos** para ajudar clínicas,
+  profissionais e gestores.
+- **Vocabulário:** no contexto de Programas, "sessão" é válido ("Registrar sessão"), porque as coletas acontecem dentro
+  de uma sessão iniciada. O resto do produto continua com "atendimento". Detalhar na implementação.
+- **Laboratório:** o projeto *Interface Replication Screen* (`projects/18248463629679932468`) nasceu da reunião do
+  Gabriel com a sócia. Tem 20 telas, web e mobile. Ele não conhece a UI real, então paleta, fontes, sidebar e pastas
+  coloridas por área foram **descartadas**. O que se aproveita é a estrutura.
+- **Segundo experimento:** *Registoo — Programas (Emerald Premium)* (`projects/11208622491707740422`), com o design
+  system Emerald Premium (`assets/287b0d0170c74da788a1bb7861ad18d5`) criado a partir do `DESIGN.md` com os tokens reais.
+- **Próximo passo:** começar o **glossário de domínio** de Programas, abstraído do laboratório, antes do Plan.
+
+### Decisões de UX já tomadas
+
+- Sem botão "+" por linha de programa: a linha inteira é tocável e abre os detalhes.
+- Sem pastas coloridas por área: um único acento Emerald, diferenciação por ícone e rótulo.
+- Siglas (DG, DVM) sempre com legenda ou texto por extenso, em linha com a clareza do Zen Tech.
+- Barra de progresso com marcador da meta no card de programa (aprovado).
+- Navegação em etapas 2 e 3 (subáreas e programas): **não fundir numa tela só** sem avaliar com calma; no PWA a
+  experiência precisa ser leve e fluida, mas completa.
+- Ações "Editar programa" e "Duplicar" lado a lado: **em aberto**. Ações de uso corriqueiro devem ficar visíveis, o que
+  pode justificar as duas lado a lado.
+- Rodapé fixo com 3 ações: **fora do PWA por enquanto** (não existe hoje). Pode voltar no contexto do atendimento
+  iniciado, a pensar depois.
+- Gaveta de atribuição: a da *Opção C* do laboratório é mais clara que a gerada no segundo experimento. Comparar as
+  duas e incorporar o que a torna mais clara.
+- Perfil do paciente: **tela dedicada**, não gaveta, pela relevância e para uma UX mais leve e respirável.
+
+## Frente B: Onboarding
+
+Ver a issue [[2026-12-11-onboarding-do-primeiro-valor]]. Tem uma issue gêmea no repositório do Registoo.
+
+## Frente A: Auditoria de UX
+
+Critério de entrada: telas que o profissional usa muito **ou** o gestor/admin usa muito. Candidatas, a ordenar por
+prioridade:
+
+1. Iniciar atendimento
+2. Lista de pacientes
+3. Cadastro de paciente
+4. Cadastro de atendimento (avulso e recorrências)
+5. Painel assistencial completo, ponta a ponta
+
+Limite técnico: as ferramentas do Stitch via MCP geram telas **a partir de texto**; não encontrei ferramenta que receba
+imagem. Se não der para enviar os prints pelo MCP, o Claude junta os prints numa pasta e o Gabriel os sobe pelo site do
+Stitch.
+
+## Regras de convivência
+
+- O Stitch gera rascunho. A fonte da verdade é o Plan, a ADR ou a issue.
+- O conhecimento clínico da sócia precisa virar **texto** (glossário e regras), para o Plan não depender de uma tela.
+- O projeto-laboratório antigo fica como referência e não recebe telas novas.
+- Os agentes do OpenBot devem saber que isso está acontecendo, para pesquisarem em linha com a frente certa.
+
+## Pendências
+
+- [ ] Glossário de domínio de Programas
+- [ ] Testar o envio de prints para o Stitch (frente A)
+- [ ] Ordenar as telas da auditoria
+- [ ] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch
+- [ ] Comparar a gaveta da Opção C com a do segundo experimento
+- [ ] Definir o "primeiro valor" do onboarding e como medir (ver a issue)
