@@ -48,28 +48,37 @@ o Stitch trocou a fonte dos títulos por Inter (o app usa Instrument Sans) e fix
 |---|---|---|---|
 | A | `[A] Auditoria UX — telas atuais do Registoo` | `6685628871443673999` | `assets/6000993551d5495583835efe9f4fbdb4` |
 | B | `[B] Onboarding — até o primeiro valor` | `8367931122370423724` | `assets/b2dedaf5f60e4dc89a322bf075f49ae1` |
-| C | `[C] Programas — fluxo ponta a ponta (laboratório com a sócia)`, antes `Interface Replication Screen`, 20 telas | `18248463629679932468` | `Registoo — Design System (Emerald Premium)` (`assets/canvas_node_node_12355426637583779269`), aplicado pelo Gabriel pelo site em 2026-12-11, com Instrument Sans nos títulos. Substituiu o antigo Clínica PEI (verde-floresta, pastas coloridas) |
-| C-ref | `[C-ref] Programas — experimento Emerald (3 telas)` | `11208622491707740422` | `assets/287b0d0170c74da788a1bb7861ad18d5` |
+| C | `[C] Programas — fluxo ponta a ponta` (principal, aceita escrita) | `11208622491707740422` | `assets/17556481183185620449`, o design system do projeto antigo, extraído e recriado aqui. **Passar sempre `designSystem` ao gerar tela** (o tema do projeto ainda é o primeiro, com títulos em Inter) |
+| C-hist | `[C-hist] Programas — laboratório com a sócia (histórico, só leitura)`, antes `Interface Replication Screen`, 20 telas | `18248463629679932468` | `Registoo — Design System (Emerald Premium)`, aplicado pelo Gabriel pelo site (`assets/canvas_node_node_12355426637583779269`), com Instrument Sans nos títulos. Substituiu o antigo Clínica PEI |
 
 A e B nascem vazios, só com o design system.
 
-**Decisão (2026-12-11):** o laboratório original *é* o projeto C. Ele guarda o histórico da conversa do Gabriel com a sócia
-e as ideias que ainda vão ser aproveitadas, então é onde o fluxo de Programas continua. O `[C-ref]` fica como referência
-visual da identidade Emerald aplicada a 3 telas (detalhes do programa, gaveta de atribuição e aba Programas do
-paciente). Não é possível copiar telas entre projetos pelo MCP: ao apontar uma tela de outro projeto, o servidor troca o
-projeto de origem e a instância quebra. Telas novas no C devem ser geradas ou editadas dentro dele.
+**Decisão (2026-12-11):** o projeto principal de Programas é o `[C]` (id `11208622491707740422`), criado por MCP. O
+laboratório original virou `[C-hist]`, **só leitura**: guarda o histórico da conversa do Gabriel com a sócia e as ideias
+que ainda vão ser aproveitadas. Motivo: o `[C-hist]` foi criado pelo site (`DESIGN_V2`) e o MCP só lê esse tipo de
+projeto. Gerar tela e criar ou editar design system falham lá (`Precondition check failed` e `invalid argument`). Ler
+(listar telas, baixar HTML) e renomear funcionam. `edit_screens` e `generate_variants` não foram testados no `[C-hist]`
+(mexem no canvas do histórico). O `[C]` aceita tudo o que foi testado.
 
-**As 20 telas existentes no C são histórico e base de exploração**, não o desenho final: nasceram na identidade antiga
-(verde-floresta, pastas coloridas) e não foram refeitas. As telas reais de Programas saem novas, dentro do C, já na
-identidade Emerald.
+Não é possível copiar telas entre projetos pelo MCP: ao apontar uma tela de outro projeto, o servidor troca o projeto de
+origem e a instância quebra. Para levar uma ideia do `[C-hist]` ao `[C]`, o Gabriel indica qual tela, o Claude lê o HTML e
+recria no `[C]` na identidade Emerald.
 
-O design system do C não pode ser criado nem editado pelo MCP: o C é um projeto criado pelo site (`DESIGN_V2`), em que ele
-é um nó do canvas, e `create_design_system` e `update_design_system` recusam (`Precondition check failed` e `invalid
-argument`). Mudanças no design system do C são feitas pelo site.
+Teste técnico (2026-12-11): a tela "Banco de programas" gerada no `[C]` com `designSystem: assets/17556481183185620449`
+saiu com título em Instrument Sans, corpo em Inter, Emerald como única cor, linhas inteiras tocáveis e barra inferior clara.
+Pontos a corrigir em prompts futuros: o ícone da primeira linha vem destacado em verde e os demais em cinza, o que sugere
+um estado selecionado que não existe; rótulo "ÁREAS CLÍNICAS" em caixa alta (o design system manda sentence case); o
+HTML usa a escala `slate` do Tailwind e fundo `#f5f8f7`, não os tokens exatos (`#FBFCFB`).
+
+**As 20 telas do `[C-hist]` são histórico e base de exploração**, não o desenho final: nasceram na identidade antiga
+(verde-floresta, pastas coloridas) e não foram refeitas. As telas reais de Programas saem novas, no `[C]`, na identidade
+Emerald. O `[C]` também guarda as 3 telas do primeiro experimento (detalhes do programa, gaveta de atribuição e aba
+Programas do paciente), geradas com o design system anterior (`assets/287b0d0170c74da788a1bb7861ad18d5`), e uma
+`image.png` enviada pelo Gabriel.
 
 Como uma sessão ou agente retoma: ler esta nota, abrir o projeto da frente pelo ID, listar as telas e seguir a
 lista de pendências abaixo. Gerar tela nova com `generate_screen_from_text` passando o `designSystem` da frente (A e B).
-No C o design system já é o Emerald (aplicado pelo site).
+No C, passar `designSystem: assets/17556481183185620449`.
 
 ## Frente C: Programas (domínio já estabelecido)
 
@@ -135,6 +144,7 @@ Stitch.
 - [ ] Ordenar as telas da auditoria
 - [x] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch (2026-12-11, IDs na tabela acima)
 - [x] Levar a identidade Emerald para dentro do C (feito pelo Gabriel pelo site, 2026-12-11)
-- [ ] Testar `generate_screen_from_text` no C passando `designSystem: assets/canvas_node_node_12355426637583779269` (V2 pode não aceitar)
+- [x] Testar `generate_screen_from_text` no `[C]` com o design system extraído (funcionou, ver teste técnico)
+- [ ] Gabriel indica quais telas do `[C-hist]` vão ser recriadas no `[C]`, etapa por etapa
 - [ ] Comparar a gaveta da Opção C com a do segundo experimento
 - [ ] Definir o "primeiro valor" do onboarding e como medir (ver a issue)
