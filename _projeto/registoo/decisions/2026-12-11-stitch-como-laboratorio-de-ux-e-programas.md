@@ -118,6 +118,14 @@ No C, passar `designSystem: assets/17556481183185620449`.
 - Gaveta de atribuição: a da *Opção C* do laboratório é mais clara que a gerada no segundo experimento. Comparar as
   duas e incorporar o que a torna mais clara.
 - Perfil do paciente: **tela dedicada**, não gaveta, pela relevância e para uma UX mais leve e respirável.
+- **Web do gestor, ponto de partida (2026-12-11):** o gestor/admin configura os programas e os vincula aos pacientes na web; o
+  profissional executa no dia a dia. A navegação real ganha um item "Programas" (só ADMIN, MANAGER e dono).
+- **W1 do banco de programas: seguir com a versão A (telas separadas)**, em vez da B (colunas), por ser o desenho natural do
+  PWA e manter web e celular consistentes. Compensa os cliques com busca global por nome ou operante verbal, breadcrumb e
+  contagens por nível. Da B vale levar a marca "Pré-definido" ou "Da clínica" nas linhas e, como opção a testar, o painel de
+  detalhes como pré-visualização na lista de programas.
+- **Atribuição do programa nos dois sentidos:** pelo programa (gestor escolhe pacientes) e pelo paciente (aba Programas do
+  perfil). Decisão 3, se o gestor vê o programa só como catálogo ou sempre ligado a pacientes, **em aberto**.
 
 ## Frente B: Onboarding
 
