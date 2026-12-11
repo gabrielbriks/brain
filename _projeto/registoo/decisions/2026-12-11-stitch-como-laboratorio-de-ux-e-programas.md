@@ -48,7 +48,7 @@ o Stitch trocou a fonte dos títulos por Inter (o app usa Instrument Sans) e fix
 |---|---|---|---|
 | A | `[A] Auditoria UX — telas atuais do Registoo` | `6685628871443673999` | `assets/6000993551d5495583835efe9f4fbdb4` |
 | B | `[B] Onboarding — até o primeiro valor` | `8367931122370423724` | `assets/b2dedaf5f60e4dc89a322bf075f49ae1` |
-| C | `[C] Programas — fluxo ponta a ponta (laboratório com a sócia)`, antes `Interface Replication Screen`, 20 telas | `18248463629679932468` | `Clínica PEI — Design System`, identidade antiga (verde-floresta, pastas coloridas), **descartada**; o que vale é a estrutura |
+| C | `[C] Programas — fluxo ponta a ponta (laboratório com a sócia)`, antes `Interface Replication Screen`, 20 telas | `18248463629679932468` | `Registoo — Design System (Emerald Premium)` (`assets/canvas_node_node_12355426637583779269`), aplicado pelo Gabriel pelo site em 2026-12-11, com Instrument Sans nos títulos. Substituiu o antigo Clínica PEI (verde-floresta, pastas coloridas) |
 | C-ref | `[C-ref] Programas — experimento Emerald (3 telas)` | `11208622491707740422` | `assets/287b0d0170c74da788a1bb7861ad18d5` |
 
 A e B nascem vazios, só com o design system.
@@ -59,10 +59,17 @@ visual da identidade Emerald aplicada a 3 telas (detalhes do programa, gaveta de
 paciente). Não é possível copiar telas entre projetos pelo MCP: ao apontar uma tela de outro projeto, o servidor troca o
 projeto de origem e a instância quebra. Telas novas no C devem ser geradas ou editadas dentro dele.
 
+**As 20 telas existentes no C são histórico e base de exploração**, não o desenho final: nasceram na identidade antiga
+(verde-floresta, pastas coloridas) e não foram refeitas. As telas reais de Programas saem novas, dentro do C, já na
+identidade Emerald.
+
+O design system do C não pode ser criado nem editado pelo MCP: o C é um projeto criado pelo site (`DESIGN_V2`), em que ele
+é um nó do canvas, e `create_design_system` e `update_design_system` recusam (`Precondition check failed` e `invalid
+argument`). Mudanças no design system do C são feitas pelo site.
+
 Como uma sessão ou agente retoma: ler esta nota, abrir o projeto da frente pelo ID, listar as telas e seguir a
 lista de pendências abaixo. Gerar tela nova com `generate_screen_from_text` passando o `designSystem` da frente (A e B).
-No C o design system do projeto ainda é o antigo; para telas novas na identidade Emerald, ver a pendência abaixo sobre
-criar o Emerald dentro do C antes de gerar.
+No C o design system já é o Emerald (aplicado pelo site).
 
 ## Frente C: Programas (domínio já estabelecido)
 
@@ -127,6 +134,7 @@ Stitch.
 - [ ] Testar o envio de prints para o Stitch (frente A)
 - [ ] Ordenar as telas da auditoria
 - [x] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch (2026-12-11, IDs na tabela acima)
-- [ ] Decidir como levar a identidade Emerald para dentro do C (criar o design system Emerald no projeto C via `upload_design_md`, o que adiciona uma tela-instância ao canvas) antes de gerar telas novas nele
+- [x] Levar a identidade Emerald para dentro do C (feito pelo Gabriel pelo site, 2026-12-11)
+- [ ] Testar `generate_screen_from_text` no C passando `designSystem: assets/canvas_node_node_12355426637583779269` (V2 pode não aceitar)
 - [ ] Comparar a gaveta da Opção C com a do segundo experimento
 - [ ] Definir o "primeiro valor" do onboarding e como medir (ver a issue)
