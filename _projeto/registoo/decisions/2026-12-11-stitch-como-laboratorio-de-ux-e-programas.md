@@ -70,6 +70,14 @@ Pontos a corrigir em prompts futuros: o ícone da primeira linha vem destacado e
 um estado selecionado que não existe; rótulo "ÁREAS CLÍNICAS" em caixa alta (o design system manda sentence case); o
 HTML usa a escala `slate` do Tailwind e fundo `#f5f8f7`, não os tokens exatos (`#FBFCFB`).
 
+**Risco: migração para `DESIGN_V2` (2026-12-11).** Apareceu o projeto `MIGRATED COPY of [C] Programas — fluxo ponta a ponta`
+(`6405076264593308251`, origem `REMIX`, tipo `DESIGN_V2`), criado a partir do `[C]` (não sei se pelo Stitch ou pelo Gabriel). Testei
+`generate_screen_from_text` nele e falhou com `Precondition check failed`: o MCP **não escreve** em nenhum projeto
+`DESIGN_V2`, mesmo sendo cópia de um projeto criado por MCP. Inferência, não confirmada: se o Stitch migrar os projetos
+`PROJECT_DESIGN` para o formato novo de forma obrigatória, o MCP perde a escrita em A, B e C. Plano B se isso acontecer:
+o Claude gera os prompts e lê o HTML, e o Gabriel aplica pelo site. A cópia migrada não recebe telas pelo MCP; serve de
+backup do canvas no formato novo.
+
 **As 20 telas do `[C-hist]` são histórico e base de exploração**, não o desenho final: nasceram na identidade antiga
 (verde-floresta, pastas coloridas) e não foram refeitas. As telas reais de Programas saem novas, no `[C]`, na identidade
 Emerald. O `[C]` também guarda as 3 telas do primeiro experimento (detalhes do programa, gaveta de atribuição e aba
@@ -146,5 +154,6 @@ Stitch.
 - [x] Levar a identidade Emerald para dentro do C (feito pelo Gabriel pelo site, 2026-12-11)
 - [x] Testar `generate_screen_from_text` no `[C]` com o design system extraído (funcionou, ver teste técnico)
 - [ ] Gabriel indica quais telas do `[C-hist]` vão ser recriadas no `[C]`, etapa por etapa
+- [ ] Acompanhar se o `[C]` (`PROJECT_DESIGN`) continua aceitando escrita pelo MCP; se parar, adotar o plano B acima
 - [ ] Comparar a gaveta da Opção C com a do segundo experimento
 - [ ] Definir o "primeiro valor" do onboarding e como medir (ver a issue)
