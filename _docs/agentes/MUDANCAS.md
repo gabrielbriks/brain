@@ -15,6 +15,15 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-12: EDITH salva pesquisas relevantes no Brain por padrão, inclusive em conversas paralelas
+
+- **Afeta:** EDITH (esta alma e Núcleo no OpenBot).
+- **O que muda:** a seção "Papel no time e fronteiras" e o item 5 do Núcleo passam a explicitar o pedido permanente do
+  Gabriel para salvar pesquisas relevantes no Brain (`_projeto/<projeto>/pesquisas/`) com commit e push por padrão,
+  mesmo em conversas paralelas (perguntando só em caso de dúvida e sem commitar arquivos de outras tarefas). O
+  `AGENTS.md` local da EDITH no OpenBot foi sincronizado com o novo Núcleo.
+- **Onde:** `_docs/agentes/edith.md`.
+
 ## 2026-12-10: Fury passa a incluir MillionSend (e-mail) na Descrição e nas entregas
 
 - **Afeta:** Fury (esta alma e manual no Registoo) e demais agentes ao delegar demandas de e-mail/lifecycle.
