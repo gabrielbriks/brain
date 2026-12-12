@@ -88,6 +88,38 @@ Como uma sessão ou agente retoma: ler esta nota, abrir o projeto da frente pelo
 lista de pendências abaixo. Gerar tela nova com `generate_screen_from_text` passando o `designSystem` da frente (A e B).
 No C, passar `designSystem: assets/17556481183185620449`.
 
+## Retomada (2026-12-12): onde paramos
+
+**Projeto de trabalho atual do fluxo de Programas: `MIGRATED [C] Programas — fluxo ponta a ponta`**
+(`projects/6760456940517063261`, origem `REMIX`, tipo `DESIGN_V2`). É uma cópia migrada do `[C]` (`11208622491707740422`,
+`PROJECT_DESIGN`). O Gabriel conduz as telas **pelo site do Stitch** e já avançou até a **W7**. O MCP só **lê** esse projeto
+(listar telas, baixar print e HTML); gerar ou editar pelo MCP falha (`Precondition check failed`), então o Claude não
+escreve nele.
+
+**Fluxo de trabalho combinado:** o Gabriel cola o prompt no Stitch e itera lá; chama o Claude com "pronto: W3" (ou o número da tela); o Claude
+abre o **print** da tela (mais barato que o HTML), compara com as regras e devolve um prompt de ajuste para colar. Nome
+de cada tela no padrão `W<número> · título`. O HTML do Stitch não vira código: o código usa os componentes reais do
+`apps/web`.
+
+**Telas já desenhadas e revisadas (no `[C]` original, mesma linha do projeto migrado):**
+- W1 Banco de programas, versão A (telas separadas), escolhida. Existe uma duplicata antiga da A (`c213f…`) para apagar.
+- W2 Subáreas de Linguagem e comunicação: aprovada, com dois ajustes opcionais (tirar o "Voltar para áreas" que repete o
+  breadcrumb e uniformizar a altura dos cartões).
+- W3 Programas de CAA: prompt entregue, com a linha "Em uso por N pacientes" como teste da decisão 3. O Gabriel avançou
+  até a W7 por conta própria; **W3 a W7 ainda não foram revisadas pelo Claude.**
+
+**Regras de revisão (checklist):** sidebar com os itens reais e "Programas" ativo; só a palavra "Registoo" no topo, usuário
+genérico no rodapé (sem foto nem nome inventado); só Emerald como destaque; sem cores por categoria nem pastas
+coloridas; sem "+" por linha; um único botão primário; sentence case, sem caixa alta; nomes completos sem truncar;
+vocabulário sem "ponto" ou "jornada"; consistência com a W1 A.
+
+**Próximo passo da sessão nova:** revisar as telas W3 a W7 do projeto migrado (por print) e, com o Gabriel, readequá-las à
+realidade do Registoo (navegação real em `apps/web/src/components/layout/sidebar.tsx`, vocabulário e papéis de ADMIN,
+MANAGER e dono). Depois: glossário v1 com as respostas da sócia e o Plan de Programas (T2).
+
+**Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
+atualizado nesta sessão; esta frente é só documentação e design.
+
 ## Frente C: Programas (domínio já estabelecido)
 
 - **Quem usa:** o profissional que está atendendo registra as coletas durante a sessão. Ele executa o programa.
