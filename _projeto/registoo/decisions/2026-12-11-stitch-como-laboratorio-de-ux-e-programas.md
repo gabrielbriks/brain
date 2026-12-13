@@ -138,8 +138,17 @@ Decisões desta revisão (o Gabriel concordou com o diagnóstico inteiro):
 - **W7 A e B viram uma tela só**, com seletor "Por tentativa / Totais"; cabeçalho, resumo, cola do protocolo e
   conclusão iguais. "Finalizar sessão" vira "Salvar registro do programa" (não confundir com encerrar o atendimento).
 - **Exemplos do programa têm dois níveis** (como no `[C-hist]`, Etapa 4): categoria ("Tato de objetos") e itens de
-  exemplo ("bola, carro, livro"). Servem de sugestão; os **alvos de cada paciente** são escolhidos na atribuição (W5) a
-  partir deles, e a coleta (W7) trabalha sobre esses alvos.
+  exemplo ("bola, carro, livro"). Hipótese: servem de sugestão, e os **alvos de cada paciente** são escolhidos na
+  atribuição (W5) a partir deles, com a coleta (W7) trabalhando sobre esses alvos.
+  **Na v0, os exemplos são texto livre** ("Tato de objetos: bola, carro, livro", uma categoria por linha), não
+  etiquetas: o Gabriel achou as etiquetas pouco claras, e elas amarrariam "alvo" como entidade antes da resposta da
+  pergunta 3. Se os alvos do paciente saírem dos exemplos, aí os exemplos viram estrutura.
+- **W4 tem abas "Protocolo" e "Pacientes (N)"**: numa clínica média, 10 a 30 pacientes por programa não cabem num
+  cartão no rodapé. A aba Pacientes terá busca por nome, filtro por fase e paginação no padrão da lista de Pacientes.
+  Abas aqui são só leitura (o problema da W4.1 era ter dois formulários com dois "Salvar").
+- **Editar programa em uso** (proposta, ver pergunta 7): mudanças no protocolo valem para todos os pacientes a partir
+  do próximo atendimento; critério de domínio e hierarquia de dicas são padrão de atribuição e não mexem em quem já
+  está no programa. "Duplicar e editar" não tem tela própria: é a W3.1 preenchida com o pré-definido e "(cópia)".
 - **W3.1 sem "Status inicial"** (o programa nasce ativo; "Rascunho" só volta se a sócia vir uso), "Operante verbal"
   só em Linguagem e comunicação, hierarquia de dicas editável com "Independente" fixo no fim.
 
@@ -147,9 +156,11 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
 
 - [x] W3 aprovada (filtro sem verde sólido, "Ainda sem pacientes", barra lateral real: seletor de clínica, Central
   de Ajuda e Enviar feedback, sem cartão de usuário). Essa barra é o padrão das próximas telas.
-- [ ] W3.1: ajustes aplicados; aguardando a correção do campo "Exemplos" em dois níveis
-- [ ] W4 (mostrar exemplos em dois níveis, lista de pacientes, regra do pré-definido)
-- [ ] W4.1 (vira W3.1 em modo edição)
+- [x] W3.1 aprovada (sem status, operante só em Linguagem, exemplos em texto, hierarquia editável)
+- [x] W4 aprovada (pré-definido com "Duplicar e editar" e faixa de aviso, abas Protocolo e Pacientes, exemplos em
+  texto)
+- [ ] W4.2 aba Pacientes do programa (busca, filtro por fase, paginação)
+- [ ] W4.1 (vira W3.1 em modo edição, exemplo com programa da clínica e aviso de programa em uso)
 - [ ] W5 (sem frequência, sem "plano clínico", bloco "Alvos deste paciente")
 - [ ] W6 (papéis: gestor acompanha, profissional registra; sem "Em atendimento")
 - [ ] W7 (celular, dentro do atendimento iniciado, A e B unificadas)
@@ -166,6 +177,9 @@ Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v
 4. [ ] Quantos programas, em média, são trabalhados num mesmo atendimento?
 5. [x] "Plano clínico" é um termo usado? **Não** nesse contexto (resposta do Gabriel, 2026-12-13).
 6. [ ] Faz sentido um programa da clínica ficar em "Rascunho" antes de ser usado?
+7. [ ] Ao editar um programa que já está em uso, as mudanças no protocolo devem valer para todos os pacientes que
+   usam o programa (a partir do próximo atendimento)? E o critério de domínio fica como estava para quem já está no
+   programa?
 
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
