@@ -181,7 +181,8 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
 - [x] W6 aprovada (visão do gestor: abas com nomes reais, cartão inteiro clicável, sem "Registrar sessão", fases em
   cinza, "Nível de dica atual")
 - [x] W7 aprovada (celular: programas do atendimento, "1 de 3 registrados", faixa sem conexão, "Finalizar atendimento")
-- [ ] W7.1 registro do programa, modo Por tentativa
+- [x] W7.1 aprovada (modo Por tentativa). No código: o teclado do campo "Alvo" cobre os botões, então o último alvo
+  fica guardado e os recentes viram atalhos; os botões seguem a hierarquia de dicas do programa (não são fixos).
 - [ ] W7.2 registro do programa, modo Totais
 - [ ] Programa dentro do paciente (depois da sócia)
 
@@ -204,6 +205,9 @@ Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v
    aquisição → manutenção): o sistema pelo critério, o profissional ou o gestor?
 9. [ ] Dá para finalizar o atendimento sem registrar todos os programas dele? (Proposta: sim, e os sem registro ficam
    como "não trabalhados neste atendimento".)
+10. [ ] O modo de registro (por tentativa ou por totais) deveria seguir a fase do programa (ex.: tentativa na
+    aquisição, totais na manutenção)? (Proposta: o modo vale por registro, e trocar com dados já anotados pede
+    confirmação, porque de totais para tentativas perde o detalhe.) Ligada à pergunta 1.
 
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
