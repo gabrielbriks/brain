@@ -149,6 +149,11 @@ Decisões desta revisão (o Gabriel concordou com o diagnóstico inteiro):
 - **Editar programa em uso** (proposta, ver pergunta 7): mudanças no protocolo valem para todos os pacientes a partir
   do próximo atendimento; critério de domínio e hierarquia de dicas são padrão de atribuição e não mexem em quem já
   está no programa. "Duplicar e editar" não tem tela própria: é a W3.1 preenchida com o pré-definido e "(cópia)".
+- **Alvos do paciente não entram na W5**: a atribuição aceita vários pacientes de uma vez, e alvo é de cada paciente.
+  A W5 fica com quem, critério (padrão do programa ou personalizado), fase inicial e observações. Os alvos ficam na
+  tela do programa dentro do paciente (perto da W6), no formato que a pergunta 3 decidir.
+- **Fase inicial na atribuição**, padrão "Linha de base" (ver pergunta 8). Na W4.2, a coluna mostra o resultado da
+  última sessão; mostrar "sessões consecutivas na meta (2 de 3)" fica para o Plan.
 - **W3.1 sem "Status inicial"** (o programa nasce ativo; "Rascunho" só volta se a sócia vir uso), "Operante verbal"
   só em Linguagem e comunicação, hierarquia de dicas editável com "Independente" fixo no fim.
 
@@ -159,9 +164,9 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
 - [x] W3.1 aprovada (sem status, operante só em Linguagem, exemplos em texto, hierarquia editável)
 - [x] W4 aprovada (pré-definido com "Duplicar e editar" e faixa de aviso, abas Protocolo e Pacientes, exemplos em
   texto)
-- [ ] W4.2 aba Pacientes do programa (busca, filtro por fase, paginação)
-- [ ] W4.1 (vira W3.1 em modo edição, exemplo com programa da clínica e aviso de programa em uso)
-- [ ] W5 (sem frequência, sem "plano clínico", bloco "Alvos deste paciente")
+- [x] W4.1 aprovada (W3.1 em modo edição, programa da clínica, aviso de programa em uso)
+- [x] W4.2 aprovada (aba Pacientes: busca, filtro por fase, coluna Profissional, paginação)
+- [ ] W5 (sem frequência, sem "plano clínico", critério padrão ou personalizado, fase inicial)
 - [ ] W6 (papéis: gestor acompanha, profissional registra; sem "Em atendimento")
 - [ ] W7 (celular, dentro do atendimento iniciado, A e B unificadas)
 
@@ -180,6 +185,8 @@ Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v
 7. [ ] Ao editar um programa que já está em uso, as mudanças no protocolo devem valer para todos os pacientes que
    usam o programa (a partir do próximo atendimento)? E o critério de domínio fica como estava para quem já está no
    programa?
+8. [ ] Ao atribuir um programa, ele começa sempre em linha de base? Quem decide a mudança de fase (linha de base →
+   aquisição → manutenção): o sistema pelo critério, o profissional ou o gestor?
 
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
