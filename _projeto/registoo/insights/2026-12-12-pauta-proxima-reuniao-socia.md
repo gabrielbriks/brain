@@ -47,11 +47,29 @@ tags: [registoo, alinhamento-socia, pauta-reuniao, programas-aba, ux]
     - **Médio prazo (~10 a 50 clínicas):** entra Railway Pro (~R$ 210–245/mês) e, por volta de 50 clínicas, Sentry pago (~R$ 182/mês). Base fixa (~R$ 700/mês entre infra + contador) só dilui bem a partir de **30 a 50 clínicas**.
     - **Longo prazo (~100+ clínicas):** Resend Pro (~R$ 140/mês acima de 3.000 e-mails/mês), Google Maps (~R$ 250/mês acima de 10 mil usos; pode ir a ~R$ 1.200 se geocodificar cada check-in) e adaptação à Reforma Tributária (CBS/IBS em 2027). Risco cambial: ~US$ 100–140/mês em dólar (+R$ 1 no dólar = +R$ 100–140/mês).
   - *Achados da pesquisa de planos (12/12):* Basic atual (`5 prof / 10 pac` a R$ 89) + add-on `+20 pac` (R$ 29) = R$ 118 por 25 pacientes, canibalizando o Plus (R$ 159 / 20 pac) e apertando autônomos (que atendem 12–25 pacientes sozinhos). Mercado brasileiro com Programas ABA cobra de R$ 247 a R$ 1.198/mês para 20 pacientes (`ABA Digital`, `Psynote`, `ABAPlay`, `ComportaTUDO`). Stripe Brasil já tem **Pix Automático** (~1,89% vs. ~5% no cartão).
+- **Proposta de Planos do Registoo para 2027 (versão simples da EDITH pronta para mostrar/alinhar na call):**
+
+| Plano | Para quem é | Limite de uso | Valor mensal | Valor anual *(pague 10, leve 12)* | O que entra no plano |
+|---|---|---|---|---|---|
+| **Teste Grátis (30 dias)** | Quem quer conhecer na prática | **3 prof. e 15 pacientes** | **Grátis** *(sem cartão)* | — | Acesso completo para testar com equipe real e ver o Fechamento do mês |
+| **Basic** *(Solo e Dupla)* | Profissional autônomo ou dupla | **2 prof. e 20 pacientes** | **R$ 89/mês** | **R$ 74/mês** *(R$ 890/ano)* | Leitura de QR Code com local só na sessão, agenda, evoluções e histórico ilimitados |
+| **Plus** *(Clínica)* | Clínica pequena e média com equipe | **10 prof. e 35 pacientes** | **R$ 159 hoje -> R$ 179/mês** | **R$ 149/mês** *(R$ 1.790/ano)* | Tudo do Basic + perfis de equipe + Fechamento do mês (repasse) + Relatórios em PDF e planilha |
+| **Pro** *(Clínica ABA)* | Clínica maior ou focada em ABA | **25 prof. e 70 pacientes** | **R$ 249 hoje -> R$ 329 a R$ 349/mês** | **R$ 279 a R$ 290/mês** | Tudo do Plus + **Programas ABA, coletas e gráficos inclusos** + suporte prioritário |
+| **Sob medida** *(Enterprise)* | Redes e grandes operações | **Acima de 25 prof. ou 70 pac.** | **Sob consulta** | **Sob consulta** | Múltiplas unidades, implantação acompanhada e atendimento dedicado |
+
+  - *Extras opcionais (crescer num ponto sem trocar de plano):*
+    - **Mais 10 pacientes:** `+ R$ 29/mês` (ou pacote de `+20 pacientes` por `+ R$ 59/mês`).
+    - **Mais 5 profissionais:** `+ R$ 59/mês` (somente nos planos Plus e Pro).
+    - **Módulo Programas ABA:** `+ R$ 99/mês` (para quem está no Basic ou Plus; no Pro já vem incluso).
+  - *Implantação em 2 etapas:*
+    1. **Etapa 1 (agora):** ajustar os limites (Basic para 20 pacientes, Plus para 35), corrigir os extras e liberar o **plano anual** e o **pagamento recorrente no Pix**.
+    2. **Etapa 2 (após testar Programas ABA com as primeiras clínicas):** ativar o extra de Programas ABA (`R$ 99`) e o novo valor do Pro (`R$ 329–349`). **Clientes atuais mantêm o preço antigo garantido por 12 meses.**
 - **Perguntas e decisões para alinhar com a sócia:**
-  1. **Reserva e momento da virada MEI -> ME + Vercel Pro:** quando acionar o contador para formalizar a ME e assumir a base fixa de transição (~R$ 700/mês recorrente + orçamento único de jurídico/contábil/INPI).
-  2. **Ajuste de grade e preços dos planos:** validar a correção do Basic para `2 prof / 20 pac` (R$ 89, sem canibalizar o Plus), Plus de `R$ 159 -> R$ 179` (`10 prof / 35 pac` + Fechamento e Relatórios), e modelo de Programas ABA (incluso no Pro a `R$ 299` ou `R$ 329–349` vs. add-on de `R$ 99` no Basic/Plus, só após alpha). Garantir 12 meses de preço congelado para clínicas atuais/fundadoras.
-  3. **Caixa e conversão:** validar ativação de **Pix Automático na Stripe** e **Plano Anual** (~16% de desconto, equivalente a 2 meses grátis) para antecipar caixa e sustentar a virada de infraestrutura.
-- **Critério de saída da call:** Acordo sobre o teto de caixa e o momento para virar a chave de infra/ME + definição preliminar da nova escada de preços/planos (para aplicar só após entregas em produção).
+  1. **Reserva e momento da virada MEI -> ME + Vercel Pro:** quando acionar o contador para formalizar a ME e assumir a base fixa de transição (~R$ 700/mês recorrente + orçamento único de R$ 4–9 mil para jurídico/contábil/INPI).
+  2. **Nomes dos planos em português:** testar com ela o que soa mais natural para colegas donas de clínica e terapeutas: manter `Basic / Plus / Pro` ou adotar **Solo / Clínica / Clínica ABA** (ou **Essencial / Gestão / Completo**).
+  3. **Fechar valor único do Pro e confirmar Plus:** travar um único número redondo para o Pro (`R$ 329` ou `R$ 349` — mesmo a R$ 349, empata com plano máximo de generalistas como Terapee e fica abaixo dos softwares ABA) e confirmar o Plus a `R$ 179`.
+  4. **Etapa 1 imediata e proteção à base atual:** alinhar a liberação imediata de **Pix Automático na Stripe**, **Plano Anual** (pague 10, leve 12) e reforçar a garantia de **12 meses de preço congelado** para os clientes atuais.
+- **Critério de saída da call:** Acordo sobre o teto de caixa/momento para virar a chave de infra/ME + nomes, valores fechados e sinal verde para a Etapa 1 dos planos.
 
 ---
 
