@@ -117,6 +117,56 @@ vocabulário sem "ponto" ou "jornada"; consistência com a W1 A.
 realidade do Registoo (navegação real em `apps/web/src/components/layout/sidebar.tsx`, vocabulário e papéis de ADMIN,
 MANAGER e dono). Depois: glossário v1 com as respostas da sócia e o Plan de Programas (T2).
 
+### Revisão de W3 a W7 (2026-12-12/13)
+
+O Claude leu as 8 telas (W3, W3.1, W4, W4.1, W5, W6, W7 A e B) e comparou com o app real. O MCP devolve o print
+vazio nesse projeto, então a primeira leitura foi pelo HTML (~10 mil tokens por tela). **Daqui em diante, a
+conferência de ajuste é por print que o Gabriel cola no chat**, mais barato.
+
+Decisões desta revisão (o Gabriel concordou com o diagnóstico inteiro):
+
+- **A coleta acontece dentro do atendimento iniciado, no celular (PWA)**, feita pelo profissional. Não sai de um botão
+  "Registrar sessão" no perfil do paciente. A W7 é redesenhada mobile first, com a lista dos programas daquele
+  atendimento, e precisa funcionar sem internet. Há gaps a alinhar depois.
+- **"Plano clínico" não é usado pela clínica** nesse contexto (confirmado pelo Gabriel): o termo sai das telas; usar
+  "programas do paciente".
+- **Programa pré-definido não se edita**: "Editar" vira "Duplicar para a clínica e editar". "Origem" nunca é campo
+  editável.
+- **W4.1 (editar) vira a W3.1 em modo edição**, sem abas; a lista de pacientes do programa vai para a W4.
+- **W5 perde "Frequência de aplicação"**: a frequência vem dos agendamentos e recorrências (ADR-017).
+- **W6 perde o rótulo "Em atendimento"** (o status real do paciente é ativo/inativo) e o "Registrar sessão" por card.
+- **W7 A e B viram uma tela só**, com seletor "Por tentativa / Totais"; cabeçalho, resumo, cola do protocolo e
+  conclusão iguais. "Finalizar sessão" vira "Salvar registro do programa" (não confundir com encerrar o atendimento).
+- **Exemplos do programa têm dois níveis** (como no `[C-hist]`, Etapa 4): categoria ("Tato de objetos") e itens de
+  exemplo ("bola, carro, livro"). Servem de sugestão; os **alvos de cada paciente** são escolhidos na atribuição (W5) a
+  partir deles, e a coleta (W7) trabalha sobre esses alvos.
+- **W3.1 sem "Status inicial"** (o programa nasce ativo; "Rascunho" só volta se a sócia vir uso), "Operante verbal"
+  só em Linguagem e comunicação, hierarquia de dicas editável com "Independente" fixo no fim.
+
+Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → conferência):
+
+- [x] W3 aprovada (filtro sem verde sólido, "Ainda sem pacientes", barra lateral real: seletor de clínica, Central
+  de Ajuda e Enviar feedback, sem cartão de usuário). Essa barra é o padrão das próximas telas.
+- [ ] W3.1: ajustes aplicados; aguardando a correção do campo "Exemplos" em dois níveis
+- [ ] W4 (mostrar exemplos em dois níveis, lista de pacientes, regra do pré-definido)
+- [ ] W4.1 (vira W3.1 em modo edição)
+- [ ] W5 (sem frequência, sem "plano clínico", bloco "Alvos deste paciente")
+- [ ] W6 (papéis: gestor acompanha, profissional registra; sem "Em atendimento")
+- [ ] W7 (celular, dentro do atendimento iniciado, A e B unificadas)
+
+### Perguntas para a sócia
+
+Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v1 ou decisão acima.
+
+1. [ ] Como a coleta é anotada hoje, no papel: tentativa a tentativa, por totais, ou depende da fase (aquisição,
+   manutenção)?
+2. [ ] Acerto com dica conta no percentual do critério de domínio, ou só o independente?
+3. [ ] Os exemplos do programa são só ilustração, ou funcionam como o banco de onde saem os alvos de cada paciente?
+   Quem define os alvos do paciente, e quando? Os alvos mudam ao longo do tempo (alvo dominado sai, entra outro)?
+4. [ ] Quantos programas, em média, são trabalhados num mesmo atendimento?
+5. [x] "Plano clínico" é um termo usado? **Não** nesse contexto (resposta do Gabriel, 2026-12-13).
+6. [ ] Faz sentido um programa da clínica ficar em "Rascunho" antes de ser usado?
+
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
 
@@ -187,7 +237,7 @@ Stitch.
 
 ## Pendências
 
-- [ ] Glossário de domínio de Programas
+- [ ] Glossário de domínio de Programas (alimentado pelas "Perguntas para a sócia", na Retomada)
 - [ ] Testar o envio de prints para o Stitch (frente A)
 - [ ] Ordenar as telas da auditoria
 - [x] Criar os projetos `[A]`, `[B]`, `[C]` no Stitch (2026-12-11, IDs na tabela acima)
