@@ -13,6 +13,20 @@ tags: [registoo, alinhamento-socia, pauta-reuniao, programas-aba, ux]
 
 ---
 
+## Overview em 1 minuto
+
+> **Meta da reunião:** sair com o fluxo de Programas e Coletas validado na prática e os novos planos e virada de custos alinhados.
+
+| # | Tema | Foco da conversa | Decisões que precisam sair fechadas |
+|---|---|---|---|
+| **1.1** | **Fluxo e UX de Programas e Coletas** | Validar as telas do Stitch (até W7) e a fluidez para iniciantes e especialistas | Ajustes de fluxo/linguagem, siglas (`DG`, `DVM`), dicas, registro na sessão, status e quem atribui |
+| **1.2** | **Custos, virada de chave e Planos 2027** | Alinhar do gratuito ao pago (curto/médio/longo prazo) e a nova tabela de planos | Momento da virada ME + Vercel Pro, nomes dos planos em PT, valor do Pro (`R$ 329` ou `R$ 349`), Etapa 1 (anual + Pix) |
+
+- **Alinhamentos rápidos:** nenhum item ainda.
+- **Estacionamento:** vazio por enquanto.
+
+---
+
 ## 1. Decisões para bater o martelo
 
 ### 1.1. Fluxo e UX de Programas e Coletas (telas do Stitch + fluidez no dia a dia)
