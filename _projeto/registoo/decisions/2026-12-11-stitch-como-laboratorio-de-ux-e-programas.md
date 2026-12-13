@@ -154,6 +154,16 @@ Decisões desta revisão (o Gabriel concordou com o diagnóstico inteiro):
   tela do programa dentro do paciente (perto da W6), no formato que a pergunta 3 decidir.
 - **Fase inicial na atribuição**, padrão "Linha de base" (ver pergunta 8). Na W4.2, a coluna mostra o resultado da
   última sessão; mostrar "sessões consecutivas na meta (2 de 3)" fica para o Plan.
+- **Fluxo da coleta, ancorado no app real** (a tela de check-in tem "Iniciar Atendimento" e "Finalizar Atendimento",
+  e depois vem a evolução, que pode ser dispensada): Iniciar Atendimento → W7 (programas deste atendimento) → W7.1
+  (registro de um programa, volta à lista) → Finalizar Atendimento → evolução. Sem cronômetro na tela do
+  profissional (lembraria controle de jornada): só "iniciado às 14:02".
+- **W7.1 mobile**: seletor "Por tentativa / Totais"; na tentativa, só o resultado é obrigatório (alvo opcional, em
+  texto, até a pergunta 3); quatro botões grandes 2×2 (toque registra e avança); "Erro" neutro, sem vermelho;
+  "Desfazer última" sempre visível; protocolo recolhido em "Ver protocolo". O modo Totais (contadores da antiga B)
+  sai como W7.2.
+- **Tela "programa dentro do paciente"** (destino do clique no cartão da W6: histórico, fase, critério, alvos) fica
+  para depois da conversa com a sócia, porque depende das perguntas 2, 3 e 8.
 - **W3.1 sem "Status inicial"** (o programa nasce ativo; "Rascunho" só volta se a sócia vir uso), "Operante verbal"
   só em Linguagem e comunicação, hierarquia de dicas editável com "Independente" fixo no fim.
 
@@ -166,9 +176,14 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
   texto)
 - [x] W4.1 aprovada (W3.1 em modo edição, programa da clínica, aviso de programa em uso)
 - [x] W4.2 aprovada (aba Pacientes: busca, filtro por fase, coluna Profissional, paginação)
-- [ ] W5 (sem frequência, sem "plano clínico", critério padrão ou personalizado, fase inicial)
-- [ ] W6 (papéis: gestor acompanha, profissional registra; sem "Em atendimento")
-- [ ] W7 (celular, dentro do atendimento iniciado, A e B unificadas)
+- [x] W5 aprovada (sem frequência, sem "plano clínico", critério padrão ou personalizado, fase inicial). No código:
+  lista de pacientes com rolagem e busca fixa, para dezenas de pacientes.
+- [x] W6 aprovada (visão do gestor: abas com nomes reais, cartão inteiro clicável, sem "Registrar sessão", fases em
+  cinza, "Nível de dica atual")
+- [x] W7 aprovada (celular: programas do atendimento, "1 de 3 registrados", faixa sem conexão, "Finalizar atendimento")
+- [ ] W7.1 registro do programa, modo Por tentativa
+- [ ] W7.2 registro do programa, modo Totais
+- [ ] Programa dentro do paciente (depois da sócia)
 
 ### Perguntas para a sócia
 
@@ -187,6 +202,8 @@ Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v
    programa?
 8. [ ] Ao atribuir um programa, ele começa sempre em linha de base? Quem decide a mudança de fase (linha de base →
    aquisição → manutenção): o sistema pelo critério, o profissional ou o gestor?
+9. [ ] Dá para finalizar o atendimento sem registrar todos os programas dele? (Proposta: sim, e os sem registro ficam
+   como "não trabalhados neste atendimento".)
 
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
