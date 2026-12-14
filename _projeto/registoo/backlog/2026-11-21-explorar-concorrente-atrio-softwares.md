@@ -2,12 +2,14 @@
 date: 2026-11-21
 projeto: registoo
 type: backlog
-status: open
+status: archived
 priority: medium
-tags: [concorrentes, marketing, conteudo, pesquisa]
+tags: [concorrentes, marketing, conteudo, pesquisa, standby]
 ---
 
 # Explorar o concorrente Átrio Softwares (@atriosoftwares)
+
+> **Status (2026-12-14):** Em standby — foco atual em tração no Registoo.
 
 **Perfil:** Instagram [@atriosoftwares](https://www.instagram.com/atriosoftwares/).
 

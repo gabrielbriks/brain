@@ -2,7 +2,7 @@
 date: 2026-10-03
 projeto: registoo
 type: issue
-status: open
+status: done
 priority: medium
 tags: [teste, atendimento, profissional, cross-day]
 ---
@@ -19,6 +19,6 @@ tags: [teste, atendimento, profissional, cross-day]
 5. Confirmar que o atendimento aparece como concluído no histórico
 
 **Resultado esperado:** Profissional consegue finalizar normalmente.
-**Resultado real:** ? (preencher após teste)
+**Resultado real:** Finalizado com sucesso e sem erros (confirmado pelo Gabriel em 2026-12-14).
 
 **Notas:** Testar também o caso de múltiplos dias entre início e fim.
