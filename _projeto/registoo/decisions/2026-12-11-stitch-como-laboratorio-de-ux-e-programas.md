@@ -183,8 +183,14 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
 - [x] W7 aprovada (celular: programas do atendimento, "1 de 3 registrados", faixa sem conexão, "Finalizar atendimento")
 - [x] W7.1 aprovada (modo Por tentativa). No código: o teclado do campo "Alvo" cobre os botões, então o último alvo
   fica guardado e os recentes viram atalhos; os botões seguem a hierarquia de dicas do programa (não são fixos).
-- [ ] W7.2 registro do programa, modo Totais
+- [x] W7.2 aprovada (modo Totais: contadores verticais com − e +, "Alvos trabalhados (opcional)"). No código: "−"
+  desabilitado quando o valor é zero.
 - [ ] Programa dentro do paciente (depois da sócia)
+
+**Rodada W3 a W7 encerrada (2026-12-15):** 12 telas readequadas e aprovadas no projeto migrado (W3, W3.1, W4, W4.1, W4.2,
+W5, W6, W7, W7.1, W7.2; as W7 A e B antigas viraram W7.1 e W7.2). Próximo passo: levar as 10 perguntas abaixo para a
+sócia; com as respostas, desenhar "programa dentro do paciente", escrever o glossário v1 e partir para o Plan de
+Programas (T2). As telas antigas W7 A e B (desktop) e a duplicata da W1 (`c213f…`) podem ser apagadas do canvas.
 
 ### Perguntas para a sócia
 
