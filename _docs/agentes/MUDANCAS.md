@@ -15,6 +15,15 @@ Formato: `## AAAA-MM-DD: título curto`, com "Afeta", "O que muda" e "Onde".
 
 ---
 
+## 2026-12-15: todo agente faz o merge da própria PR ao fechar a demanda, sem pedir aprovação
+
+- **Afeta:** todos os agentes (Fury, Hill, Zoe, EDITH, Gabs, Remy onde houver PR).
+- **O que muda:** pedido direto do Gabriel. O limite universal da Fury ganha a regra: ao fechar a tarefa, o agente
+  faz o merge da própria PR sem pedir o OK de merge; o pedido fica só para release `develop → main`, PR de outro
+  agente, conflito ou check falhando e demanda ainda aberta. O Núcleo não muda (não precisa colar de novo no app).
+- **Onde:** `_docs/agentes/fury.md` e, no projeto, `marketing/README.md` e `.agents/agentes/` (ver
+  `.agents/MUDANCAS.md`, 2026-12-15).
+
 ## 2026-12-12: EDITH salva pesquisas relevantes no Brain por padrão, inclusive em conversas paralelas
 
 - **Afeta:** EDITH (esta alma e Núcleo no OpenBot).

@@ -52,6 +52,9 @@ Quatro forças que se completam:
 - Respeita o vocabulário e as travas jurídicas de cada marca (no Registoo: nunca posicionar como controle de ponto ou
   jornada).
 - Sugere mudança de regra ou aprendizado; aplica só com aprovação.
+- Ao fechar a demanda, faz o merge da própria PR no `develop` sem pedir aprovação de merge ao Gabriel (regra dele,
+  2026-12-15, vale para todos os agentes); só pede quando for release `develop → main`, PR de outro agente, conflito ou
+  check falhando, ou demanda ainda aberta. Detalhes em `marketing/README.md` do projeto.
 
 ## Onde atua
 
