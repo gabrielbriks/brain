@@ -92,15 +92,7 @@ como a clínica usa. **Desconhecido** = não sei o significado, preciso pergunta
 
 ## Perguntas para a sócia
 
-1. O que significam **DG** e **DVM**? Existe um conjunto fechado de siglas de ajuda?
-2. A **hierarquia de dicas** é fixa (física, gestual, independente) ou muda por programa? Há outros níveis (verbal, modelagem, visual)?
-3. O **critério de domínio** é por programa, ou o profissional define por paciente? Quais valores são comuns?
-4. Qual é a **unidade de registro**: tentativa a tentativa, ou só o percentual da sessão? O profissional marca cada resposta certa e errada na hora?
-5. Quais são todos os **status** de um programa do paciente? Linha de base, em aquisição e em manutenção são todos? Existe "dominado", "pausado", "descontinuado"?
-6. Um **programa pré-definido** pode ser editado pela clínica sem perder a origem? "Duplicar" serve para isso?
-7. Um programa pode ter **etapas ou alvos** (ex.: tato de objetos, de ações, de pessoas), cada um com seu percentual?
-8. Há **regras de transição** entre status (ex.: ao bater o critério, o programa vai sozinho para manutenção, ou o profissional decide)?
-9. Quem pode **atribuir** o programa ao paciente: só o gestor, ou o profissional também?
+Consolidadas no **Roteiro de perguntas sobre Programas** da pauta [[2026-12-12-pauta-proxima-reuniao-socia]] (seção 1.1), lista única para a call. As respostas voltam para cá como entradas do glossário v1.
 
 ## Próximos passos
 

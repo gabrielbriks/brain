@@ -31,20 +31,70 @@ tags: [registoo, alinhamento-socia, pauta-reuniao, programas-aba, ux]
 
 ### 1.1. Fluxo e UX de Programas e Coletas (telas do Stitch + fluidez no dia a dia)
 
-- **Contexto:** Fluxo ponta a ponta em desenho no Stitch (`MIGRATED [C] Programas — fluxo ponta a ponta`, já avançado até W7; W3 a W7 ainda aguardando revisão visual do Claude), apoiado pelas decisões de UX em [[2026-12-11-stitch-como-laboratorio-de-ux-e-programas]] e pelo rascunho de domínio em [[2026-12-11-glossario-de-dominio-de-programas-v0]].
+- **Contexto:** Fluxo ponta a ponta em desenho no Stitch (`MIGRATED [C] Programas — fluxo ponta a ponta`). As telas W3 a W7 foram revisadas pelo Claude e readequadas à realidade do Registoo em 2026-12-15 (12 telas aprovadas: W3, W3.1, W4, W4.1, W4.2, W5, W6, W7, W7.1, W7.2), apoiado pelas decisões de UX em [[2026-12-11-stitch-como-laboratorio-de-ux-e-programas]] e pelo rascunho de domínio em [[2026-12-11-glossario-de-dominio-de-programas-v0]].
 - **Objetivo do Gabriel:** Garantir uma UX de alto nível, funcional e prazerosa (fricção zero e clareza do DNA Zen Tech) tanto para quem domina Programas ABA quanto para quem está começando, evitando atrito/estresse ao criar programas e vinculá-los aos pacientes.
 - **Cola rápida para a call (o que já fechamos vs. o que falta confirmar):**
-  - *Já definido (não precisa rediscutir do zero):* visual limpo Emerald (sem pastas coloridas por área, sem `+` por linha, toca na linha inteira para abrir o protocolo); telas separadas por nível no banco para manter web e PWA leves e consistentes, compensado por busca global por nome ou operante verbal (ex.: tato, mando, CAA); gestor/admin cria e vincula programas na web (item `Programas` na sidebar), profissional executa e coleta na sessão (`Registrar sessão`), sem acesso da família por enquanto; atribuição nos dois sentidos (pelo programa e pela aba Programas do perfil do paciente); barra de progresso com marcador de meta no card; siglas sempre com legenda/texto por extenso; catálogo já nasce com programas pré-definidos.
-  - *Em aberto no Glossário v0 para confirmar com ela:*
-    1. Conjunto oficial de áreas e subáreas (no laboratório havia 14 áreas e 6 subáreas em Linguagem).
-    2. Significado de `DG` e `DVM`, conjunto fechado de siglas de ajuda e se a hierarquia de dicas (`física -> gestual -> independente`) é fixa ou muda por programa.
-    3. Unidade de registro na sessão (tentativa a tentativa na hora ou só percentual final), existência de etapas/alvos por programa e valores padrão de critério de domínio (ex.: 80% independente em 3 sessões consecutivas).
-    4. Todos os status possíveis (Linha de base, Em aquisição, Em manutenção, Dominado/Pausado/Descontinuado) e se a transição é automática ou manual.
-    5. Uso de `Editar` vs. `Duplicar` em programas pré-definidos, quem pode atribuir ao paciente (só gestor ou profissional também) e se o gestor vê contagem de uso ("Em uso por N pacientes") direto no catálogo.
+  - *Já definido (não precisa rediscutir do zero):* visual limpo Emerald (sem pastas coloridas por área, sem `+` por linha, toca na linha inteira para abrir o protocolo); telas separadas por nível no banco para manter web e PWA leves e consistentes, compensado por busca global por nome ou operante verbal (ex.: tato, mando, CAA); gestor/admin cria e vincula programas na web (item `Programas` na sidebar), profissional coleta **dentro do atendimento iniciado, no celular** (Iniciar Atendimento → programas do atendimento → registro de cada programa → Finalizar Atendimento → evolução), sem acesso da família por enquanto; programa pré-definido não se edita ("Duplicar e editar"); o termo "plano clínico" não é usado; atribuição nos dois sentidos (pelo programa e pela aba Programas do perfil do paciente); barra de progresso com marcador de meta no card; siglas sempre com legenda/texto por extenso; catálogo já nasce com programas pré-definidos.
+  - *Em aberto para confirmar com ela:* ver o **Roteiro de perguntas sobre Programas** logo abaixo (lista única; junta
+    as perguntas do Glossário v0 e as da revisão das telas).
 - **Perguntas-guia na conversa:**
-  1. Passando pelas telas esboçadas (até W7), a sequência **Banco de Programas -> Área -> Subárea -> Programa -> Vincular ao Paciente -> Coleta na Sessão** flui naturalmente no dia a dia real ou há cliques sobrando/faltando?
+  1. Passando pelas telas esboçadas (até W7), a sequência **Banco de Programas -> Área -> Subárea -> Programa -> Vincular ao Paciente -> Coleta no atendimento** flui naturalmente no dia a dia real ou há cliques sobrando/faltando?
   2. Para uma terapeuta ou gestor iniciante em ABA, os campos, pré-definidos e textos deixam o uso leve e prazeroso em vez de intimidador?
 - **Critério de saída da call:** Telas validadas (ou lista fechada de ajustes pontuais) + respostas clínicas para fechar o Glossário v1 e destravar o Plan técnico de Programas.
+
+#### Roteiro de perguntas sobre Programas (na ordem do canvas)
+
+> **Como conduzir:** abrir o canvas do Stitch na tela indicada em cada pergunta e mostrar antes de perguntar. Em paralelo,
+> abrir uma sessão nova do Claude no `registoo-check` com a nota [[2026-12-11-stitch-como-laboratorio-de-ux-e-programas]]
+> para registrar cada resposta e ajustar as telas na hora. Cada resposta vira entrada do Glossário v1 ou decisão.
+> "Nossa proposta" é o que as telas mostram hoje: se ela concordar, basta confirmar.
+
+**A. Banco e criação de programas** *(W1, W2, W3, W3.1)*
+
+1. **Quais são as áreas e subáreas oficiais?** No laboratório havia 14 áreas e 6 subáreas em Linguagem; precisamos do
+   conjunto real para o catálogo pré-definido. *Telas:* W1, W2.
+2. **O que significam `DG` e `DVM`? A hierarquia de dicas é fixa ou muda por programa?** Existem outros níveis (verbal,
+   modelagem, visual)? *Nossa proposta:* hierarquia editável por programa, com "Independente" sempre no fim; os botões da
+   coleta seguem essa hierarquia. *Telas:* W3.1, W7.1.
+3. **Os exemplos do programa são só ilustração ou são o banco de onde saem os alvos de cada paciente?** Quem define os
+   alvos do paciente, e quando? Cada alvo tem seu próprio percentual? Alvo dominado sai e entra outro? *Nossa proposta:* na v0, exemplos em texto ("Tato de
+   objetos: bola, carro, livro") e alvo opcional na coleta. *Telas:* W3.1, W4, W7.1. **É a resposta que mais muda o
+   modelo de dados.**
+4. **Faz sentido um programa da clínica ficar em "Rascunho" antes de ser usado?** *Nossa proposta:* não; nasce ativo.
+   *Tela:* W3.1.
+
+**B. Manter programas** *(W4, W4.1, W4.2)*
+
+5. **Ao editar um programa já em uso, a mudança vale para todos os pacientes?** *Nossa proposta:* mudanças no protocolo
+   valem a partir do próximo atendimento; critério de domínio e hierarquia só valem para novas atribuições. E o
+   pré-definido: "Duplicar e editar" (a cópia vira "Da clínica") atende? *Telas:* W4, W4.1.
+
+**C. Atribuir ao paciente** *(W5)*
+
+6. **Quem pode atribuir programa ao paciente: só o gestor, ou o profissional também?** *Nossa proposta:* gestor/admin
+   na web. *Telas:* W5, W6.
+7. **O critério de domínio é do programa ou de cada paciente? Quais valores são comuns?** *Nossa proposta:* o programa
+   traz um padrão (ex.: 80% em 3 sessões consecutivas) e a atribuição permite personalizar. *Telas:* W3.1, W5.
+
+**D. Acompanhar o paciente** *(W6, W4.2)*
+
+8. **Quais são todas as fases e quem muda a fase?** Linha de base, em aquisição e em manutenção são todas? Existe
+   dominado, pausado, descontinuado? Ao atribuir, começa sempre em linha de base? A mudança é automática pelo critério,
+   do profissional ou do gestor? *Nossa proposta:* começa em linha de base. *Telas:* W5, W6, W4.2.
+9. **Acerto com dica conta no percentual, ou só o independente?** *Nossa proposta:* só o independente. *Telas:* W6,
+   W7.1.
+
+**E. Coleta durante o atendimento** *(W7, W7.1, W7.2, no celular)*
+
+10. **Como a coleta é anotada hoje, no papel: tentativa a tentativa, por totais, ou depende da fase?** O modo deveria
+    seguir a fase (ex.: tentativa na aquisição, totais na manutenção)? *Nossa proposta:* o profissional escolhe por
+    registro ("Por tentativa" ou "Totais"); trocar com dados já anotados pede confirmação. *Telas:* W7.1, W7.2.
+11. **Quantos programas, em média, são trabalhados num mesmo atendimento?** Define o peso da lista de programas do
+    atendimento. *Tela:* W7.
+12. **Dá para finalizar o atendimento sem registrar todos os programas?** *Nossa proposta:* sim; os sem registro
+    ficam como "não trabalhados neste atendimento". *Tela:* W7.
+
+*Já respondida:* "plano clínico" não é um termo usado nesse contexto (Gabriel, 2026-12-13); saiu das telas.
 
 ### 1.2. Custos, valores e virada de chave (curto, médio e longo prazo)
 

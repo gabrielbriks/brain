@@ -188,32 +188,13 @@ Andamento tela a tela (prompt de ajuste → Gabriel aplica no Stitch → confer�
 - [ ] Programa dentro do paciente (depois da sócia)
 
 **Rodada W3 a W7 encerrada (2026-12-15):** 12 telas readequadas e aprovadas no projeto migrado (W3, W3.1, W4, W4.1, W4.2,
-W5, W6, W7, W7.1, W7.2; as W7 A e B antigas viraram W7.1 e W7.2). Próximo passo: levar as 10 perguntas abaixo para a
-sócia; com as respostas, desenhar "programa dentro do paciente", escrever o glossário v1 e partir para o Plan de
+W5, W6, W7, W7.1, W7.2; as W7 A e B antigas viraram W7.1 e W7.2). Próximo passo: levar o roteiro de perguntas da pauta
+[[2026-12-12-pauta-proxima-reuniao-socia]] para a sócia; com as respostas, desenhar "programa dentro do paciente", escrever o glossário v1 e partir para o Plan de
 Programas (T2). As telas antigas W7 A e B (desktop) e a duplicata da W1 (`c213f…`) podem ser apagadas do canvas.
 
 ### Perguntas para a sócia
 
-Lista viva: cada pergunta nasce aqui e, respondida, vira entrada do glossário v1 ou decisão acima.
-
-1. [ ] Como a coleta é anotada hoje, no papel: tentativa a tentativa, por totais, ou depende da fase (aquisição,
-   manutenção)?
-2. [ ] Acerto com dica conta no percentual do critério de domínio, ou só o independente?
-3. [ ] Os exemplos do programa são só ilustração, ou funcionam como o banco de onde saem os alvos de cada paciente?
-   Quem define os alvos do paciente, e quando? Os alvos mudam ao longo do tempo (alvo dominado sai, entra outro)?
-4. [ ] Quantos programas, em média, são trabalhados num mesmo atendimento?
-5. [x] "Plano clínico" é um termo usado? **Não** nesse contexto (resposta do Gabriel, 2026-12-13).
-6. [ ] Faz sentido um programa da clínica ficar em "Rascunho" antes de ser usado?
-7. [ ] Ao editar um programa que já está em uso, as mudanças no protocolo devem valer para todos os pacientes que
-   usam o programa (a partir do próximo atendimento)? E o critério de domínio fica como estava para quem já está no
-   programa?
-8. [ ] Ao atribuir um programa, ele começa sempre em linha de base? Quem decide a mudança de fase (linha de base →
-   aquisição → manutenção): o sistema pelo critério, o profissional ou o gestor?
-9. [ ] Dá para finalizar o atendimento sem registrar todos os programas dele? (Proposta: sim, e os sem registro ficam
-   como "não trabalhados neste atendimento".)
-10. [ ] O modo de registro (por tentativa ou por totais) deveria seguir a fase do programa (ex.: tentativa na
-    aquisição, totais na manutenção)? (Proposta: o modo vale por registro, e trocar com dados já anotados pede
-    confirmação, porque de totais para tentativas perde o detalhe.) Ligada à pergunta 1.
+Consolidadas no **Roteiro de perguntas sobre Programas** da pauta [[2026-12-12-pauta-proxima-reuniao-socia]] (seção 1.1), lista única para a call. As respostas voltam como decisões aqui ou entradas do glossário v1.
 
 **Fora do Brain:** a issue 150 (onboarding) já está no `develop` (PR #518). O `HANDOFF.md` do repositório não foi
 atualizado nesta sessão; esta frente é só documentação e design.
