@@ -118,10 +118,11 @@ Cruzando com [[2026-12-12-estrategia-de-conversao-da-landing]] e [[2026-12-13-vo
 
 1. **Bloco visual "Segurança, Privacidade e LGPD em linguagem humana" + página dedicada `/seguranca-e-lgpd`:**
    - Hoje nossa LP joga LGPD para 1 item do FAQ e selos genéricos no rodapé.
-   - Modelar um bloco limpo de **4 a 6 cards concretos** traduzidos para o gestor de saúde: *(a) Localização só no instante do QR Code (nunca rastreio contínuo)*, *(b) Zero gravação de áudio ou IA ouvindo sessões*, *(c) Dados isolados por clínica e controle de papéis*, *(d) Trilha de auditoria em exceções e homologações*, *(e) Criptografia HTTPS e backup em nuvem*, *(f) Exportação e exclusão a pedido (LGPD)*. *(Obs.: conferir cada detalhe técnico com o Gabriel antes de publicar; não citar prazo em meses antes da issue 152.)*
-2. **Frase-síntese de "1 gesto gera o resto sozinho" (Hero / Dobra de Fluxo):**
+   - Modelar um bloco limpo na **v1 com 4 cards 100% verificáveis hoje**: *(a) Localização capturada só no instante do QR Code (nunca rastreio contínuo)*, *(b) Zero gravação de áudio ou IA ouvindo sessões*, *(c) Dados isolados por clínica e controle de papéis*, *(d) Trilha de auditoria em exceções e homologações*.
+   - **Atenção (regra `2026-12-16` de `.agents/MUDANCAS.md`, revisão do Fury):** **não existe "exportação completa dos dados da clínica"** (existem os relatórios *Fechamento do mês* e *Sessões do paciente*, além da cópia dos dados pessoais do titular a pedido); a retenção após cancelamento/teste expirado é de **"pelo menos 90 dias"** (nunca "12 meses"); e menções a **criptografia HTTPS e backup em nuvem** ficam `[SEM FONTE — REVISAR ANTES DE CITAR]` até confirmação técnica do Gabriel.
+2. **Frase-síntese de "1 gesto gera o resto" (Hero / Dobra de Fluxo):**
    - A BlueSmiles acerta em cheio com *"Sua equipe registra a sessão uma vez e o resto acontece sozinho."*
-   - Adaptação para o Registoo (conectando Camada 1 → Camada 2): *"O profissional lê o QR Code e evolui na hora — o Painel Assistencial, o fechamento do mês e o relatório de auditoria se montam sozinhos."*
+   - Adaptação precisa para o Registoo (conectando Camada 1 → Camada 2, sem prometer evolução automática): *"O profissional lê o QR Code e registra a evolução na hora — o Painel Assistencial e o Fechamento do mês saem prontos do que já foi registrado."*
 3. **Estrutura de "Estudo de Caso em Vídeo com Capítulos Clicáveis" pronta para a Fase 2:**
    - A BlueSmiles não tem 50 logos — ela tem **1 única gestora** bem gravada em 3 minutos (Emile Amorin / Instituto UP), capitulada por 4 objeções exatas (`0:00`, `0:44`, `1:46`, `3:01`), e isso ancora a página inteira!
    - **Ação prática:** assim que qualquer uma das **2 clínicas parceiras** do Registoo aceitar gravar 2–3 minutos (Fase 2 de prova social), usar exatamente o formato capitulado: `0:00 Quem é a clínica` · `0:35 Como era no WhatsApp/planilha` · `1:15 A equipe aceitou o QR Code?` · `2:00 Como ficou o fechamento do mês`.
@@ -137,22 +138,13 @@ Cruzando com [[2026-12-12-estrategia-de-conversao-da-landing]] e [[2026-12-13-vo
 
 O e-book da BlueSmiles (*Gestão de clínicas multidisciplinares TEA e ABA — 7 pilares, 19 páginas*) valida que gestores do nicho baixam guias **enxutos e práticos com ferramentas aplicáveis**. Para não competir no mesmo território genérico de "recepção + TISS" e acertar em cheio o público central do Registoo, a modelagem recomendada é:
 
-- **Proposta de Isca Âncora (Versão Registoo — Foco: Operação Fora do Consultório):**
-  - **Título-base (para o `Fury` e a `Hill` lapidarem):** **`Guia Prático · Edição 2026: Gestão de Atendimentos Fora do Consultório (Domicílio, Escola e Equipe em Campo)`**
-  - **Subtítulo:** *"Os 7 pilares para comprovar cada sessão sem risco trabalhista, manter evoluções em dia, fechar o repasse sem planilha e dar tranquilidade às famílias."*
-  - **Tamanho ideal:** **12 a 16 páginas em PDF** (ainda mais direto que as 19 páginas deles), com páginas dedicadas e schema `Book` + `FAQPage` no site do Registoo.
-  - **Os 7 pilares adaptados ao mundo real do Registoo:**
-    1. **Prova assistencial em campo sem risco de vínculo** (registro da sessão do paciente vs. armadilha do app de ponto/rastreio contínuo).
-    2. **Evolução clínica feita no celular logo após a sessão** (como acabar com o "domingo de evoluções atrasadas" e proteger a qualidade clínica).
-    3. **Previsto × Realizado e fechamento de repasse PJ sem planilha** (transparência por sessão entregue, faltas e reposições).
-    4. **Auditoria de convênios, reembolsos e prevenção de glosas** (por que a combinação evolução clínica no prazo + comprovação de presença + folha de assinaturas protege a clínica — sem prometer garantia absoluta).
-    5. **Transparência para a família sem atrito** (como dar segurança aos pais sem impor mais um app, senha ou cobrança extra).
-    6. **Privacidade e LGPD no atendimento itinerante** (dados sensíveis de crianças, celulares da equipe e limites éticos contra gravação de áudio/rastreio contínuo).
-    7. **Supervisão clínica à distância e acompanhamento de progresso** *(ponte educativa natural para o futuro módulo de Programas/Coletas, sem anunciá-lo como pronto hoje)*.
-  - **Os 3 artefatos práticos no final ("para aplicar na segunda-feira"):**
-    1. **Checklist de 1 página:** *Sessão Comprovada & Vocabulário Assistencial (anti-vínculo e anti-glosa)*.
-    2. **Os 7 Indicadores de Operação em Campo** (com fórmula simples: taxa de sessões comprovadas, evoluções entregues em 24h, variação previsto × realizado, taxa de faltas/reposições, tempo de fechamento de repasse, contestações de família/convênio, retenção de terapeutas).
-    3. **Autodiagnóstico Rápido + Plano de Ação de 30 Dias** — desenhado intencionalmente para rodar em paralelo com os **30 dias grátis do Registoo** (Semana 1: mapear furos · Semana 2: padronizar registro e evolução · Semana 3: rodar primeiro fechamento sem planilha · Semana 4: revisar relatório de auditoria).
+- **Proposta de Isca Âncora (Versão Registoo — Foco: Operação Fora do Consultório, refinada com o Fury na Seção 7):**
+  - **Nome de trabalho:** **`Guia de Campo: provar, evoluir e fechar o mês fora do consultório`** *(a Hill lapida contra o banco de frases)*, ancorado na tese **"Registre a sessão, não a jornada"**.
+  - **Tamanho ideal:** **12 a 14 páginas em PDF** (Deck Editorial A4, leitura em ~7 min), com montagem modular para que as páginas-chave funcionem sozinhas antes mesmo do guia inteiro.
+  - **Travas de corte aplicadas (revisão conjunta EDITH + Fury):**
+    - **Fora:** qualquer pilar de *"supervisão à distância / ponte para Programas"* (risco de prometer feature alpha).
+    - **Fora:** termos jurídicos absolutos (*"anti-vínculo"*, *"anti-glosa"*, *"sem risco de vínculo"*) → usar *"Registre a sessão, não a jornada"* e *"o que o registro da sessão precisa ter"*.
+    - **Fora:** indicadores por profissional, *"KPI"*, *"produtividade"* ou *"retenção de terapeutas"* → métricas ficam estritamente no nível da **sessão** (sessões comprovadas, evoluções no prazo, previsto × realizado, tempo de fechamento).
 - **Sobre o Diagnóstico Interativo (futuro, pós-LP):**
   - Se o Registoo criar um **Diagnóstico de Operação em Campo** (ou Calculadora de Custo do Retrabalho e Glosa), **fazer o oposto da pegadinha da BlueSmiles**: 8 a 10 perguntas em 2 minutos, **sem pedir 12 campos antes da 1ª pergunta**, entregando a **nota e as 3 ações práticas imediatamente na tela** (e-mail só para salvar o PDF ou receber a régua no MillionSend). Isso gera confiança imediata e diferenciação real.
 
@@ -215,7 +207,7 @@ Leitura visual e textual integral das **19 páginas** de `guia-gestao-clinicas-t
 - **Formato-alvo (enxuto e autoral):** **14 a 16 páginas em estilo Deck Editorial A4** (paleta Emerald Premium `#00855D` / `#14B887`, Instrument Sans + Inter, telas **reais** da org demo do Registoo em vez de mockups inventados).
 - **Diferenciais autorais que nenhum concorrente tem:**
   1. **Território 100% nosso:** focado em clínicas ABA/TEA, fono, TO, fisio, psico, home care terapêutico e autônomos PJ que atendem fora da sede (domicílio/escola) ou em modelo híbrido.
-  2. **Guia "De / Para" do Vocabulário Assistencial (Anti-Vínculo PJ):** 1 página prática de bolso mostrando o que gera risco de vínculo na rotina (ex.: pedir *"cheguei"* no grupo, cobrar horário, usar app de ponto/rastreio contínuo) × o jeito seguro de registrar a sessão do paciente. *(Ativo original de altíssimo compartilhamento entre gestores!)*
+  2. **Tabela "De / Para" do Vocabulário Assistencial (*Registre a sessão, não a jornada*):** 1 página prática de bolso mostrando o que gera exposição na rotina (ex.: pedir *"cheguei"* no grupo, cobrar horário, usar app de ponto/rastreio contínuo) × o jeito assistencial de registrar a sessão do paciente. *(Ativo original de altíssimo compartilhamento entre gestores!)*
   3. **Calculadora de Papel "O Custo Invisível do Fim de Mês em Campo":** 4 linhas preenchíveis pelo leitor (horas conferindo WhatsApp/planilha para repasse + horas de evoluções atrasadas no domingo + sessões contestadas/sem comprovante + tempo respondendo família/auditoria) com aritmética declarada.
   4. **Dois olhares que a concorrência ignora:** 1 página dedicada à **proteção e rotina leve do terapeuta em campo** (4G lento, evolução na hora, zero vigilância) e 1 página dedicada à **tranquilidade da família sem baixar app nem criar senha**.
   5. **2 páginas de respiro visual com produto REAL (org demo):** (a) *"Da chegada ao término: 1 toque no QR Code + evolução na hora"* (Fluxo Zen) e (b) *"Do último atendimento ao Fechamento do mês pronto em PDF"* (Painel Assistencial + Sessões do paciente).
@@ -231,5 +223,44 @@ Leitura visual e textual integral das **19 páginas** de `guia-gestao-clinicas-t
 - **O que trouxe ruído / limites verificados:**
   - Buscas genéricas por `"BlueSmiles"` misturam uma banda/artista musical e um café no Japão; o recorte `site:bluesmiles.com.br` + consulta direta via iTunes API BR + leitura de HTML e PDF resolveu 100% da ambiguidade.
   - **Não foi verificado (por limite de escopo/sem cadastro):** o interior do app `bluesmiles.app` após login e as tabelas de preço fechadas passadas na reunião comercial.
-- **Próximo passo em andamento:**
-  - Dossiê commitado e enviado ao `main` do Brain (com aval do Gabriel em `2026-12-16`) e repassado ao **Fury** junto com o PDF local para definirmos em conjunto: (1) o que entra já no reajuste atual da landing, e (2) o posicionamento, formato e timing do material 100% original do Registoo (alinhado ao Trilho B e ao MillionSend).
+- **Próximo passo consolidado (EDITH + Fury):**
+  - Ver **Seção 7** abaixo com a proposta unificada e as 6 decisões pontuais abertas para o Gabriel.
+
+---
+
+## 7. Consolidação Estratégica EDITH + Fury (Proposta Unificada — `2026-12-16`)
+
+Base completa da análise estratégica do Fury preservada em `/var/lib/openbot/OpenBot/Shared/2026-12-16-fury-resposta-bluesmiles-landing-guia-e-seo.md`.
+
+### 7.1 Landing Page: o que entra na `v1` agora × `Fase 2`
+- **Entra na `v1` (reajuste atual):**
+  1. **Bloco "Segurança e privacidade em linguagem humana"** na home com **4 cards verificáveis** (local só no QR Code, sem áudio, dados por clínica/papel, trilha de auditoria nas exceções); rota `/seguranca-e-lgpd` logo após confirmação técnica do Gabriel sobre criptografia/backup.
+  2. **Frase-síntese "um gesto gera o resto"** no Hero/subtítulo e fluxo de 4 passos (*"o Painel Assistencial e o Fechamento do mês saem prontos do que já foi registrado"*).
+  3. **Conta ilustrativa declarada estática (3 linhas)** substituindo `"até R$ 10.000"` (issue 116), com rótulo obrigatório *"exemplo ilustrativo, refaça com os seus números"*.
+  4. **Reforma da seção Comparativo na home** por categorias (*WhatsApp/planilha × app de ponto/GPS contínuo × prontuário genérico × Registoo*), fechando com *"quando cada opção faz sentido"*.
+- **Fica para `Fase 2`:** página `/comparativo` (SEO), **vídeo-caso capitulado** (travado na autorização de uma das 2 clínicas parceiras), calculadora clicável e bloco de isca na home (só entra quando a 1ª isca existir).
+
+### 7.2 Ativo 100% original Registoo e estratégia em degraus (Trilho B + MillionSend)
+- **Tese autoral:** **"Registre a sessão, não a jornada"** + 3 olhares (*Gestor · Terapeuta em campo · Família*).
+- **Nome de trabalho:** **`Guia de Campo: provar, evoluir e fechar o mês fora do consultório`** (12–14 páginas modulares; sócia revisa apenas ~3 páginas clínicas: checklist, evolução e termômetro; rodapé de toda página com destino único **`Testar grátis por 30 dias`** + UTM por página; Plano de 30 dias espelhando um ciclo completo de fechamento no trial).
+- **Sequenciamento em degraus (Trial direto segue como porta principal):**
+  - **Agora:** LP v1 + Trial direto de 30 dias + eventos mínimos no GA4.
+  - **Degrau 1 (isca mínima, baixo esforço):** **Tabela De/Para de Vocabulário + Checklist da Sessão (2 a 3 páginas)**, captura em **2 campos** (`e-mail` + 1 pergunta de perfil), PDF liberado na tela na hora, régua comportamental no MillionSend (`equipe@`, focada em levar ao 1º QR Code).
+  - **Degrau 2:** expandir para o **Guia de Campo completo (12–14 págs.)** somente se o Degrau 1 mostrar sinal real após 2–4 semanas de linha de base.
+  - **Degrau 3:** **Diagnóstico interativo web** (protótipo nasce no Termômetro de 12 itens do guia; 8–10 perguntas, nota na hora na tela, zero call).
+
+### 7.3 Ordem de prioridade para LPs verticais e SEO (pós-LP v1 + GA4 + Search Console)
+1. `/seguranca-e-lgpd` (barata, reutiliza o bloco da home)
+2. `/clinicas-aba-domiciliar` (ICP principal, ticket Plus/Pro, autoridade da sócia)
+3. `/autonomos-pj` (ciclo curto self-serve no Basic + vetor de indicação)
+4. `/comparativo` (SEO de meio de funil por categorias)
+5. `/home-care-terapeutico` (só após dados e cuidado redobrado de vocabulário)
+- *Fono/TO/fisio domiciliar:* apenas se busca/dados no Search Console pedirem.
+
+### 7.4 As 6 decisões abertas para o Gabriel destravar
+1. **Isca:** aprova começar pelo **Degrau 1** (De/Para + Checklist em 2–3 págs., captura de 2 campos) antes do guia completo, ou prefere ficar só no trial direto por ora?
+2. **Segurança e LGPD:** confirma que os 4 cards da v1 são verdade no produto hoje, e o que podemos afirmar com segurança sobre criptografia e backup?
+3. **Aviso informativo de rodapé no guia** (*"este conteúdo é informativo e não substitui orientação jurídica"*): aplica a mesma exceção do blog?
+4. **Ordem das LPs verticais:** `/clinicas-aba-domiciliar` primeiro ou prefere priorizar `/autonomos-pj`?
+5. **Sócia:** 1 rodada pontual de revisão de ~3 páginas clínicas é viável em janeiro?
+6. **Grade de preço (pendente de 12/12):** definição final para fechar os números da conta ilustrativa e a âncora `"menos de R$ 6 por dia"`.
